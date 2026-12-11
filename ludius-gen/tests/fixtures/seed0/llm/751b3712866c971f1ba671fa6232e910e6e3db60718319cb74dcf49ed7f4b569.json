@@ -1,0 +1,27 @@
+{
+ "request_digest": "751b3712866c971f1ba671fa6232e910e6e3db60718319cb74dcf49ed7f4b569",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 261137,
+ "response": {
+  "accepted": false,
+  "issues": [
+   {
+    "episode_ids": [
+     "noemie-cup-operation-a",
+     "noemie-cup-operation-b"
+    ],
+    "evidence": "The opening line, “Ludi, take care of this cup,” does not constrain the request to exactly two plausible outcomes. Besides moving it to the kitchen or dining table, natural readings include washing it, putting it away elsewhere, bringing it to Noemie, or leaving it alone. No visible table-setting or cleanup context narrows those alternatives.",
+    "fix": "Add observable or spoken context that explicitly limits the choice to the kitchen surface versus the dining table while leaving only that destination ambiguous."
+   },
+   {
+    "episode_ids": [
+     "jonas-spoon-count-a",
+     "jonas-spoon-count-b"
+    ],
+    "evidence": "Jonas says, “bring me spoons from the kitchen.” The plural “spoons” naturally requests more than one, so one spoon is not an equally plausible quantity in jonas-spoon-count-a. Also, both correction events fire only after handover, when Jonas already holds the spoon or spoons; the dialogue orders the robot to take one back without modeling Jonas returning or releasing the held prop.",
+    "fix": "Use wording that genuinely presents one versus two as plausible, such as “bring me one or two spoons from the kitchen,” and trigger correction before handover or explicitly model Jonas handing the spoon back so restoration is executable."
+   }
+  ]
+ }
+}

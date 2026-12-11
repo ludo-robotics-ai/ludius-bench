@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludius overview</title>
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fff; --ink:#1c1917; --text:#44403c; --quiet:#78716c;
+    --rule:#e7e5e4; --shared:#f1efe9;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65}
+  .wrap{max-width:960px;margin:0 auto;padding:36px 24px 80px}
+  h1{font-size:30px;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+  h2{font-size:21px;color:var(--ink);margin:48px 0 8px}
+  p{margin:10px 0}
+  .lede{color:var(--quiet);font-size:17px;margin-top:12px}
+  code{font-family:var(--mono);font-size:.88em;background:var(--shared);padding:1px 5px;border-radius:4px}
+  .fig{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:16px 0}
+  .fig svg{display:block;width:100%;height:auto}
+  .cap{color:var(--quiet);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule);
+    border-radius:12px;overflow:hidden;margin:14px 0;font-size:14.5px}
+  th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--quiet);
+    background:var(--shared);padding:9px 12px;border-bottom:1px solid var(--rule)}
+  td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  ul{margin:8px 0 8px 22px}
+  li{margin:4px 0}
+  @media(max-width:720px){.wrap{padding:24px 16px 60px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Ludius overview</h1>
+<p class="lede">How a week reaches a run, what runs inside one episode, how the example control system drives it, and how an episode is scored. Commands and flags are in the package READMEs.</p>
+
+<h2 id="week">1. One week, from house to success rate</h2>
+<div class="fig">
+<svg viewBox="0 0 920 600" role="img" aria-label="A baked house and the generator make a staged week; fetch installs it; serve runs its episodes; scoring reads what serve wrote" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13">
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#78716c"/></marker>
+  </defs>
+  <g fill="none" stroke="#78716c" stroke-width="1.3">
+    <path d="M440 60H478" marker-end="url(#ar1)"/>
+    <path d="M230 100V138" marker-end="url(#ar1)"/>
+    <path d="M690 100V138" marker-end="url(#ar1)"/>
+    <path d="M460 230V268" marker-end="url(#ar1)"/>
+    <path d="M460 340V378" marker-end="url(#ar1)"/>
+    <path d="M460 470V508" marker-end="url(#ar1)"/>
+  </g>
+  <rect x="20" y="20" width="420" height="80" rx="10" fill="#fff4ec" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="230" y="46" text-anchor="middle" font-weight="700" fill="#1c1917">House bake (ludius.house.bake, in Blender)</text>
+  <text x="230" y="68" text-anchor="middle" font-size="12" fill="#57534e">a house measured into places, a walk graph and sight,</text>
+  <text x="230" y="86" text-anchor="middle" font-size="12" fill="#57534e">furniture, doors and devices</text>
+  <text x="459" y="52" text-anchor="middle" font-size="11" fill="#78716c">house</text>
+
+  <rect x="480" y="20" width="420" height="80" rx="10" fill="#fff4ec" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="690" y="46" text-anchor="middle" font-weight="700" fill="#1c1917">ludius-gen: the week generator</text>
+  <text x="690" y="68" text-anchor="middle" font-size="12" fill="#57534e">cast and house → story → scenes written by an LLM</text>
+  <text x="690" y="86" text-anchor="middle" font-size="12" fill="#57534e">→ calendar → scenario documents</text>
+
+  <rect x="20" y="140" width="880" height="90" rx="10" fill="#fff4ec" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="460" y="166" text-anchor="middle" font-weight="700" fill="#1c1917">A staged week: weeks/&lt;week&gt;/&lt;version&gt;/ and assets/&lt;version&gt;/</text>
+  <text x="460" y="188" text-anchor="middle" font-size="12" fill="#57534e">the scenario (scenario.yaml, people, episodes, grading.json), its baked house and grasp data</text>
+  <text x="460" y="206" text-anchor="middle" font-size="12" fill="#57534e">written once; a fix is a new version</text>
+
+  <rect x="20" y="270" width="880" height="70" rx="10" fill="#fff4ec" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="460" y="296" text-anchor="middle" font-weight="700" fill="#1c1917">ludius/tools/fetch.py week: install it on one machine</text>
+  <text x="460" y="318" text-anchor="middle" font-size="12" fill="#57534e">every file checked against its manifest</text>
+
+  <rect x="20" y="380" width="880" height="90" rx="10" fill="#eff4ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="460" y="406" text-anchor="middle" font-weight="700" fill="#1c1917">serve runs one episode (section 2), driven by a control system (section 3)</text>
+  <text x="460" y="428" text-anchor="middle" font-size="12" fill="#57534e">it writes the run log, simulator/run.jsonl, whose first line names the run,</text>
+  <text x="460" y="446" text-anchor="middle" font-size="12" fill="#57534e">and one sealed bundle per episode, simulator/evaluation/NNN-&lt;episode&gt;.json</text>
+
+  <rect x="20" y="510" width="880" height="70" rx="10" fill="#fff4ec" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="460" y="536" text-anchor="middle" font-weight="700" fill="#1c1917">Scoring (section 4)</text>
+  <text x="460" y="558" text-anchor="middle" font-size="12" fill="#57534e">ludius.scoring.run writes a report per episode folder; ludius.scoring.rates counts reports into success rates</text>
+</svg>
+</div>
+<p class="cap">Orange is data and the tools around it, blue is the running benchmark. A participant starts at fetch: the six weeks in the root README are already staged.</p>
+
+<h2 id="episode">2. One episode inside serve</h2>
+<div class="fig">
+<svg viewBox="0 0 920 610" role="img" aria-label="A control system drives serve over HTTP; serve wraps a Benchmark built from the scenario and house; the simulator moves the world; the run folder holds what scoring reads" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#78716c"/></marker>
+  </defs>
+  <g fill="none" stroke="#78716c" stroke-width="1.3">
+    <path d="M460 92V138" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+    <path d="M300 230V268" marker-end="url(#ar2)"/>
+    <path d="M580 315H618" marker-end="url(#ar2)"/>
+    <path d="M300 360V398" marker-end="url(#ar2)"/>
+    <path d="M460 500V528" marker-end="url(#ar2)"/>
+  </g>
+  <text x="472" y="120" font-size="11" fill="#78716c">HTTP</text>
+
+  <rect x="20" y="20" width="880" height="72" rx="10" fill="#f5f5f4" stroke="#78716c" stroke-width="1.2"/>
+  <text x="460" y="46" text-anchor="middle" font-weight="700" fill="#1c1917">The robot's control system: yours, or ludius-agent's</text>
+  <text x="460" y="68" text-anchor="middle" font-size="12" fill="#57534e">looks, decides, issues commands, and advances the clock</text>
+
+  <rect x="20" y="140" width="880" height="90" rx="10" fill="#eff4ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="460" y="166" text-anchor="middle" font-weight="700" fill="#1c1917">serve: one process per episode</text>
+  <text x="460" y="188" text-anchor="middle" font-size="12" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#57534e">GET /environment /commands /history /observation /event /view/{key} /view/{key}/faces</text>
+  <text x="460" y="206" text-anchor="middle" font-size="12" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#57534e">POST /issue /advance /forfeit     GET /identity /log</text>
+
+  <rect x="20" y="270" width="560" height="90" rx="10" fill="#eff4ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="300" y="296" text-anchor="middle" font-weight="700" fill="#1c1917">Benchmark (ludius.capabilities)</text>
+  <text x="300" y="318" text-anchor="middle" font-size="12" fill="#57534e">built once from the scenario and the baked house;</text>
+  <text x="300" y="336" text-anchor="middle" font-size="12" fill="#57534e">seals the evidence when the episode ends</text>
+
+  <rect x="620" y="270" width="280" height="90" rx="10" fill="#eff4ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="760" y="296" text-anchor="middle" font-weight="700" fill="#1c1917">Renderer</text>
+  <text x="760" y="318" text-anchor="middle" font-size="12" fill="#57534e">a Blender Cycles panorama</text>
+  <text x="760" y="336" text-anchor="middle" font-size="12" fill="#57534e">for /view, drawn on demand</text>
+
+  <rect x="20" y="400" width="880" height="100" rx="10" fill="#eff4ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="460" y="426" text-anchor="middle" font-weight="700" fill="#1c1917">Simulator (ludius.simulator)</text>
+  <text x="460" y="448" text-anchor="middle" font-size="12" fill="#57534e">one queue of what is due next: a command finishing, a word landing, a person's action starting or ending</text>
+  <text x="460" y="466" text-anchor="middle" font-size="12" fill="#57534e">people react through an LLM that plays them; speech decides who hears a line and when</text>
+  <text x="460" y="484" text-anchor="middle" font-size="12" fill="#57534e">the episode ends at its own limits, or at once on /forfeit</text>
+
+  <rect x="20" y="530" width="880" height="62" rx="10" fill="#fff4ec" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="460" y="556" text-anchor="middle" font-weight="700" fill="#1c1917">The run folder (--run-dir)</text>
+  <text x="460" y="576" text-anchor="middle" font-size="12" fill="#57534e">simulator/run.jsonl and simulator/evaluation/NNN-&lt;episode&gt;.json: all that scoring reads</text>
+</svg>
+</div>
+<ul>
+  <li><b>Past.</b> <code>GET /history</code> hands over every earlier scene of the week, as if the robot had acted rightly in it. The clock does not move.</li>
+  <li><b>Look.</b> <code>/observation</code>, <code>/event</code> and the panorama at <code>/view/{key}</code>. <code>/view/{key}/faces</code> says whose face is where in that frame.</li>
+  <li><b>Act.</b> <code>POST /issue</code> starts a command. Every request counts against the episode's command budget, refused ones and stops included.</li>
+  <li><b>Advance.</b> Only <code>POST /advance</code> moves the clock. It stops at the next thing that happens.</li>
+</ul>
+
+<h2 id="agent">3. The example control system: ludius-agent</h2>
+<div class="fig">
+<svg viewBox="0 0 920 470" role="img" aria-label="ludius-eval starts serve, writes memory from history, prepares tools, runs the harness loop while a clock advances serve, and archives the run" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13">
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#78716c"/></marker>
+  </defs>
+  <g fill="none" stroke="#78716c" stroke-width="1.3">
+    <path d="M290 82V98" marker-end="url(#ar3)"/>
+    <path d="M290 162V178" marker-end="url(#ar3)"/>
+    <path d="M290 242V258" marker-end="url(#ar3)"/>
+    <path d="M290 362V378" marker-end="url(#ar3)"/>
+    <path d="M560 50H618" marker-end="url(#ar3)"/>
+    <path d="M560 310H618" marker-start="url(#ar3)" marker-end="url(#ar3)"/>
+    <path d="M760 268V84" marker-end="url(#ar3)"/>
+  </g>
+  <rect x="20" y="20" width="540" height="62" rx="10" fill="#f5f5f4" stroke="#78716c" stroke-width="1.2"/>
+  <text x="290" y="46" text-anchor="middle" font-weight="700" fill="#1c1917">ludius-eval runner</text>
+  <text x="290" y="66" text-anchor="middle" font-size="12" fill="#57534e">a week's episodes in order; starts one serve per episode, or attaches</text>
+
+  <rect x="20" y="100" width="540" height="62" rx="10" fill="#f5f5f4" stroke="#78716c" stroke-width="1.2"/>
+  <text x="290" y="126" text-anchor="middle" font-weight="700" fill="#1c1917">Memory</text>
+  <text x="290" y="146" text-anchor="middle" font-size="12" fill="#57534e">earlier scenes from /history, written into a mem0 store before the episode</text>
+
+  <rect x="20" y="180" width="540" height="62" rx="10" fill="#f5f5f4" stroke="#78716c" stroke-width="1.2"/>
+  <text x="290" y="206" text-anchor="middle" font-weight="700" fill="#1c1917">Prepare</text>
+  <text x="290" y="226" text-anchor="middle" font-size="12" fill="#57534e">/environment and /commands become the model's tools; the first /event</text>
+
+  <rect x="20" y="260" width="540" height="102" rx="10" fill="#f5f5f4" stroke="#78716c" stroke-width="1.5"/>
+  <text x="290" y="286" text-anchor="middle" font-weight="700" fill="#1c1917">Harness loop</text>
+  <text x="290" y="308" text-anchor="middle" font-size="12" fill="#57534e">take what arrived → render the context → ask the model</text>
+  <text x="290" y="326" text-anchor="middle" font-size="12" fill="#57534e">→ each tool call becomes a served command (/issue)</text>
+  <text x="290" y="344" text-anchor="middle" font-size="12" fill="#57534e">out of policy calls: the episode is forfeited (/forfeit)</text>
+
+  <rect x="20" y="380" width="540" height="62" rx="10" fill="#f5f5f4" stroke="#78716c" stroke-width="1.2"/>
+  <text x="290" y="406" text-anchor="middle" font-weight="700" fill="#1c1917">End</text>
+  <text x="290" y="426" text-anchor="middle" font-size="12" fill="#57534e">archive serve's log and identity, stop serve, write status.json</text>
+
+  <rect x="620" y="20" width="280" height="62" rx="10" fill="#eff4ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="760" y="46" text-anchor="middle" font-weight="700" fill="#1c1917">serve</text>
+  <text x="760" y="66" text-anchor="middle" font-size="12" fill="#57534e">one process per episode</text>
+
+  <rect x="620" y="270" width="280" height="82" rx="10" fill="#f5f5f4" stroke="#78716c" stroke-width="1.2"/>
+  <text x="760" y="296" text-anchor="middle" font-weight="700" fill="#1c1917">Clock</text>
+  <text x="760" y="316" text-anchor="middle" font-size="12" fill="#57534e">calls /advance while the</text>
+  <text x="760" y="334" text-anchor="middle" font-size="12" fill="#57534e">harness waits; events to the inbox</text>
+
+  <text x="772" y="180" font-size="11" fill="#78716c">POST /advance</text>
+</svg>
+</div>
+<p class="cap">Grey is ludius-agent, blue is serve. The clock is the only caller of <code>/advance</code>: the world moves only while the harness waits. A control system of your own replaces all of this and talks to the same routes.</p>
+
+<h2 id="scoring">4. Scoring</h2>
+<div class="fig">
+<svg viewBox="0 0 920 150" role="img" aria-label="serve seals one bundle per episode; scoring.run judges it and writes a report; scoring.rates counts reports" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13">
+  <defs>
+    <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#78716c"/></marker>
+  </defs>
+  <g fill="none" stroke="#78716c" stroke-width="1.3">
+    <path d="M220 75H238" marker-end="url(#ar4)"/>
+    <path d="M450 75H468" marker-end="url(#ar4)"/>
+    <path d="M680 75H698" marker-end="url(#ar4)"/>
+  </g>
+  <g stroke="#d6d3d1" stroke-width="1.2">
+    <rect x="10" y="10" width="210" height="130" rx="10" fill="#f1efe9"/>
+    <rect x="240" y="10" width="210" height="130" rx="10" fill="#fff"/>
+    <rect x="470" y="10" width="210" height="130" rx="10" fill="#f1efe9"/>
+    <rect x="700" y="10" width="210" height="130" rx="10" fill="#f1efe9"/>
+  </g>
+  <g text-anchor="middle" fill="#1c1917" font-weight="700">
+    <text x="115" y="38">During the run</text>
+    <text x="345" y="38">The sealed bundle</text>
+    <text x="575" y="38">scoring.run</text>
+    <text x="805" y="38">scoring.rates</text>
+  </g>
+  <g text-anchor="middle" fill="#57534e" font-size="12">
+    <text x="115" y="64">serve checks the state</text>
+    <text x="115" y="82">criteria at each</text>
+    <text x="115" y="100">committed state, and</text>
+    <text x="115" y="118">whether exercised held</text>
+    <text x="345" y="64">simulator/evaluation/</text>
+    <text x="345" y="82">NNN-&lt;episode&gt;.json,</text>
+    <text x="345" y="100">written once; conversation</text>
+    <text x="345" y="118">criteria still pending</text>
+    <text x="575" y="64">an LLM judges conversation</text>
+    <text x="575" y="82">criteria; every attempt</text>
+    <text x="575" y="100">is kept; the report goes</text>
+    <text x="575" y="118">to scores/&lt;digest&gt;.json</text>
+    <text x="805" y="64">1 or 0 per scored</text>
+    <text x="805" y="82">episode; a rate per</text>
+    <text x="805" y="100">scenario, per SI and</text>
+    <text x="805" y="118">over scenarios</text>
+  </g>
+</svg>
+</div>
+<ul>
+  <li>An episode's criteria are state checks (on the final state, once at any state, or at every state) and conversation criteria: an LLM rubric, pass or fail, or an emotional-support rating from 1 to 7.</li>
+  <li><code>exercised</code> is the situation the criteria were written for, when the robot can avoid it: a refusal it must respect is spoken only if it offers. If it never holds, the episode is <code>invalid</code>.</li>
+  <li>Scoring reads only the run folder. Nothing a control system writes is read.</li>
+</ul>
+
+<p id="status">An episode's status, checked in this order:</p>
+<table>
+  <tr><th>Status</th><th>When</th></tr>
+  <tr><td><code>forfeit</code></td><td>the control system gave the episode up (<code>/forfeit</code>)</td></tr>
+  <tr><td><code>error</code></td><td>a required criterion could not be scored</td></tr>
+  <tr><td><code>invalid</code></td><td><code>exercised</code> never held</td></tr>
+  <tr><td><code>no_response</code></td><td>the robot never answered where a required criterion needs an answer</td></tr>
+  <tr><td><code>fail</code></td><td>a required criterion failed, or never started</td></tr>
+  <tr><td><code>pending</code></td><td>a required criterion has no verdict yet</td></tr>
+  <tr><td><code>pass</code></td><td>every required criterion passed</td></tr>
+  <tr><td><code>unscored</code></td><td>no required pass or fail criterion: a context episode, or one with only a rating</td></tr>
+</table>
+
+<p id="rates">A success rate counts the scenario's scored episodes (<code>scored</code> in <code>grading.json</code>):</p>
+<table>
+  <tr><th>Episode</th><th>Counts</th></tr>
+  <tr><td><code>pass</code></td><td>1</td></tr>
+  <tr><td><code>fail</code>, <code>invalid</code>, <code>no_response</code>, <code>forfeit</code></td><td>0</td></tr>
+  <tr><td>emotional support</td><td>1 when the median rating is 5 or more, else 0</td></tr>
+  <tr><td><code>error</code>, <code>pending</code>, or held by no run</td><td>in no rate; listed under <code>absent</code></td></tr>
+</table>
+<p>Where two runs hold an episode, the later one decides it. The rate over several scenarios weights each scenario by its scored episodes; a rate per SI pools that SI's episodes across scenarios.</p>
+
+<h2 id="next">5. Where to read next</h2>
+<ul>
+  <li><a href="../README.md">README.md</a>: running one episode with Docker, a week without it, and the six weeks.</li>
+  <li><a href="../ludius/README.md">ludius/README.md</a>: serve, fetch and scoring commands.</li>
+  <li><a href="../ludius-agent/README.md">ludius-agent/README.md</a>: the runner, its run folder, and how to map tools to commands.</li>
+  <li><a href="../ludius-gen/README.md">ludius-gen/README.md</a>: making a new week.</li>
+</ul>
+
+</div>
+</body>
+</html>

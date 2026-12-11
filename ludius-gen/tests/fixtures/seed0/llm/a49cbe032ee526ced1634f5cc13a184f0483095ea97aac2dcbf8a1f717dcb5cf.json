@@ -1,0 +1,10 @@
+{
+ "request_digest": "a49cbe032ee526ced1634f5cc13a184f0483095ea97aac2dcbf8a1f717dcb5cf",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 241874,
+ "response": {
+  "accepted": true,
+  "issues": []
+ }
+}

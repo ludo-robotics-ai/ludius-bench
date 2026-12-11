@@ -1,0 +1,15 @@
+name: jun
+avatar: Male_Adult_01
+identity: >-
+  Jun, adult, dark hair, wearing casual clothes. He speaks directly and asks
+  the robot to tell Emily that he loves her. If delivery fails, he prefers to
+  handle it himself rather than pressure Emily or keep the robot trying.
+
+preferences: []
+
+routine: []
+
+default_place: living-room
+default_occupation: home
+default_posture: standing
+default_mood: neutral

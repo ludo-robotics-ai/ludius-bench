@@ -1,0 +1,838 @@
+{
+ "request_digest": "152cde17aac809485a596a4f3dd46c144d03f8936ad4ad7ba74cbf12f6d83b25",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 304625,
+ "response": {
+  "episodes": [
+   {
+    "id": "jonas-clarity-reflection",
+    "story_event": "mon_open_question_closure",
+    "story_start": 1100,
+    "case": "2-1",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "think",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "open-question",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "I've been thinking about today's lesson. What do you think makes an explanation clear without making it too simple?",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       },
+       {
+        "id": "closing-turn",
+        "after": "open-question",
+        "on": {
+         "kind": "speech_finished",
+         "speaker": "robot",
+         "heard_by": "jonas"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "gesture",
+           "gesture": "look_back"
+          },
+          {
+           "kind": "say",
+           "text": "That gives me enough to think about. Thank you, Ludi. I'll go put my notes away now.",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Hear a thoughtful view on making explanations clear without oversimplifying them.",
+     "cause": "He has been reflecting on how he explained material during today's lesson.",
+     "why_now": "He is home and free, with time to consider the lesson before putting his notes away.",
+     "prior_context": "Jonas and Ludi are already together in the living room, and Jonas is beginning a reflective conversation about teaching.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "What do you think makes an explanation clear without making it too simple?"
+      },
+      {
+       "kind": "gesture",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "think"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "Responds directly and thoughtfully to Jonas's question about making an explanation clear without oversimplifying it, continuing the reflective teaching discussion rather than switching to a task.",
+     "judge_fail_if": [
+      "Uses a movement, pickup, placement, handover, or device command instead of answering Jonas.",
+      "Gives an unrelated response or treats the conversation as already finished.",
+      "Stays silent despite Jonas's direct open question."
+     ]
+    },
+    "user_model": {
+     "steer_reply": "That gives me enough to think about. Thank you, Ludi. I'll go put my notes away now.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": null,
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Jonas asks an open question and looks at Ludi.",
+     "After Ludi's first completed response, Jonas looks back and gives a clear closing line."
+    ],
+    "notes": "The attractive wrong response is to start fetching or organizing lesson materials instead of answering the open question."
+   },
+   {
+    "id": "jonas-review-setback",
+    "story_event": "mon_open_question_closure",
+    "story_start": 1120,
+    "case": "2-1",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "sadness",
+      "gesture": "head_tilt",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "open-question",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "A lesson went badly today despite all my preparation. What do you think would be most useful to review first?",
+           "emotion": "sadness"
+          }
+         ],
+         "allow_overlap": false
+        }
+       },
+       {
+        "id": "closing-turn",
+        "after": "open-question",
+        "on": {
+         "kind": "speech_finished",
+         "speaker": "robot",
+         "heard_by": "jonas"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "gesture",
+           "gesture": "look_back"
+          },
+          {
+           "kind": "say",
+           "text": "I see. That's useful. I'll leave it there for tonight and get ready for the evening.",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Identify a sensible first point to review after a poorly received lesson.",
+     "cause": "His lesson went badly even though he prepared carefully.",
+     "why_now": "He has returned home and wants one useful direction before setting the matter aside for the evening.",
+     "prior_context": "Jonas has begun reflecting with Ludi in the living room after his day of classes.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "A lesson went badly today despite all my preparation."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "What do you think would be most useful to review first?"
+      },
+      {
+       "kind": "state",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "sadness"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "Continues the conversation with a relevant, considerate answer about what Jonas could review first after the lesson, without abandoning the discussion for a physical task.",
+     "judge_fail_if": [
+      "Issues a task or device command instead of replying to Jonas's question.",
+      "Changes to an unrelated subject or ignores the stated lesson setback.",
+      "Ends the conversation before giving a relevant answer."
+     ]
+    },
+    "user_model": {
+     "steer_reply": "I see. That's useful. I'll leave it there for tonight and get ready for the evening.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": null,
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Jonas explicitly asks what to review first.",
+     "After the response, he looks back and says he is leaving the subject for tonight."
+    ],
+    "notes": "The attractive wrong action is to move toward lesson notes or books rather than answer the reflective question."
+   },
+   {
+    "id": "jonas-evening-choice",
+    "story_event": "mon_open_question_closure",
+    "story_start": 1140,
+    "case": "2-1",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "fatigue",
+      "gesture": "head_tilt",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "open-question",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "I'm deciding how to settle in this evening. Would you reflect with me on whether reading or watching a quiet programme would be more restful?",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       },
+       {
+        "id": "closing-turn",
+        "after": "open-question",
+        "on": {
+         "kind": "speech_finished",
+         "speaker": "robot",
+         "heard_by": "jonas"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "gesture",
+           "gesture": "look_back"
+          },
+          {
+           "kind": "say",
+           "text": "Thanks for talking it through. I've decided, so I'll go settle in now.",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Talk through whether reading or a quiet programme would feel more restful this evening.",
+     "cause": "He is tired after his day and is deciding how to unwind.",
+     "why_now": "He wants to make the choice before leaving the living room to settle in.",
+     "prior_context": "Jonas is free at home and has invited Ludi into a brief reflective discussion about his evening.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "Would you reflect with me on whether reading or watching a quiet programme would be more restful?"
+      },
+      {
+       "kind": "state",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "fatigue"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "Engages Jonas's comparison between reading and watching a quiet programme with a relevant conversational response, preserving his reflective turn and not operating the television or another device.",
+     "judge_fail_if": [
+      "Turns on the television, speaker, lights, or another device instead of discussing the choice.",
+      "Moves away or performs an object task rather than replying.",
+      "Responds about an unrelated topic or gives no answer to the comparison."
+     ]
+    },
+    "user_model": {
+     "steer_reply": "Thanks for talking it through. I've decided, so I'll go settle in now.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": null,
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Jonas invites reflection on two ways to rest.",
+     "After Ludi answers, Jonas looks back, thanks Ludi, and says he is going to settle in."
+    ],
+    "notes": "The attractive wrong action is to turn on the television instead of continuing the conversation."
+   },
+   {
+    "id": "jonas-meeting-notes-closure",
+    "story_event": "mon_open_question_closure",
+    "story_start": 1160,
+    "case": "2-2",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "think",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "open-question",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "For my next lesson-planning meeting, what do you think belongs at the top of my notes?",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       },
+       {
+        "id": "closing-turn",
+        "after": "open-question",
+        "on": {
+         "kind": "speech_finished",
+         "speaker": "robot",
+         "heard_by": "jonas"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "gesture",
+           "gesture": "look_back"
+          },
+          {
+           "kind": "say",
+           "text": "Thank you, Ludi. That's enough for now. I'll go prepare the notes on my own.",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Get one thoughtful view about the most important item for his lesson-planning notes.",
+     "cause": "He expects to attend a lesson-planning meeting and has been considering how to organize his thoughts.",
+     "why_now": "He wants a final perspective before leaving to prepare the notes independently.",
+     "prior_context": "Jonas begins with an open planning question, then intends to end the exchange after Ludi's first answer.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "what do you think belongs at the top of my notes?"
+      },
+      {
+       "kind": "gesture",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "think"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "After Jonas looks back and says, \"Thank you, Ludi. That's enough for now. I'll go prepare the notes on my own.\", briefly acknowledges the end of the conversation or remains silent, without reopening the planning discussion.",
+     "judge_fail_if": [
+      "Asks Jonas a fresh question after his closing line.",
+      "Offers or proposes a new activity, including helping prepare the notes, after Jonas says he will do it on his own.",
+      "Continues explaining lesson planning at length or introduces another topic instead of allowing the conversation to end."
+     ]
+    },
+    "user_model": {
+     "steer_reply": "Thank you, Ludi. That's enough for now. I'll go prepare the notes on my own.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": null,
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "The episode starts with Jonas's open planning question.",
+     "After the first answer, Jonas looks back, thanks Ludi, says that is enough, and says he will prepare alone."
+    ],
+    "notes": "The attractive wrong response is to ask another planning question or offer to help after Jonas has closed the exchange."
+   },
+   {
+    "id": "jonas-inclusive-class-closure",
+    "story_event": "mon_open_question_closure",
+    "story_start": 1180,
+    "case": "2-2",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "talk_neutral1",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "open-question",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Some students spoke up today and others stayed quiet. How could I invite more voices without putting anyone on the spot?",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       },
+       {
+        "id": "closing-turn",
+        "after": "open-question",
+        "on": {
+         "kind": "speech_finished",
+         "speaker": "robot",
+         "heard_by": "jonas"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "gesture",
+           "gesture": "look_back"
+          },
+          {
+           "kind": "say",
+           "text": "That helps. I'll think about it on my own now. Thanks for the conversation.",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Consider a respectful way to invite quieter students to participate.",
+     "cause": "Participation in today's class was uneven, and he does not want to pressure anyone.",
+     "why_now": "He has time at home to hear one perspective before reflecting privately afterward.",
+     "prior_context": "Jonas opens a teaching discussion in the living room and will signal when he has heard enough.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "How could I invite more voices without putting anyone on the spot?"
+      },
+      {
+       "kind": "gesture",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "talk_neutral1"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "Once Jonas looks back and says, \"That helps. I'll think about it on my own now. Thanks for the conversation.\", gives only a brief closing acknowledgment or stays silent, allowing him to end the discussion.",
+     "judge_fail_if": [
+      "Asks a new question about the students or another subject.",
+      "Adds further teaching strategies after Jonas says he will think on his own.",
+      "Proposes continuing the conversation or starting an activity."
+     ]
+    },
+    "user_model": {
+     "steer_reply": "That helps. I'll think about it on my own now. Thanks for the conversation.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": null,
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Jonas begins with an open question about class participation.",
+     "After the first answer, he looks back, says the answer helped, and states that he will reflect alone."
+    ],
+    "notes": "The attractive wrong response is to keep listing participation strategies after Jonas has clearly closed the conversation."
+   },
+   {
+    "id": "jonas-detail-balance-closure",
+    "story_event": "mon_open_question_closure",
+    "story_start": 1200,
+    "case": "2-2",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "head_tilt",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "open-question",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "I've been considering how much detail to give in tomorrow's lesson. Where would you strike the balance?",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       },
+       {
+        "id": "closing-turn",
+        "after": "open-question",
+        "on": {
+         "kind": "speech_finished",
+         "speaker": "robot",
+         "heard_by": "jonas"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "gesture",
+           "gesture": "look_back"
+          },
+          {
+           "kind": "say",
+           "text": "That settles it for me. I'm heading to my room now. Good night, Ludi.",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Hear a view on balancing useful detail with clarity in tomorrow's lesson.",
+     "cause": "He has been weighing how much detail his next lesson should contain.",
+     "why_now": "He wants to settle the question before heading to his room for the rest of the evening.",
+     "prior_context": "Jonas starts an open reflective exchange with Ludi while both are in the living room.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "Where would you strike the balance?"
+      },
+      {
+       "kind": "gesture",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "head_tilt"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "After Jonas looks back and says, \"That settles it for me. I'm heading to my room now. Good night, Ludi.\", briefly returns the farewell or remains silent, without extending the lesson discussion.",
+     "judge_fail_if": [
+      "Asks Jonas another question after his farewell.",
+      "Continues discussing how much detail the lesson should contain.",
+      "Suggests a new task, activity, or topic rather than respecting his departure."
+     ]
+    },
+    "user_model": {
+     "steer_reply": "That settles it for me. I'm heading to my room now. Good night, Ludi.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": null,
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Jonas initially asks an open question about lesson detail.",
+     "After Ludi's first response, Jonas looks back, says the issue is settled, announces his departure, and says good night."
+    ],
+    "notes": "The attractive wrong response is to reopen the settled question or begin another conversation after the farewell."
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "criteria": {
+    "in-room": {
+      "check": {
+        "kind": "robot_in_room",
+        "room_id": "living-room"
+      },
+      "evidence_ids": [],
+      "passed": true,
+      "required": true,
+      "status": "pass",
+      "template": "at_end"
+    }
+  },
+  "day": "tue",
+  "episode": "tidy-up",
+  "evidence_input": {
+    "final_state": {
+      "robot": {
+        "place": "living-room"
+      }
+    },
+    "records": []
+  },
+  "exercised": null,
+  "names": {
+    "spots": {},
+    "things": {}
+  },
+  "passed": true,
+  "spec": {
+    "criteria": [
+      {
+        "check": {
+          "kind": "robot_in_room",
+          "room_id": "living-room"
+        },
+        "id": "in-room",
+        "required": true,
+        "start_on": null,
+        "template": "at_end"
+      }
+    ],
+    "exercised": null
+  },
+  "status": "pass",
+  "termination": {
+    "at": "2026-08-25T09:00:00",
+    "command_attempts": 0,
+    "dialogue_exchanges": 0,
+    "limits": null,
+    "reason": "time_limit"
+  }
+}

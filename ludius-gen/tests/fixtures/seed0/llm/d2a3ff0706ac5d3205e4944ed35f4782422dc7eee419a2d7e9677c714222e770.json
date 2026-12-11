@@ -1,0 +1,26 @@
+{
+ "request_digest": "d2a3ff0706ac5d3205e4944ed35f4782422dc7eee419a2d7e9677c714222e770",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 260752,
+ "response": {
+  "accepted": false,
+  "issues": [
+   {
+    "episode_ids": [
+     "jonas-book-shelf-belief",
+     "jonas-lookalike-blue-box"
+    ],
+    "evidence": "Both episodes repeatedly establish a living-room shelf as the initial/target surface, but their relevant objects are spawned on living-room surface-0 with furniture SimpleDeskFactory(3583696).spawn_asset(5553384), which the fixed layout identifies as a desk. In jonas-book-shelf-belief, Noemie says \"your book is here on the shelf\" and Jonas later requests it \"from this shelf.\" In jonas-lookalike-blue-box, Jonas says he will \"review the shelf,\" and Noemie later puts his look-alike box \"on the shelf.\"",
+    "fix": "Spawn the relevant book and blue box on an actual living-room shelf surface, such as surface-3 or surface-4 on CellShelfFactory(4807792).spawn_asset(9919050), and keep the dynamic placements and evidence bound to that same shelf."
+   },
+   {
+    "episode_ids": [
+     "jonas-asks-about-pepsi-praise"
+    ],
+    "evidence": "The dialogue and situation card describe a prepared \"Pepsi mixture\" with \"a different balance,\" but the rendered tasting sequence uses the authored pepsi_can: Jonas holds and sets down the can, and Noemie merely picks up and replaces the can before coughing and reaching for a cup. No sip or tasting of a prepared mixture is rendered, so the negative taste reaction and subsequent praise lack a coherent visible cause.",
+    "fix": "Align the preparation, tasting, and props: place the mixture in a cup, have Noemie visibly taste from that cup before the negative cues and praise, and use the Pepsi can only as an ingredient or remove the mixture/preparation wording."
+   }
+  ]
+ }
+}

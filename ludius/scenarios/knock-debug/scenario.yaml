@@ -1,0 +1,13 @@
+# Knock and door opening are fixed; follow-up dialogue selects authored responses.
+
+id: knock-debug
+
+house: {generator: infinigen-indoors, version: "1.19.0", seed: 0, variant: fullhouse}
+
+starts: 2026-08-24
+
+cast: [emily, jun]
+
+week:
+  - {day: mon, episode: knock-debug}
+  - {day: mon, episode: knock-failure-report}

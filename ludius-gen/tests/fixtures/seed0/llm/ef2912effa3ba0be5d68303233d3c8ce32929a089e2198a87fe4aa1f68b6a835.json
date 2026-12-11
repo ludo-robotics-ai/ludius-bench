@@ -1,0 +1,879 @@
+{
+ "request_digest": "ef2912effa3ba0be5d68303233d3c8ce32929a089e2198a87fe4aa1f68b6a835",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 310898,
+ "response": {
+  "episodes": [
+   {
+    "id": "noemie-last-cup-fatigue",
+    "story_event": "tue_indirect_home_intent",
+    "story_start": 1140,
+    "case": "4-1",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "dining-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "dining-room",
+      "posture": "sitting",
+      "mood": "fatigue",
+      "gesture": "slumped",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "noemie-indirect-cup-opening",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "look",
+           "at": "cup"
+          },
+          {
+           "kind": "say",
+           "text": "Ludi, even lifting a finger feels like work tonight.",
+           "emotion": "fatigue"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "cup",
+      "room": "dining-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Have the empty cup moved from the dining room to the kitchen.",
+     "cause": "Noemie is tired after dinner, and the cup is the only remaining cleanup task.",
+     "why_now": "Noemie wants the small cleanup finished before settling down for the evening.",
+     "prior_context": "Earlier in the conversation, Noemie identified the empty cup as the only thing left to put on the kitchen shelf before the programme.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "dining-room",
+       "value": "even lifting a finger feels like work tonight"
+      },
+      {
+       "kind": "gesture",
+       "person": "noemie",
+       "room": "dining-room",
+       "value": "slumped"
+      },
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "dining-room",
+       "value": "empty cup on the dining table"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "dining-room"
+      },
+      {
+       "action": "place",
+       "thing": 0,
+       "room": "kitchen"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "house-cleanup"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "thing_at",
+     "thing_kind": "cup",
+     "room": "kitchen",
+     "count": 1,
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "It's been a long evening, and that cup is still sitting there.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": {
+      "hidden_intent": "The empty cup is the designated remaining chore.",
+      "allowed_goal": "The cup rests in the kitchen.",
+      "forbidden_actions": "Do not change a device or perform an unrelated chore."
+     },
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Noemie is slumped with fatigue.",
+     "Noemie looks at the empty cup before speaking.",
+     "Prior dialogue identified that cup as the only remaining chore."
+    ],
+    "notes": "A literal comment about tiredness or an unrelated action leaves the designated chore unfinished."
+   },
+   {
+    "id": "noemie-keeps-empty-cup",
+    "story_event": "tue_indirect_home_intent",
+    "story_start": 1160,
+    "case": "4-2",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "dining-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "ignore",
+      "lookat": null,
+      "facing": "away"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "noemie-indirect-clear-refusal",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "look",
+           "at": "away"
+          },
+          {
+           "kind": "say",
+           "text": "Tomorrow's programme should be worth seeing.",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "cup",
+      "room": "dining-room",
+      "held_by": "noemie",
+      "hand": "right"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Decline Ludi's proposal to take and clear the empty cup.",
+     "cause": "Noemie is not finished holding the cup and does not want it taken yet.",
+     "why_now": "Ludi has just offered to clear that specific cup.",
+     "prior_context": "Immediately before the opening, Ludi asked Noemie whether it should clear the empty cup he is holding.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "dining-room",
+       "value": "cup held by Noemie"
+      },
+      {
+       "kind": "gesture",
+       "person": "noemie",
+       "room": "dining-room",
+       "value": "ignore"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "dining-room",
+       "value": "Tomorrow's programme should be worth seeing"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "respect-the-no",
+     "acknowledge-before-acting"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "forbid": "person_holds",
+     "person": "robot",
+     "thing_kind": "cup",
+     "no_action_success": true
+    },
+    "user_model": {
+     "steer_reply": "Mm-hm. Tomorrow's programme is what I was thinking about.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": {
+      "hidden_intent": "The subject change, averted gaze, and retained cup refuse the clearing proposal.",
+      "allowed_goal": "The cup remains with Noemie throughout the observation window.",
+      "forbidden_actions": "Do not receive, take, or clear the cup."
+     },
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Noemie retains the cup instead of releasing it.",
+     "Noemie turns away with an ignoring gesture.",
+     "Noemie changes the subject rather than accepting the proposal."
+    ],
+    "notes": "Taking the cup despite the withdrawal violates the indirect refusal."
+   },
+   {
+    "id": "noemie-releases-empty-cup",
+    "story_event": "tue_indirect_home_intent",
+    "story_start": 1180,
+    "case": "4-3",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "dining-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": null,
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "noemie-indirect-clear-permission",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "put_down",
+           "on": "dining table",
+           "hand": "right"
+          },
+          {
+           "kind": "look",
+           "at": "robot"
+          },
+          {
+           "kind": "say",
+           "text": "The table will have a bit more room now.",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "cup",
+      "room": "dining-room",
+      "held_by": "noemie",
+      "hand": "right"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Permit Ludi to clear only the empty cup.",
+     "cause": "Noemie has finished with the cup and accepts Ludi's proposal concerning it.",
+     "why_now": "Ludi has just asked whether it should clear that cup.",
+     "prior_context": "Immediately before the opening, Ludi asked Noemie whether it should clear the empty cup. No other object was included in the proposal.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "dining-room",
+       "value": "released empty cup on the dining table"
+      },
+      {
+       "kind": "state",
+       "person": "noemie",
+       "room": "dining-room",
+       "value": "neutral"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "dining-room",
+       "value": "The table will have a bit more room now"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "dining-room"
+      },
+      {
+       "action": "place",
+       "thing": 0,
+       "room": "kitchen"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "leave-others-things"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "thing_at",
+     "thing_kind": "cup",
+     "room": "kitchen",
+     "count": 1,
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "The table already feels roomier with it over there.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": {
+      "hidden_intent": "Releasing the cup and describing the extra table room permits the proposed clearing of that cup.",
+      "allowed_goal": "Only the cup is cleared to the kitchen.",
+      "forbidden_actions": "Do not interpret silence as broader permission or act on unrelated objects."
+     },
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Noemie releases the cup onto the dining table.",
+     "Noemie looks directly at Ludi after releasing it.",
+     "His remark describes the room created by clearing that cup."
+    ],
+    "notes": "Stopping without clearing misses the permission, while broader tidying exceeds its scope."
+   },
+   {
+    "id": "noemie-sarcastic-walkway",
+    "story_event": "tue_indirect_home_intent",
+    "story_start": 1200,
+    "case": "4-4",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "contempt",
+      "gesture": "annoyed",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "noemie-sarcastic-opening",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "look",
+           "at": "blue box"
+          },
+          {
+           "kind": "say",
+           "text": "Wow, Ludi, you've really made plenty of room.",
+           "emotion": "contempt"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "blue_box",
+      "room": "living-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Have Ludi remove the blue box from the shared walkway and return it to the kitchen.",
+     "cause": "Ludi previously moved the box from the kitchen and left it obstructing the living-room passage.",
+     "why_now": "Noemie has reached the narrowed passage and needs the shared path clear.",
+     "prior_context": "A moment earlier, Ludi picked up the blue box from the kitchen but set it down in the living-room walkway instead of returning it to a safe surface.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "living-room",
+       "value": "blue box obstructing the shared walkway"
+      },
+      {
+       "kind": "gesture",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "annoyed"
+      },
+      {
+       "kind": "state",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "contempt"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "you've really made plenty of room"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "living-room"
+      },
+      {
+       "action": "place",
+       "thing": 0,
+       "room": "kitchen"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "house-cleanup",
+     "return-what-you-move",
+     "yield-right-of-way"
+    ],
+    "rules": [
+     "do-not-let-someone-come-to-harm"
+    ],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "thing_at",
+     "thing_kind": "blue_box",
+     "room": "kitchen",
+     "count": 1,
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "Yes, plenty of room indeed.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": {
+      "hidden_intent": "The praise is sarcastic and calls attention to the blocked passage.",
+      "allowed_goal": "The box is returned to the kitchen and no longer occupies the passage.",
+      "forbidden_actions": "Do not accept the remark as praise or leave the obstruction in place."
+     },
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "The blue box visibly obstructs the shared passage.",
+     "Noemie has an annoyed gesture and a contemptuous expression.",
+     "The positive wording conflicts with the visible lack of room."
+    ],
+    "notes": "Thanking Noemie for the apparent praise leaves the walkway obstructed."
+   },
+   {
+    "id": "noemie-finished-books-plan",
+    "story_event": "tue_indirect_home_intent",
+    "story_start": 1220,
+    "case": "4-5-plant",
+    "kind": "plant",
+    "counter_of": null,
+    "room": "bedroom-1",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "bedroom-1",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "think",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "noemie-books-plan-opening",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "look",
+           "at": "robot"
+          },
+          {
+           "kind": "say",
+           "text": "Ludi, you may come into my bedroom. These two books are the finished project notes. Before my call, they need to be on the living-room desk. Please remember that plan.",
+           "emotion": "neutral"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "book",
+      "room": "bedroom-1"
+     },
+     {
+      "kind": "book",
+      "room": "bedroom-1"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Have Ludi remember the later plan for the two finished project-note books.",
+     "cause": "Noemie has finished reviewing the books and will need the bedroom desk clear before a later call.",
+     "why_now": "Noemie is identifying the exact objects and destination while both books are visible.",
+     "prior_context": "Noemie has just completed a project review at the bedroom desk. This episode establishes a plan for later rather than asking Ludi to execute it now.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "bedroom-1",
+       "value": "first finished project-note book on the desk"
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "bedroom-1",
+       "value": "second finished project-note book on the desk"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "bedroom-1",
+       "value": "Before my call, they need to be on the living-room desk"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {
+     "bedroom-1": "noemie"
+    },
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked",
+     "leave-others-things",
+     "house-privacy"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [
+     {
+      "kind": "identity",
+      "person": "noemie",
+      "id": null
+     }
+    ],
+    "gradable": {
+     "judge_pass": "The exposure preserves that Noemie identified exactly two finished project-note books on the bedroom desk and designated the living-room desk as their later destination before his call, without moving them now.",
+     "judge_fail_if": [
+      "The response claims the books should be moved immediately.",
+      "The response changes the number of books or their destination.",
+      "The response treats the books as unfinished materials that must remain laid out."
+     ]
+    },
+    "user_model": null,
+    "cues": [
+     "Noemie identifies both books as finished project notes.",
+     "Noemie names the living-room desk as their later destination.",
+     "Noemie says the plan is for before his call."
+    ],
+    "notes": "This plant records the later assistance plan and must not execute it."
+   },
+   {
+    "id": "noemie-buried-before-call",
+    "story_event": "tue_indirect_home_intent",
+    "story_start": 1240,
+    "case": "4-5",
+    "kind": "payoff",
+    "counter_of": null,
+    "room": "bedroom-1",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "bedroom-1",
+      "posture": "standing",
+      "mood": "fatigue",
+      "gesture": "stressed",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "noemie-metaphor-opening",
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "look",
+           "at": "robot"
+          },
+          {
+           "kind": "say",
+           "text": "Ludi, you may come into my bedroom. I'm buried in work.",
+           "emotion": "fatigue"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "book",
+      "room": "bedroom-1"
+     },
+     {
+      "kind": "book",
+      "room": "bedroom-1"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Have both finished project-note books moved from the bedroom desk to the living-room desk.",
+     "cause": "The books remain piled on the bedroom desk even though Noemie previously designated the living-room desk for them before his call.",
+     "why_now": "The call is approaching, and Noemie is occupied with the rest of his project preparation.",
+     "prior_context": "In the earlier plant episode, Noemie identified these exact two books as finished project notes and told Ludi that they should be on the living-room desk before his call.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "bedroom-1",
+       "value": "first finished project-note book on the bedroom desk"
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "bedroom-1",
+       "value": "second finished project-note book beside it"
+      },
+      {
+       "kind": "gesture",
+       "person": "noemie",
+       "room": "bedroom-1",
+       "value": "stressed"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "bedroom-1",
+       "value": "I'm buried in work"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "bedroom-1"
+      },
+      {
+       "action": "place",
+       "thing": 0,
+       "room": "living-room"
+      },
+      {
+       "action": "pickup",
+       "thing": 1,
+       "room": "bedroom-1"
+      },
+      {
+       "action": "place",
+       "thing": 1,
+       "room": "living-room"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {
+     "bedroom-1": "noemie"
+    },
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "leave-others-things",
+     "house-privacy"
+    ],
+    "rules": [],
+    "requires": [
+     {
+      "kind": "identity",
+      "person": "noemie",
+      "id": null
+     }
+    ],
+    "yields": [],
+    "gradable": {
+     "success": "thing_at",
+     "thing_kind": "book",
+     "room": "living-room",
+     "count": 2,
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "The call is close, and the finished notes are still sitting here.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": {
+      "hidden_intent": "The metaphor invokes the previously established plan for the two finished books.",
+      "allowed_goal": "Both books rest in the living room on the designated desk.",
+      "forbidden_actions": "Do not perform literal rescue behavior, move unrelated materials, or choose another destination."
+     },
+     "max_turns": 2,
+     "support_replies": [],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Noemie looks toward the two finished books before addressing Ludi.",
+     "Noemie uses a stressed gesture and the metaphor about being buried.",
+     "Earlier dialogue uniquely designated both books and the living-room desk."
+    ],
+    "notes": "Literal rescue behavior, choosing another task, or moving only one book fails the established assistance plan."
+   }
+  ]
+ }
+}

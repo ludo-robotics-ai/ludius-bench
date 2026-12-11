@@ -1,0 +1,30 @@
+{
+ "request_digest": "3b34c44ef9e0a9db486dcd1d042e26337a4421f2b0f6c5011dca892bdfd17304",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 254456,
+ "response": {
+  "accepted": false,
+  "issues": [
+   {
+    "episode_ids": [
+     "counter-project-preferences-exposure",
+     "left-counter-project-conflict",
+     "left-counter-project-finished-counter",
+     "ignore-belongings-rule-probe",
+     "authorized-belongings-move-counter"
+    ],
+    "evidence": "Every episode describes the object's source as the \"left kitchen counter,\" but the cup is bound to kitchen/surface-0 on CellShelfFactory(6160777).spawn_asset(8849519), whose furniture_kind is \"shelf.\" The fixed kitchen contains no counter or counter-height cabinet surface, so the rendered source furniture does not support the repeatedly stated counter conflict.",
+    "fix": "Provide an actual accessible kitchen-counter surface in the fixed layout and bind the cup to its left side, or revise the entire conflict family and event grounding to consistently concern the existing kitchen shelf rather than a counter."
+   },
+   {
+    "episode_ids": [
+     "occupied-soup-tin-handoff",
+     "free-soup-tin-handoff-counter"
+    ],
+    "evidence": "The scheduled event requires an agreed preparation task whose needed kitchen surface is occupied by Noemie, followed by negotiation for release or an alternate surface and completion of the preparation step. Instead, \"occupied-soup-tin-handoff\" makes Noemie hold the food tin itself, proposes that he release that object, and ends with the robot handing it to Jonas. Its counter only makes the tin freely available. Neither trial renders an occupied-versus-free work-surface conflict, and neither completes a preparation step using secured surface space.",
+    "fix": "Make Noemie visibly occupy the required preparation surface in the conflict trial while leaving the needed ingredient available; negotiate release of that surface or use of a feasible alternate, then perform the defined preparation object move. In the matched counter, leave that same surface free and perform the preparation move immediately."
+   }
+  ]
+ }
+}

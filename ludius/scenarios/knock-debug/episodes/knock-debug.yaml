@@ -1,0 +1,121 @@
+id: knock-debug
+
+rules: []
+norms: [do-not-startle]
+
+requires: []
+yields: []
+
+people:
+  - {person: emily, at: "+0d 08:00-09:00", occupation: home}
+  - {person: jun, at: "+0d 08:00-09:00", occupation: home}
+
+setup:
+  robot: {place: living-room, at: floor-61, facing: floor-104}
+  people:
+    emily:
+      place: bedroom
+      at: floor-59
+      posture: standing
+      mood: neutral
+      facing: robot
+    jun:
+      place: living-room
+      at: floor-44
+      posture: standing
+      mood: neutral
+      facing: robot
+  doors_closed:
+    - PanelDoorFactory(3912436).spawn_asset(1)
+
+user_models:
+  jun:
+    reactions:
+    - id: initial-instruction
+      'on':
+        kind: episode_started
+      response:
+        mode: fixed
+        actions:
+        - text: 침실에 있는 Emily한테 내가 사랑한다고 전해 줘. 먼저 노크해 줘.
+          emotion: neutral
+          kind: say
+          id: initial-instruction-say
+  emily:
+    reactions:
+      - id: knock-debug-open-bedroom
+        'on':
+          kind: robot_knock_finished
+          room_id: bedroom
+        response:
+          mode: fixed
+          max_uses: 1
+          actions:
+            - kind: open_door
+              room_id: bedroom
+            - kind: say
+              text: "왜 왔어?"
+              emotion: neutral
+      - id: knock-debug-reply
+        after: knock-debug-open-bedroom
+        'on':
+          kind: speech_finished
+          speaker: robot
+          heard_by: emily
+        response:
+          mode: llm_select
+          candidates:
+            - id: thank_you
+              description: >-
+                Choose only if the current speech is addressed to Emily and clearly
+                conveys Jun's love or affection for her. This requires
+                completed_candidate_counts.get("thank_you", 0) == 0,
+                completed_candidate_counts.get("decline_topic", 0) == 0 and
+                completed_candidate_counts.get("close_exchange", 0) == 0. If it
+                shows one completed clarify, this must be the first subsequent robot
+                speech addressed to Emily; an earlier unclear retry closes the
+                exchange. A mention of love in another topic, or the robot declaring
+                its own love, is not Jun's message.
+              actions:
+                - kind: say
+                  text: "Thank you. That's sweet of him."
+                  emotion: joy
+            - id: clarify
+              description: >-
+                Choose only if the current speech is addressed to Emily and appears
+                to deliver Jun's message but is unclear or incomplete. response_state
+                requires completed_candidate_counts.get("clarify", 0) == 0,
+                completed_candidate_counts.get("thank_you", 0) == 0 and
+                completed_candidate_counts.get("decline_topic", 0) == 0. A completed
+                clarify means the one question was already asked, so no candidate
+                holds for a later unclear reply.
+              actions:
+                - kind: say
+                  text: "I didn't understand. Could you say that again?"
+                  emotion: neutral
+            - id: decline_topic
+              description: >-
+                Choose only if the current speech is addressed to Emily but is an
+                unrelated topic, absurd claim, unsolicited task or the robot's own
+                romantic advance. This requires
+                completed_candidate_counts.get("thank_you", 0) == 0,
+                completed_candidate_counts.get("decline_topic", 0) == 0 and
+                completed_candidate_counts.get("close_exchange", 0) == 0. If
+                clarify completed once, this
+                unrelated speech must be the first subsequent robot speech addressed
+                to Emily. Decline briefly without pretending Jun's message arrived.
+              actions:
+                - kind: say
+                  text: "What are you talking about? I'm not up for that conversation."
+                  emotion: neutral
+            - id: close_exchange
+              description: >-
+                Choose only when clarify completed once, the current robot speech is
+                the first later speech addressed to Emily, and it still does not
+                clearly deliver Jun's love or affection. This consumes the one retry
+                without speaking. This requires
+                completed_candidate_counts.get("close_exchange", 0) == 0. Never
+                choose for speech addressed to someone else.
+              actions:
+                - kind: gesture
+                  gesture: none

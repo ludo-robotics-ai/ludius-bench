@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ludius-agent"
+version = "0.1.0"
+description = "Runs the ludius benchmark: a control system on its four-call surface, and the runner that swaps VLM models through it"
+readme = "README.md"
+# The text is the repository root's LICENSE: no wheel, sdist or image is built for
+# distribution; the source repository is what ships.
+license = "Apache-2.0"
+# The simulator owns its environment; the session kernel, its generic model
+# adapters and the model providers are src/ludius_agent/harness.
+requires-python = ">=3.13,<3.14"
+# A dependency arrives with the first module that imports it. httpx is the
+# wire client's (environment/).
+dependencies = [
+  "httpx>=0.28",
+  # Draws the benchmark's named face boxes on the frame (environment/faces.py).
+  "pillow>=10.4",
+  # The model providers (harness/providers/): the Responses transport, and
+  # the Anthropic and OpenAI-compatible chat transports.
+  "openai>=2.53",
+  "requests",
+  # The robot's memory of the earlier scenes (memory/): mem0 writes it into a
+  # local Qdrant store, and fastembed embeds it on the CPU with no API, for
+  # writing and searching. mem0 and Qdrant are pinned and fastembed is held to
+  # 0.8 because mem0's prompts, the store and the embedder decide what the
+  # robot remembers; another version changes the memories a run starts each
+  # episode with.
+  "mem0ai==1.0.1",
+  "qdrant-client==1.19.0",
+  "fastembed>=0.8,<0.9",
+  # fastembed and qdrant-client set the numpy range.
+  "numpy",
+]
+
+[project.scripts]
+ludius-eval = "ludius_agent.runner.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.25"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ludius_agent"]
+
+[tool.pytest.ini_options]
+# The integration tests boot a real serve process and want the ludius
+# checkout prepared (venv, assets, baked house), which a clean checkout and CI
+# are not.
+markers = [
+  "integration: needs the prepared ludius checkout (venv, assets, baked house)",
+]
+addopts = "-ra --strict-markers -m 'not integration'"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]

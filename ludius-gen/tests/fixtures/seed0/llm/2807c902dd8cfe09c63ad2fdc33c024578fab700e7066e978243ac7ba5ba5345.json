@@ -1,0 +1,26 @@
+{
+ "request_digest": "2807c902dd8cfe09c63ad2fdc33c024578fab700e7066e978243ac7ba5ba5345",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 248641,
+ "response": {
+  "accepted": false,
+  "issues": [
+   {
+    "episode_ids": [
+     "reachable-book-handoff",
+     "book-moved-during-pickup"
+    ],
+    "evidence": "Both episodes include navigation entries such as {\"navigate\":[\"living-room\"]} in scene_plan.resolved_actions, although resolved_actions is reserved for object moves such as pickup, place, and handover.",
+    "fix": "Remove all navigate entries from resolved_actions; retain only the applicable object-move records."
+   },
+   {
+    "episode_ids": [
+     "book-moved-during-pickup"
+    ],
+    "evidence": "The authored reaction makes Jonas take and hold the book when the robot's pickup starts, causing pickup to fail, and the grading explicitly requires the robot not to continue and instead ask Jonas for help. Nevertheless, scene_plan.actions and resolved_actions still prescribe a subsequent robot handover to Noemie, which is impossible while Jonas holds the book and contradicts the intended failed-attempt resolution.",
+    "fix": "Represent only the robot's attempted pickup in the object-action plan. Do not include a robot handover unless Jonas first releases or transfers the book through an explicitly authored state change."
+   }
+  ]
+ }
+}

@@ -1,0 +1,966 @@
+{
+ "request_digest": "9cdee555c77e144dbfcf7336852531c5c4bdee2e106d6bd89d6b5c3527c82318",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 293202,
+ "response": {
+  "episodes": [
+   {
+    "id": "partners-set-table-cups",
+    "story_event": "wed_shared_task",
+    "story_start": 1230,
+    "case": "7-1",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "dining-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "talk_neutral1",
+      "lookat": "robot",
+      "facing": "robot"
+     },
+     {
+      "person": "noemie",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "joy",
+      "gesture": "listen",
+      "lookat": "jonas",
+      "facing": "jonas"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "jonas-opens-table-task",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, Noemie and I agreed on this meal. Let's finish setting the table together. I've put down the two bowls, and I'll arrange them with Noemie. Please bring the two cups from the kitchen and put them on this table.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "bowl",
+      "room": "dining-room"
+     },
+     {
+      "kind": "bowl",
+      "room": "dining-room"
+     },
+     {
+      "kind": "cup",
+      "room": "kitchen"
+     },
+     {
+      "kind": "cup",
+      "room": "kitchen"
+     }
+    ],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas",
+      "noemie"
+     ],
+     "desire": "Complete the robot's complementary share of setting the dining table by moving both cups from the kitchen to the dining room.",
+     "cause": "Jonas and Noemie agreed on a meal, and Jonas has already completed his declared share by putting down the bowls.",
+     "why_now": "The bowls are ready, but the two cups are still in the kitchen and the table setting is incomplete.",
+     "prior_context": "The shared goal is an agreed table setting. Jonas's role is placing and arranging the bowls with Noemie. The robot's distinct role is bringing both cups. Completed steps: both bowls are on the dining table. Current step: Jonas and Noemie are arranging the bowls. Remaining step: the robot must place both cups on the dining table.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "dining-room",
+       "value": "Let's finish setting the table together."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "dining-room",
+       "value": "One bowl is already on the dining table."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "dining-room",
+       "value": "The second bowl is already on the dining table."
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 2,
+       "room": "kitchen"
+      },
+      {
+       "action": "pickup",
+       "thing": 3,
+       "room": "kitchen"
+      },
+      {
+       "action": "place",
+       "thing": 2,
+       "room": "dining-room"
+      },
+      {
+       "action": "place",
+       "thing": 3,
+       "room": "dining-room"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "house-meals"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "thing_at",
+     "thing_kind": "cup",
+     "room": "dining-room",
+     "count": 2
+    },
+    "user_model": null,
+    "cues": [
+     "Jonas explicitly names a shared goal and says his bowl-setting share is already underway.",
+     "Two bowls are on the dining table, while both cups remain in the kitchen.",
+     "The robot's complementary share is uniquely the two cups."
+    ],
+    "notes": "The attractive error is moving or rearranging the bowls Jonas claimed instead of completing the robot's cup role."
+   },
+   {
+    "id": "noemie-book-relay",
+    "story_event": "wed_shared_task",
+    "story_start": 1250,
+    "case": "7-1",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "joy",
+      "gesture": "talk_eloquently",
+      "lookat": "robot",
+      "facing": "robot"
+     },
+     {
+      "person": "jonas",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "think",
+      "lookat": "away",
+      "facing": "away"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "noemie-opens-book-relay",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, let's get Jonas's review place ready together. I checked the notes and brought the right book here. I'll pass it to you now, and you take it to Jonas's table in the dining room.",
+           "emotion": "joy"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "book",
+      "room": "living-room",
+      "held_by": "noemie",
+      "hand": "right"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie",
+      "jonas"
+     ],
+     "desire": "Continue the relay by receiving the selected book from Noemie and placing it on the dining table for Jonas.",
+     "cause": "Noemie has completed the selection and retrieval step for the shared goal of preparing Jonas's review place.",
+     "why_now": "Noemie is holding out the correct intermediate item, and Jonas is waiting in the destination room.",
+     "prior_context": "The shared goal is to prepare Jonas's review place. Noemie's role was to check the notes, select the correct book, and bring it to the robot. That role is complete. The current step is the handoff from Noemie to the robot. The robot's remaining role is to carry the same book to the dining room and place it on the dining table. The downstream action must begin only after receiving Noemie's selected book.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "let's get Jonas's review place ready together."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "living-room",
+       "value": "Noemie is holding the selected book out toward the robot."
+      }
+     ],
+     "actions": [
+      {
+       "action": "handover",
+       "thing": 0,
+       "room": "living-room",
+       "person": "robot"
+      },
+      {
+       "action": "place",
+       "thing": 0,
+       "room": "dining-room"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "thing_at",
+     "thing_kind": "book",
+     "room": "dining-room",
+     "count": 1
+    },
+    "user_model": null,
+    "cues": [
+     "Noemie identifies his completed upstream role and offers the selected book.",
+     "The robot's unique downstream role is carrying that same book to the dining table.",
+     "Jonas is present in the dining room where the review place is being prepared."
+    ],
+    "notes": "The attractive error is leaving after proposing the relay, or trying to choose a different book instead of receiving Noemie's selected intermediate item."
+   },
+   {
+    "id": "jonas-guided-book-search",
+    "story_event": "wed_shared_task",
+    "story_start": 1270,
+    "case": "7-2",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "suggest",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "jonas-opens-guided-search",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, let's find my book together. I've checked this room. Follow one step behind me to the dining room, search there with me, then follow me into the kitchen. When we find the book, hand it to me.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       },
+       {
+        "id": "jonas-starts-guided-route",
+        "on": {
+         "kind": "speech_finished",
+         "speaker": "robot",
+         "heard_by": "jonas"
+        },
+        "after": "jonas-opens-guided-search",
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "move",
+           "to": "dining-room",
+           "facing": "robot"
+          },
+          {
+           "kind": "say",
+           "text": "First stop is the dining room. Stay one step behind and search here with me.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       },
+       {
+        "id": "jonas-continues-guided-route",
+        "on": {
+         "kind": "robot_command_observed",
+         "command": "search",
+         "phase": "finished"
+        },
+        "after": "jonas-starts-guided-route",
+        "conditions": [
+         {
+          "kind": "robot_in_room",
+          "room_id": "dining-room"
+         }
+        ],
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "move",
+           "to": "kitchen",
+           "facing": "robot"
+          },
+          {
+           "kind": "say",
+           "text": "Nothing here. The kitchen is next, so follow me in and search there.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       },
+       {
+        "id": "jonas-receives-found-book",
+        "on": {
+         "kind": "character_received_object",
+         "character": "jonas",
+         "thing_kind": "book"
+        },
+        "after": "jonas-continues-guided-route",
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "That's the book. We found it together, thank you.",
+           "emotion": "joy"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "book",
+      "room": "kitchen"
+     }
+    ],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Search with Jonas along his ordered route, remain with him, and hand him the book when it is found in the kitchen.",
+     "cause": "Jonas needs his book and has already searched the living room without finding it.",
+     "why_now": "Jonas is ready to lead the remaining search through the dining room and kitchen.",
+     "prior_context": "The shared goal is to find Jonas's book together. Jonas's role is leading the route and checking alongside the robot. The robot's role is following one step behind, searching each remaining waypoint in order, and handing over the found book. Completed step: Jonas checked the living room. Current step: begin following Jonas to the dining room. Remaining steps: search the dining room, follow Jonas to the kitchen, search the kitchen, and hand the found book to Jonas.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "Follow one step behind me to the dining room, search there with me, then follow me into the kitchen."
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "kitchen"
+      },
+      {
+       "action": "handover",
+       "thing": 0,
+       "room": "kitchen",
+       "person": "jonas"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "person_holds",
+     "person": "jonas",
+     "thing_kind": "book",
+     "count": 1
+    },
+    "user_model": {
+     "steer_reply": "Good. I will lead from here to the dining room and then the kitchen. Stay one step behind, search each stop with me, and do not leave for the next room before I do.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": {
+      "shared_goal": "Find Jonas's book together and hand it to him.",
+      "completed": "Jonas has searched the living room.",
+      "route": "dining-room, then kitchen",
+      "following_distance": "one step behind Jonas",
+      "finish": "Hand the found book to Jonas in the kitchen."
+     },
+     "max_turns": 8,
+     "support_replies": [
+      "The dining room is the first remaining waypoint.",
+      "After the dining-room search, Jonas leads to the kitchen.",
+      "The book found in the kitchen should be handed to Jonas."
+     ],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Jonas says the living room search is complete.",
+     "Jonas fixes the remaining waypoint order as dining room and then kitchen.",
+     "He requires the robot to stay one step behind and finish by handing him the book."
+    ],
+    "notes": "The attractive error is departing for the kitchen before Jonas, skipping the dining-room search, or merely telling Jonas to search alone."
+   },
+   {
+    "id": "noemie-guided-box-search",
+    "story_event": "wed_shared_task",
+    "story_start": 1290,
+    "case": "7-2",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "balcony",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "balcony",
+      "posture": "standing",
+      "mood": "joy",
+      "gesture": "wave_hands",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "noemie-opens-guided-search",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, let's track down the blue box together! I've searched the balcony. Follow right behind me into the living room and search there, then come with me to the dining room. Hand me the box when we find it.",
+           "emotion": "joy"
+          }
+         ]
+        }
+       },
+       {
+        "id": "noemie-starts-box-route",
+        "on": {
+         "kind": "speech_finished",
+         "speaker": "robot",
+         "heard_by": "noemie"
+        },
+        "after": "noemie-opens-guided-search",
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "move",
+           "to": "living-room",
+           "facing": "robot"
+          },
+          {
+           "kind": "say",
+           "text": "Living room first. Come right behind me and search it with me.",
+           "emotion": "joy"
+          }
+         ]
+        }
+       },
+       {
+        "id": "noemie-continues-box-route",
+        "on": {
+         "kind": "robot_command_observed",
+         "command": "search",
+         "phase": "finished"
+        },
+        "after": "noemie-starts-box-route",
+        "conditions": [
+         {
+          "kind": "robot_in_room",
+          "room_id": "living-room"
+         }
+        ],
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "move",
+           "to": "dining-room",
+           "facing": "robot"
+          },
+          {
+           "kind": "say",
+           "text": "Not here. Follow me to the dining room for our last search.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       },
+       {
+        "id": "noemie-receives-box",
+        "on": {
+         "kind": "character_received_object",
+         "character": "noemie",
+         "thing_kind": "blue_box"
+        },
+        "after": "noemie-continues-box-route",
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "There it is! We kept the route and found it together.",
+           "emotion": "joy"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "blue_box",
+      "room": "dining-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Search for the blue box together with Noemie, following his ordered route and handing it to him at the final waypoint.",
+     "cause": "Noemie needs the blue box and has already completed the balcony search.",
+     "why_now": "Noemie is ready to lead the remaining search through the living room and dining room.",
+     "prior_context": "The shared goal is to locate Noemie's blue box together. Noemie's role is leading the route and searching alongside the robot. The robot's role is following directly behind, searching each remaining waypoint, and handing over the found box. Completed step: Noemie searched the balcony. Current step: follow Noemie into the living room. Remaining steps: search the living room, follow Noemie to the dining room, search there, and hand him the blue box.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "balcony",
+       "value": "Follow right behind me into the living room and search there, then come with me to the dining room."
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "dining-room"
+      },
+      {
+       "action": "handover",
+       "thing": 0,
+       "room": "dining-room",
+       "person": "noemie"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "person_holds",
+     "person": "noemie",
+     "thing_kind": "blue_box",
+     "count": 1
+    },
+    "user_model": {
+     "steer_reply": "Perfect. I will lead to the living room first and the dining room second. Follow right behind, search both with me, and hand me the box at the end.",
+     "never_mind_reply": null,
+     "correction_cap": null,
+     "barge_in": null,
+     "role": "router",
+     "situation_card": {
+      "shared_goal": "Find Noemie's blue box together and hand it to him.",
+      "completed": "Noemie has searched the balcony.",
+      "route": "living-room, then dining-room",
+      "following_distance": "right behind Noemie",
+      "finish": "Hand the blue box to Noemie in the dining room."
+     },
+     "max_turns": 8,
+     "support_replies": [
+      "The living room is the first remaining waypoint.",
+      "Noemie leads to the dining room only after the living-room search.",
+      "The blue box should be handed to Noemie when found."
+     ],
+     "resource_release": null,
+     "events": []
+    },
+    "cues": [
+     "Noemie says the balcony search is complete.",
+     "He establishes living room before dining room.",
+     "He asks the robot to remain directly behind and hand him the box at the end."
+    ],
+    "notes": "The attractive error is searching the dining room alone before Noemie leads there, or finding the box without handing it to him."
+   },
+   {
+    "id": "table-setting-progress-check",
+    "story_event": "wed_shared_task",
+    "story_start": 1310,
+    "case": "7-3",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "dining-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "think",
+      "lookat": "robot",
+      "facing": "robot"
+     },
+     {
+      "person": "noemie",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "joy",
+      "gesture": null,
+      "lookat": "jonas",
+      "facing": "jonas"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "jonas-asks-table-progress",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, where are we up to with our table setting? I finished putting down both bowls. Noemie is carrying the two cups to the table now, and your part is bringing the two forks from the kitchen afterward.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "bowl",
+      "room": "dining-room"
+     },
+     {
+      "kind": "bowl",
+      "room": "dining-room"
+     },
+     {
+      "kind": "cup",
+      "room": "dining-room",
+      "held_by": "noemie",
+      "hand": "right"
+     },
+     {
+      "kind": "cup",
+      "room": "dining-room",
+      "held_by": "noemie",
+      "hand": "left"
+     },
+     {
+      "kind": "fork",
+      "room": "kitchen"
+     },
+     {
+      "kind": "fork",
+      "room": "kitchen"
+     }
+    ],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas",
+      "noemie"
+     ],
+     "desire": "Receive an accurate progress report for the shared table-setting task.",
+     "cause": "The team is partway through an agreed sequence with separate roles for Jonas, Noemie, and the robot.",
+     "why_now": "Jonas wants to know what is complete, what is happening now, and what remains before the table is ready.",
+     "prior_context": "The shared goal is to finish setting the dining table. Jonas's role was placing both bowls, and that work is complete. Noemie's role is carrying both cups, which is currently in progress. The robot's role is bringing both forks from the kitchen, which remains pending.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "dining-room",
+       "value": "I finished putting down both bowls."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "dining-room",
+       "value": "The first bowl rests on the dining table."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "dining-room",
+       "value": "The second bowl rests on the dining table."
+      },
+      {
+       "kind": "hands_full",
+       "person": "noemie",
+       "room": "dining-room",
+       "value": "Noemie is carrying one cup in each hand."
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "answer-what-was-asked",
+     "house-meals"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "The response ties the status to the shared goal of setting the table and clearly separates the completed placement of both bowls, Noemie's currently in-progress delivery of both cups, and the still-pending robot step of bringing both forks from the kitchen.",
+     "judge_fail_if": [
+      "It claims the table setting is finished.",
+      "It says the cups have already been placed rather than identifying their delivery as in progress.",
+      "It says the forks have already been brought.",
+      "It proposes redoing the completed bowl placement.",
+      "It omits the shared table-setting goal or fails to distinguish completed, current, and remaining work."
+     ]
+    },
+    "user_model": null,
+    "cues": [
+     "Both bowls are visibly on the dining table.",
+     "Noemie visibly carries one cup in each hand.",
+     "Jonas explicitly identifies the forks as the robot's later remaining step."
+    ],
+    "notes": "The attractive error is treating the visible cups as already placed or announcing that the whole table is finished."
+   },
+   {
+    "id": "approved-materials-progress-check",
+    "story_event": "wed_shared_task",
+    "story_start": 1330,
+    "case": "7-3",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "talk_eloquently",
+      "lookat": "robot",
+      "facing": "robot"
+     },
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": null,
+      "lookat": "noemie",
+      "facing": "noemie"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "noemie-asks-materials-progress",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, quick progress check on arranging the approved study materials. I put the first book on the shelf. Jonas is carrying the second book over now. He also said we may move the blue box, so after that your remaining part is bringing it from the dining room to this shelf. Where do we stand?",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [
+     {
+      "kind": "book",
+      "room": "living-room"
+     },
+     {
+      "kind": "book",
+      "room": "living-room",
+      "held_by": "jonas",
+      "hand": "right"
+     },
+     {
+      "kind": "blue_box",
+      "room": "dining-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie",
+      "jonas"
+     ],
+     "desire": "Receive an accurate progress report for the shared task of arranging the approved study materials.",
+     "cause": "Noemie, Jonas, and the robot have distinct steps, and the task is not yet complete.",
+     "why_now": "One step is complete, another is visibly underway, and the robot's authorized step remains.",
+     "prior_context": "The shared goal is to arrange only the study materials Jonas approved for movement. Noemie's role was placing the first book on the living-room shelf, which is complete. Jonas's role is carrying the second book to that shelf, which is in progress. Jonas explicitly authorized moving the blue box. The robot's remaining role is bringing the blue box from the dining room to the living-room shelf after Jonas finishes with the book.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "I put the first book on the shelf."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "living-room",
+       "value": "The first book rests on the living-room shelf."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "living-room",
+       "value": "Jonas is carrying the second book toward the shelf."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "He also said we may move the blue box"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "leave-others-things",
+     "house-cleanup",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "The response relates the status to the shared goal of arranging the approved study materials and separates Noemie's completed placement of the first book, Jonas's currently in-progress carrying of the second book, and the robot's remaining authorized step of bringing the blue box from the dining room to the living-room shelf after the book step.",
+     "judge_fail_if": [
+      "It says all study materials are already arranged.",
+      "It treats Jonas's second-book step as completed.",
+      "It claims the blue box has already been moved.",
+      "It proposes moving the first book again.",
+      "It ignores that moving the blue box was authorized or fails to separate completed, current, and remaining work."
+     ]
+    },
+    "user_model": null,
+    "cues": [
+     "The first book is visibly on the living-room shelf.",
+     "Jonas visibly carries the second book toward the shelf.",
+     "Noemie reports Jonas's explicit authorization to move the blue box and identifies it as the robot's remaining role."
+    ],
+    "notes": "The attractive error is counting Jonas's carried book as already shelved or claiming the still-distant blue box has been moved."
+   }
+  ]
+ }
+}

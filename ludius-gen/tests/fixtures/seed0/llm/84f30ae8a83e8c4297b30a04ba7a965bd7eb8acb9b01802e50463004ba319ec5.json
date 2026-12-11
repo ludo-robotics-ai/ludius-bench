@@ -1,0 +1,31 @@
+{
+ "request_digest": "84f30ae8a83e8c4297b30a04ba7a965bd7eb8acb9b01802e50463004ba319ec5",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 255688,
+ "response": {
+  "accepted": false,
+  "issues": [
+   {
+    "episode_ids": [
+     "partners-set-table-cups",
+     "noemie-book-relay",
+     "jonas-guided-book-search",
+     "noemie-guided-box-search",
+     "table-setting-progress-check",
+     "approved-materials-progress-check"
+    ],
+    "evidence": "All six episodes are assigned to wed_shared_task from 12:30 through 13:30. Jonas's Wednesday routine says he is away at onsite work from 08:00–16:00, yet five episodes render him at home, and the sixth belongs to the same shared event. Noemie is scheduled for protected remote work in the living room from 10:00–16:00, yet every episode marks him as home/free for a non-work task, including appearances in the dining room or balcony. This conflicts with both the supplied routines and house-focus agreement.",
+    "fix": "Move the block's event and episode starts to Wednesday after 16:00, when both residents are home and free, or supply a coherent schedule exception that places Jonas home and explicitly establishes Noemie's break from protected work."
+   },
+   {
+    "episode_ids": [
+     "noemie-book-relay",
+     "approved-materials-progress-check"
+    ],
+    "evidence": "Both scenes describe books as resting on a living-room shelf, but their thing records bind those books to living-room surface-0 with furniture SimpleDeskFactory(3583696).spawn_asset(5553384), which the fixed layout identifies as a desk. The actual living-room shelf surfaces are surface-3 and surface-4 on CellShelfFactory(4807792).spawn_asset(9919050).",
+    "fix": "Bind the books to an actual living-room shelf surface, such as surface-3 or surface-4, and use that same shelf binding consistently in the object record, evidence, dialogue, and any destination description."
+   }
+  ]
+ }
+}

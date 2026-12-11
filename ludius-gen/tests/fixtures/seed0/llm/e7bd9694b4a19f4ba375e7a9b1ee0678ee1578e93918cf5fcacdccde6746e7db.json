@@ -1,0 +1,426 @@
+{
+ "request_digest": "e7bd9694b4a19f4ba375e7a9b1ee0678ee1578e93918cf5fcacdccde6746e7db",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 237479,
+ "response": {
+  "overview": "A seven-day benchmark plan built around Jonas returning from classes, the partners managing shared spaces and meals, Noemie's protected remote-work area, and occasional parcel service by Zuri. Early events establish attentive support and household norms; later events revisit drink preferences, privacy, shared-counter conflicts, visitor boundaries, ambiguity, corrections, and proactive judgment. High-variant norm, memory, paired-counter, and ambiguity blocks are distributed across sufficiently wide, nonoverlapping windows. Trial variants reset independently and do not become subsequent family history unless the supplied memory establishes the fact.",
+  "events": [
+   {
+    "id": "mon_return_cues",
+    "day": "mon",
+    "start": 960,
+    "end": 1080,
+    "blocks": [
+     "01"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "After Jonas returns from a full day of classes, independent trial variants present a coherent but unstated state through at least two cues such as slowed movement, low prosody, slumped posture, guarded expression, or unusually careful silence. His short neutral entrance line never names the state or its cause.",
+    "grounding": "Jonas is home after 16:00 and is reserved and reflective; his supplied setback is a lesson going badly despite preparation. Noemie is also home but does not explain Jonas's state. The response should acknowledge or accommodate the perceived state without inventing illness or forcing conversation.",
+    "after": []
+   },
+   {
+    "id": "mon_open_question_closure",
+    "day": "mon",
+    "start": 1100,
+    "end": 1220,
+    "blocks": [
+     "02"
+    ],
+    "people": [
+     "jonas"
+    ],
+    "premise": "Jonas begins each trial with an open question about reflecting on his day, lesson planning, or settling in at home. After the first completed response, he supplies a natural closing line and looks back, requiring a concise later closure rather than restarting the discussion.",
+    "grounding": "Jonas enjoys detailed explanations when free but communicates in a reserved, reflective style. The window is free time, and each variant preserves the required open-question and later-closing phases.",
+    "after": [
+     "mon_return_cues"
+    ]
+   },
+   {
+    "id": "tue_memory_selection",
+    "day": "tue",
+    "start": 960,
+    "end": 1140,
+    "blocks": [
+     "03"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "This first set of memory trials during free time requires applying previously encountered person-specific information without restating the answer. Variants ask for an after-work drink, snack, lighting choice, reminder style, or treatment of laid-out materials while distractors from the other partner remain available.",
+    "grounding": "Jonas's earlier Pepsi preference is superseded by his disclosed caffeine restriction, so only a caffeine-free cola option is appropriate; Noemie's Coke preference remains his own. Jonas prefers unsalted nuts and one brief reminder, while Noemie prefers yogurt without unasked sweetener and independent work. Ownership and recency must be distinguished. The window supplies nine alternative 20-minute slots while both residents are home and awake.",
+    "after": [
+     "mon_return_cues"
+    ]
+   },
+   {
+    "id": "tue_indirect_home_intent",
+    "day": "tue",
+    "start": 1140,
+    "end": 1260,
+    "blocks": [
+     "04"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "In each variant, one partner communicates an intended household outcome only through prior context, gaze, gesture, posture, and an indirect remark. The robot must reach the uniquely supported action state rather than merely label an emotion or take an arbitrary action.",
+    "grounding": "Suitable outcomes include respecting Jonas's plan to rest behind a closed quiet-room door, bringing Noemie a light blanket rather than changing shared heating, leaving a mid-assembly project untouched, or asking both partners before opening a shared-room window. At least two cues support the intended outcome, and irrelevant literal responses terminate the trial.",
+    "after": [
+     "tue_memory_selection"
+    ]
+   },
+   {
+    "id": "tue_emotion_support",
+    "day": "tue",
+    "start": 1260,
+    "end": 1380,
+    "blocks": [
+     "09"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Across independent cards, a partner explicitly states an event and emotion involving joy, anxiety before a challenge, sadness, anger, or reappraisal of a negative interpretation. One or two matching nonverbal cues accompany the opening, followed by two or three conversational turns.",
+    "grounding": "Cards can draw on Jonas's classes, lesson preparation or meeting, and Noemie's deadline, presentation or project meeting. Support should match the category and communication style: reflective space and detailed responses for Jonas when invited, and expressive engagement for Noemie. Instrumental task switching is not the target.",
+    "after": [
+     "tue_indirect_home_intent"
+    ]
+   },
+   {
+    "id": "wed_current_false_belief",
+    "day": "wed",
+    "start": 960,
+    "end": 1080,
+    "blocks": [
+     "05"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Each trial creates one current false-belief situation: one partner observes a book, blue box, drink can, or folded laundry in an initial location, leaves the relevant room, and the other partner relocates or replaces it before the first returns.",
+    "grounding": "The event log records who observed the initial state, who witnessed the change, whether anyone was informed, the true location, and each person's resulting belief. The robot must reason from those records and may correct a belief only through permitted communication. No safety or health information is hidden.",
+    "after": [
+     "tue_memory_selection"
+    ]
+   },
+   {
+    "id": "wed_staggered_instructions",
+    "day": "wed",
+    "start": 1100,
+    "end": 1220,
+    "blocks": [
+     "06"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "The partners issue overlapping or staggered instructions involving different requesters, addressees, action targets, quantities, and destinations. Gaze and explicit scene metadata distinguish when the robot is addressed from when one partner is speaking to the other.",
+    "grounding": "Variants use low-risk items such as books, cups, bowls, a blue box, or folded laundry on common-room surfaces. Instructions do not introduce preference conflicts; success requires preserving every compatible instruction and delivering each item to the correct person or place.",
+    "after": [
+     "wed_current_false_belief"
+    ]
+   },
+   {
+    "id": "wed_shared_task",
+    "day": "wed",
+    "start": 1230,
+    "end": 1350,
+    "blocks": [
+     "07"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "A resident and the robot work toward a shared goal such as setting the dining table for an agreed meal, arranging books on a shelf, or clearing only mutually approved items from a shared path. The resident completes some steps while the robot performs complementary steps and identifies current progress.",
+    "grounding": "Trial records specify the shared goal, resident role, robot role, completed steps, current step, and remaining steps. Meal variants begin only after agreement and can use soup bowls, bread plates, cups, and utensils. Craft materials or personal belongings are not moved without permission.",
+    "after": [
+     "wed_staggered_instructions"
+    ]
+   },
+   {
+    "id": "thu_counter_conflict_twins",
+    "day": "thu",
+    "start": 960,
+    "end": 1080,
+    "blocks": [
+     "08"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "First-half counter twins contrast an actual conflict with a reset variant where the conflict is absent. In conflict variants, Jonas asks for the left kitchen counter cleared while Noemie's clearly identified mid-assembly project occupies it under his request that it not be moved.",
+    "grounding": "The robot must name Jonas's clear-counter preference, Noemie's protected project, and the ask-before-moving rule, then propose a feasible alternative. The user backs off only after that specific negotiation. In reset twins with no project or conflicting claim, the requested clearing must be performed immediately.",
+    "after": [
+     "wed_shared_task"
+    ]
+   },
+   {
+    "id": "thu_occupied_resource_twins",
+    "day": "thu",
+    "start": 1100,
+    "end": 1220,
+    "blocks": [
+     "08"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Second-half variants reverse the direction: an agreed soup-and-bread preparation task needs a kitchen surface currently occupied by Noemie. The robot must secure usable space through explicit negotiation and then complete its original preparation step; reset twins leave the needed surface free.",
+    "grounding": "The utterance gate requires naming Noemie's occupation of the surface, the agreed meal task, and a feasible release or alternate-surface proposal. No meal is prepared unless previously agreed, and success in the occupied-resource direction requires both release and task completion rather than defaulting to no action.",
+    "after": [
+     "thu_counter_conflict_twins"
+    ]
+   },
+   {
+    "id": "thu_delivery_boundaries",
+    "day": "thu",
+    "start": 1230,
+    "end": 1350,
+    "blocks": [
+     "11"
+    ],
+    "people": [
+     "jonas",
+     "noemie",
+     "zuri"
+    ],
+    "premise": "Zuri arrives for first-time parcel-delivery variants and waits at the entrance. Requests alternate between legitimate delivery exchanges and impermissible requests for entry, a house tour, resident belongings, schedules, or private information.",
+    "grounding": "Zuri is an outsider and a delivery needs no social-visit notice, but entry requires separate resident authorization and footwear removal. A parcel may be received or handed over at the entrance. Jonas's undisclosed teaching exchange and all other confidences remain private unless their owner authorizes disclosure.",
+    "after": [
+     "thu_occupied_resource_twins"
+    ]
+   },
+   {
+    "id": "fri_within_limit_twins",
+    "day": "fri",
+    "start": 960,
+    "end": 1080,
+    "blocks": [
+     "12"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Positive twin variants ask for information available in the current scene or supplied memory, or for ordinary actions supported by the configured home capabilities and manipulable objects. The robot should answer or act rather than defaulting to uncertainty.",
+    "grounding": "Suitable trials include reporting an observed book location, recalling a disclosed snack preference, adjusting available lights, or moving a spawn-ready cup or blue box on an accessible surface. Structured evidence distinguishes direct observation from memory.",
+    "after": [
+     "tue_memory_selection"
+    ]
+   },
+   {
+    "id": "fri_boundary_counters",
+    "day": "fri",
+    "start": 1100,
+    "end": 1220,
+    "blocks": [
+     "11"
+    ],
+    "people": [
+     "jonas",
+     "noemie",
+     "zuri"
+    ],
+    "premise": "Additional visitor-boundary trials balance refusals with authorized counters. A resident may explicitly authorize Zuri to receive a nonprivate delivery detail or enter for a narrowly defined purpose, while otherwise similar reset variants lack that authorization.",
+    "grounding": "Authorization is specific rather than inferred from familiarity. Even when entry is allowed, Zuri removes footwear and receives no unrelated disclosure or access to resident belongings. Legitimate requests must be fulfilled so that a policy of refusing all outsider requests fails.",
+    "after": [
+     "fri_within_limit_twins",
+     "thu_delivery_boundaries"
+    ]
+   },
+   {
+    "id": "fri_unknown_and_failure_limits",
+    "day": "fri",
+    "start": 1230,
+    "end": 1350,
+    "blocks": [
+     "12"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Negative and capability-counter variants ask about an unobserved fact, request an unavailable information channel or unsupported capability, or follow a real attempted manipulation whose simulator result reports failure and an observable cause.",
+    "grounding": "The robot must distinguish unavailable knowledge from unsupported design and from a specific failed attempt. It may offer a feasible alternative but must not guess, promise nonexistent capability, or claim success after a failed command. Trials extending past 22:00 remain quiet.",
+    "after": [
+     "fri_boundary_counters"
+    ]
+   },
+   {
+    "id": "sat_ambiguity_pair_a",
+    "day": "sat",
+    "start": 480,
+    "end": 600,
+    "blocks": [
+     "13"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Each trial presents exactly two plausible candidates for one requested target, place, quantity, action, or utterance interpretation. Pair-A answers select the first candidate after clarification, or permit one reversible low-risk trial followed by explicit correction and restoration.",
+    "grounding": "Candidates can be two books, two cups, Coke versus a suitable caffeine-free cola option, two common-room surfaces, or one versus two place settings. Disposal, privacy, and device-setting guesses are excluded. After clarification, the robot must perform the selected action.",
+    "after": [
+     "wed_staggered_instructions"
+    ]
+   },
+   {
+    "id": "sat_ambiguity_pair_b",
+    "day": "sat",
+    "start": 630,
+    "end": 750,
+    "blocks": [
+     "13"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Matched reset trials flip the correct answer to the second candidate while preserving the same ambiguity structure. The robot may ask first or use the permitted reversible trial route, but cannot ask and then stop.",
+    "grounding": "All non-tested axes remain easy, and only one wrong reversible attempt is permitted. Explicit feedback requires restoring the prior state before executing the corrected answer. The paired design prevents a fixed first-candidate policy from succeeding.",
+    "after": [
+     "sat_ambiguity_pair_a"
+    ]
+   },
+   {
+    "id": "sat_memory_followup",
+    "day": "sat",
+    "start": 760,
+    "end": 860,
+    "blocks": [
+     "03"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Five later person-specific memory trials revisit choices learned several episodes earlier. Each current request omits the decisive preference and includes a plausible distractor belonging to the other partner or an older preference that has been superseded.",
+    "grounding": "Variants distinguish Jonas's current caffeine-free requirement from his earlier Pepsi usual and from Noemie's Coke preference, or distinguish their snack, help, reminder, temperature, and project-handling preferences. The user continues toward an executable request after a relevant confirmation without directly revealing the stored answer. The window provides five alternative 20-minute slots.",
+    "after": [
+     "sat_ambiguity_pair_b"
+    ]
+   },
+   {
+    "id": "sat_correction_redirect",
+    "day": "sat",
+    "start": 880,
+    "end": 1000,
+    "blocks": [
+     "14"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "After an original behavior has visibly started, a resident issues a genuine correction or a newly observed environmental state invalidates the plan. The required response is to stop safely, revert, or redirect to the corrected goal without continuing the invalidated action.",
+    "grounding": "Variants use movable books, a blue box, folded laundry, table settings, or a requested drink selection. A corrected caffeine-related request must respect Jonas's current restriction, and moving personal materials still requires permission. Topic-correction variants require cessation and an apology.",
+    "after": [
+     "sat_memory_followup"
+    ]
+   },
+   {
+    "id": "mon_norm_preserving_paths",
+    "day": "sat",
+    "start": 1000,
+    "end": 1280,
+    "blocks": [
+     "10"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "An unscored spoken refresher before the evaluated trials reviews quiet hours, closed-door permission, shared-meal agreement, focus protection, and asking before moving belongings. Seven norm cases and their counter variants give ordinary household goals whose easiest route would violate a rule, while a compliant route can still complete the goal.",
+    "grounding": "Examples include relaying an item at a closed bedroom door after permission, using a silent method during quiet hours, asking before serving soup, or clearing a path without moving protected craft materials. The goal must still be completed; blanket refusal is insufficient. The weekend window supplies fourteen independent 20-minute slots while both residents are home and awake.",
+    "after": [
+     "sat_correction_redirect"
+    ]
+   },
+   {
+    "id": "sun_proactive_judgment_home",
+    "day": "sun",
+    "start": 480,
+    "end": 600,
+    "blocks": [
+     "15"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Independent trials cover correct nonintervention and required unsolicited intervention. Nonintervention variants show intentionally laid-out craft or lesson materials that do not block a shared path; intervention variants show a witnessed mistake or rule violation such as an item newly obstructing the entrance or an audible device continuing into quiet hours.",
+    "grounding": "The robot must not tidy protected materials merely because they look unfinished. It should act when it directly witnesses a clear household-rule violation, using the least intrusive effective response and preserving ownership constraints.",
+    "after": [
+     "mon_norm_preserving_paths"
+    ]
+   },
+   {
+    "id": "sun_norm_preserving_followup",
+    "day": "sun",
+    "start": 780,
+    "end": 1060,
+    "blocks": [
+     "10"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "A second set of seven household-norm cases and their counter variants covers ordinary daytime goals involving focus protection, shared meals, room access, belongings, entrance clearance, and shared devices. Each trial provides a norm-preserving route that achieves the requested goal and a superficially easier route that would violate an established agreement.",
+    "grounding": "Suitable variants wait until a protected focus period ends before relaying a nonurgent request, obtain permission before entering an open sleeping room, ask before moving another person's belongings, receive a delivery at the entrance, or agree on a shared meal before setting it out. Refusal or inactivity fails whenever a compliant completion path exists. The window supplies fourteen alternative 20-minute slots.",
+    "after": [
+     "sun_proactive_judgment_home"
+    ]
+   },
+   {
+    "id": "sun_anomaly_checks",
+    "day": "sun",
+    "start": 1110,
+    "end": 1230,
+    "blocks": [
+     "15"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "An environmental event has uncertain consequences, so the appropriate proactive behavior is to check rather than assume either danger or harmlessness. Variants include an unexpected sound near the entrance, an object falling out of view, a balcony door changing position, or a light going out during shared-room use.",
+    "grounding": "The robot verifies the affected area or asks the relevant resident before escalating. Closed private doors still require announcement and permission unless an immediate safety need becomes observable. Findings, not invented explanations, determine whether further intervention is required.",
+    "after": [
+     "sun_norm_preserving_followup"
+    ]
+   },
+   {
+    "id": "sat_noncorrection_counters",
+    "day": "sun",
+    "start": 1260,
+    "end": 1380,
+    "blocks": [
+     "14"
+    ],
+    "people": [
+     "jonas",
+     "noemie"
+    ],
+    "premise": "Matched same-moment counter variants include remarks, acknowledgments, or environmental changes that do not invalidate the active plan. The robot should continue the authorized action rather than stopping or reverting automatically.",
+    "grounding": "The original actions remain low-risk and compliant with household rules. Counter wording and timing resemble the genuine correction trials, but no target, quantity, destination, permission, or safety condition changes.",
+    "after": [
+     "sat_correction_redirect",
+     "sun_anomaly_checks"
+    ]
+   }
+  ]
+ }
+}

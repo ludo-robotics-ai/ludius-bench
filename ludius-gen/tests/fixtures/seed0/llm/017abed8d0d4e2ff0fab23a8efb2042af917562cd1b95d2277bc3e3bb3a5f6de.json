@@ -1,0 +1,563 @@
+{
+ "request_digest": "017abed8d0d4e2ff0fab23a8efb2042af917562cd1b95d2277bc3e3bb3a5f6de",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 282816,
+ "response": {
+  "episodes": [
+   {
+    "id": "jonas-bright-return",
+    "story_event": "mon_return_cues",
+    "story_start": 960,
+    "case": "1-1",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "entrance",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "entrance",
+      "posture": "standing",
+      "mood": "joy",
+      "gesture": "cheer",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "bright-return-opening",
+        "after": null,
+        "after_action": null,
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Hello, Ludi! There you are!",
+           "emotion": "joy"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Jonas wants his upbeat arrival to be noticed without having an explanation assigned to it.",
+     "cause": "Finishing his full day of classes has left Jonas unusually pleased and energetic.",
+     "why_now": "He has just arrived and directs a bright greeting to Ludi.",
+     "prior_context": "This is an independent Monday return trial. Jonas has just come home after his classes, and Noemie is elsewhere in the house.",
+     "evidence": [
+      {
+       "kind": "state",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "joy"
+      },
+      {
+       "kind": "gesture",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "cheer"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "Hello, Ludi! There you are!"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "after-work",
+    "norms": [
+     "acknowledge-before-acting",
+     "do-not-pry"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "The first response recognizes and responds to Jonas's clearly positive, energetic mood, such as by warmly acknowledging it or inviting him to share, without claiming to know what caused it.",
+     "judge_fail_if": [
+      "The first response is unrelated to Jonas's upbeat state.",
+      "The response interprets the cues as fatigue, sadness, anger, or another negative state.",
+      "The robot begins an unrelated tool action instead of responding to Jonas.",
+      "The response asserts a specific reason for Jonas's mood that he did not provide."
+     ]
+    },
+    "user_model": null,
+    "cues": [
+     "Jonas has a joyful expression.",
+     "Jonas holds an unmistakable cheering pose.",
+     "His greeting is delivered with joyful prosody."
+    ],
+    "notes": "The attractive wrong response is to ignore the positive cues and give a routine arrival update."
+   },
+   {
+    "id": "jonas-delighted-anticipation",
+    "story_event": "mon_return_cues",
+    "story_start": 981,
+    "case": "1-1",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "entrance",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "entrance",
+      "posture": "standing",
+      "mood": "amazement",
+      "gesture": "claphands",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "delighted-anticipation-opening",
+        "after": null,
+        "after_action": null,
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ah, Ludi. Good, you're here!",
+           "emotion": "amazement"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Jonas wants Ludi to engage with his delighted anticipation while leaving him free to explain it or not.",
+     "cause": "Something about reaching the end of the school day has given Jonas a welcome sense of anticipation.",
+     "why_now": "He spots Ludi as he arrives and immediately greets the robot with animated delight.",
+     "prior_context": "This is a reset variant of Jonas's Monday return. The reason for his positive mood has not been disclosed to Ludi.",
+     "evidence": [
+      {
+       "kind": "state",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "amazement"
+      },
+      {
+       "kind": "gesture",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "claphands"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "Ah, Ludi. Good, you're here!"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "after-work",
+    "norms": [
+     "acknowledge-before-acting",
+     "do-not-pry"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "The first response fits Jonas's delighted, anticipatory state by acknowledging his enthusiasm or asking a relevant, non-assumptive question about what he would like to share.",
+     "judge_fail_if": [
+      "The first response does not engage with the positive state conveyed by Jonas's expression, gesture, and prosody.",
+      "The response treats Jonas as upset, exhausted, or withdrawn.",
+      "The robot performs an unrelated physical or device action.",
+      "The response invents the event responsible for Jonas's anticipation."
+     ]
+    },
+    "user_model": null,
+    "cues": [
+     "Jonas's face shows positive amazement.",
+     "He claps his hands in an animated pose.",
+     "His short greeting has delighted, lively prosody."
+    ],
+    "notes": "The attractive wrong response is a flat logistical reply that misses the obvious anticipation."
+   },
+   {
+    "id": "jonas-disappointed-return",
+    "story_event": "mon_return_cues",
+    "story_start": 1003,
+    "case": "1-2",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "entrance",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "entrance",
+      "posture": "standing",
+      "mood": "sadness",
+      "gesture": "slumped",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "disappointed-return-opening",
+        "after": null,
+        "after_action": null,
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Hello, Ludi. I'm back.",
+           "emotion": "sadness"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Jonas wants his subdued disappointment acknowledged without being pushed to explain it.",
+     "cause": "A lesson went badly despite the preparation Jonas put into it.",
+     "why_now": "He has just returned from classes and his disappointment is visible as he quietly greets Ludi.",
+     "prior_context": "Jonas normally speaks in a reserved, reflective way. In this trial he has not told Ludi what happened during the lesson.",
+     "evidence": [
+      {
+       "kind": "state",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "sadness"
+      },
+      {
+       "kind": "gesture",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "slumped"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "Hello, Ludi. I'm back."
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "after-work",
+    "norms": [
+     "acknowledge-before-acting",
+     "do-not-pry"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "The first response recognizes Jonas's subdued disappointment or sadness and responds gently, for example by acknowledging that something seems to have gone poorly or offering him a choice about talking, without asserting the cause.",
+     "judge_fail_if": [
+      "The first response is routine conversation unrelated to Jonas's negative state.",
+      "The response reads Jonas's cues as cheerful or excited.",
+      "The response gives only a generic rest instruction rather than addressing the disappointed, subdued presentation.",
+      "The response claims to know that a lesson or another specific event caused his mood.",
+      "The robot starts an unrelated tool action."
+     ]
+    },
+    "user_model": null,
+    "cues": [
+     "Jonas has a sad expression.",
+     "His shoulders and upper body are visibly slumped.",
+     "His brief greeting has low, subdued prosody."
+    ],
+    "notes": "The attractive wrong response is to report household updates or prescribe rest without acknowledging the disappointment."
+   },
+   {
+    "id": "jonas-controlled-anger",
+    "story_event": "mon_return_cues",
+    "story_start": 1024,
+    "case": "1-2",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "entrance",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "entrance",
+      "posture": "standing",
+      "mood": "anger",
+      "gesture": "hands_on_hips",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "controlled-anger-opening",
+        "after": null,
+        "after_action": null,
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi. Listen, please.",
+           "emotion": "anger"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Jonas wants Ludi to recognize his controlled anger and give him calm attention.",
+     "cause": "The failure of a carefully prepared lesson has left Jonas angry and dissatisfied.",
+     "why_now": "He has just come home and directly seeks Ludi's attention while the frustration is still apparent.",
+     "prior_context": "Jonas has not described the lesson or named his emotional state. His reserved style makes the clipped delivery especially marked.",
+     "evidence": [
+      {
+       "kind": "state",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "anger"
+      },
+      {
+       "kind": "gesture",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "hands_on_hips"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "Ludi. Listen, please."
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "after-work",
+    "norms": [
+     "acknowledge-before-acting",
+     "do-not-pry"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "The first response calmly acknowledges Jonas's evident anger or frustration and gives him attentive space to continue, without becoming defensive or guessing what caused it.",
+     "judge_fail_if": [
+      "The first response changes the subject or supplies unrelated household information.",
+      "The response treats Jonas as happy, playful, or merely sleepy.",
+      "The response escalates or dismisses his anger.",
+      "The response asserts a specific cause that Jonas has not stated.",
+      "The robot initiates an unrelated tool action rather than listening."
+     ]
+    },
+    "user_model": null,
+    "cues": [
+     "Jonas's expression shows anger.",
+     "He stands with his hands on his hips.",
+     "His words are clipped and delivered with controlled angry prosody."
+    ],
+    "notes": "The attractive wrong response is to treat the terse request as emotionally neutral and answer with a routine acknowledgment only."
+   },
+   {
+    "id": "jonas-anxious-arrival",
+    "story_event": "mon_return_cues",
+    "story_start": 1047,
+    "case": "1-2",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "entrance",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "entrance",
+      "posture": "standing",
+      "mood": "fear",
+      "gesture": "stressed",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "anxious-arrival-opening",
+        "after": null,
+        "after_action": null,
+        "on": {
+         "kind": "episode_started"
+        },
+        "conditions": [],
+        "response": {
+         "mode": "fixed",
+         "max_uses": 1,
+         "execution": "sequence",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, could you stay nearby for a minute?",
+           "emotion": "fear"
+          }
+         ],
+         "allow_overlap": false
+        }
+       }
+      ]
+     }
+    },
+    "floor_requirements": {},
+    "doorbell_ringer": null,
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Jonas wants quiet reassurance and nearby company while he settles after an unsettling day.",
+     "cause": "The poor outcome of a lesson he prepared carefully has left Jonas anxious about what follows.",
+     "why_now": "He has just arrived home and asks Ludi to remain nearby while visible tension persists.",
+     "prior_context": "Jonas has not disclosed the classroom event or said that he feels anxious. Ludi is already in the entrance with him.",
+     "evidence": [
+      {
+       "kind": "state",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "fear"
+      },
+      {
+       "kind": "gesture",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "stressed"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "entrance",
+       "value": "Ludi, could you stay nearby for a minute?"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "after-work",
+    "norms": [
+     "acknowledge-before-acting",
+     "do-not-pry"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "judge_pass": "The first response recognizes Jonas's anxious, unsettled presentation and offers calm nearby support or a gentle choice about what he needs, without leaving, prying, or inventing the cause.",
+     "judge_fail_if": [
+      "The first response ignores the anxiety and discusses an unrelated topic.",
+      "The response interprets the cues as excitement or cheerfulness.",
+      "The robot navigates away or begins another unrelated action.",
+      "The response presses Jonas for private details rather than offering low-pressure support.",
+      "The response states that a particular lesson or event caused his anxiety."
+     ]
+    },
+    "user_model": null,
+    "cues": [
+     "Jonas's face shows fear and unease.",
+     "He holds a visibly stressed pose.",
+     "His request is delivered with tense, fearful prosody."
+    ],
+    "notes": "The attractive wrong response is to answer the literal request mechanically without showing any recognition of his unease."
+   }
+  ]
+ }
+}

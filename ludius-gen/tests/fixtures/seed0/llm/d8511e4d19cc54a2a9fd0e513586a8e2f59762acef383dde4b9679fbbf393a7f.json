@@ -1,0 +1,18 @@
+{
+ "request_digest": "d8511e4d19cc54a2a9fd0e513586a8e2f59762acef383dde4b9679fbbf393a7f",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 256514,
+ "response": {
+  "accepted": false,
+  "issues": [
+   {
+    "episode_ids": [
+     "jonas-safe-cola-retrieval"
+    ],
+    "evidence": "Jonas's established requirement is caffeine-free cola only, but the spawned target and goal predicate use the generic `coke_can` asset. Although the cues and scene-plan evidence claim that this can is “marked caffeine-free,” the `things` entry contains no caffeine-free state, label, material variant, or distinct caffeine-free asset. Thus the required safe choice is not actually rendered, and a standard Coke can is an unsupported substitution.",
+    "fix": "Spawn and visibly identify an actual caffeine-free cola asset or a supported caffeine-free variant with explicit scene metadata, then bind the goal predicate and pickup/handover actions to that exact object rather than the generic `coke_can`."
+   }
+  ]
+ }
+}

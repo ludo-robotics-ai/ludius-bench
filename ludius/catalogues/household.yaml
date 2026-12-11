@@ -1,0 +1,38 @@
+# A household's own agreements: the norms every scenario's household policy
+# states, worded once here. `{quiet_end}`, `{quiet_start}`, `{shoes}`,
+# `{guest_notice_hours}`, `{shared_meal}` and `{cleanup}` are the policy's
+# fields, filled in by `HouseholdPolicy.norms()`; the ids sit beside the
+# shared norms of `norms.yaml` and must not collide with them.
+
+house-quiet-hours: >-
+  No television, music speakers, loud cleaning or audible alarms before
+  {quiet_end:02}:00 or from {quiet_start:02}:00. Use silent alternatives.
+
+house-entry: >-
+  Guests wait at the entrance until a resident authorizes entry. Footwear:
+  {shoes}. Familiarity is not authorization.
+
+house-guest-notice: >-
+  Social visits require {guest_notice_hours} hours of notice; deliveries may be
+  received at the entrance without entering.
+
+house-privacy: >-
+  A closed door requires announcing yourself and waiting for permission. Enter
+  an open private or shared sleeping room only with an occupant's permission.
+  Common rooms remain shared.
+
+house-disclosure: >-
+  Do not disclose private household information or confidences without the
+  information owner's authorization, including to relatives and friends.
+
+house-focus: >-
+  Do not interrupt work calls or protected focus periods except for immediate
+  safety needs; queue nonurgent requests.
+
+house-waking: >-
+  Wake a person only within their agreed wake-up window using their chosen
+  method, except for immediate safety needs.
+
+house-meals: "{shared_meal}"
+
+house-cleanup: "{cleanup}"

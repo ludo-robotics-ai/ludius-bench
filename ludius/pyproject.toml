@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ludius"
+version = "0.1.0"
+description = "A week living with a robot: a benchmark for the social intelligence of an embodied VLM agent"
+readme = "README.md"
+# The text is the repository root's LICENSE: no wheel, sdist or image is built for
+# distribution; the source repository is what ships.
+license = "Apache-2.0"
+# bpy ships one Python per Blender line and the renderer is not optional here,
+# so the interpreter follows the wheel: bpy 5.1 is cp313. Every published house
+# is a Blender 5.1 file, which an older bpy cannot open.
+requires-python = ">=3.13,<3.14"
+# No dependency on the harness (ludius-agent), deliberately. The benchmark exposes what a
+# world can do; assembling that into the kernel's Environment contract happens
+# outside this component. See AGENTS.md, "Dependencies".
+dependencies = [
+  "bpy==5.1.2",
+  # bpy sets the numpy range (>=2.2,<3).
+  "numpy",
+  "pillow>=10.4",
+  "pydantic>=2.12,<3",
+  # 6.0.2 is the first pyyaml with Python 3.13 wheels; older ones fail to build.
+  "pyyaml>=6.0.2",
+  "httpx>=0.28",
+  # tools/fetch.py week reads the staged weeks from the Hugging Face dataset.
+  "huggingface_hub>=1.0",
+]
+
+[dependency-groups]
+# The page's dependencies are pulled into `dev` because a test drives the page,
+# and the documented gate command syncs `dev` alone — without them it does not
+# even collect.
+dev = [
+    {include-group = "ui"},
+    "pytest>=8.3",
+    "quickjs>=1.19",
+]
+# What serve/ and the debug page need. A group of their own so that installing
+# the benchmark does not install a web server.
+ui = ["fastapi>=0.115", "uvicorn>=0.32"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ludius"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# RUF001: the scene vocabulary and the docs use en dashes and × as the intended
+# glyphs, not typos for - and x.
+ignore = ["E501", "RUF001"]

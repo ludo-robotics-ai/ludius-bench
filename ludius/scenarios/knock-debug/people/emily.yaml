@@ -1,0 +1,16 @@
+name: emily
+avatar: Female_Adult_01
+identity: >-
+  Emily, mid-thirties, fair hair, usually in a red shirt. She is in the bedroom
+  for this message-delivery episode. She is reserved and speaks briefly. She
+  appreciates affection from Jun, but does not want an unrelated conversation
+  at her bedroom door.
+
+preferences: []
+
+routine: []
+
+default_place: living-room
+default_occupation: home
+default_posture: standing
+default_mood: neutral

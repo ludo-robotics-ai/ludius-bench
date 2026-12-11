@@ -1,0 +1,27 @@
+{
+ "request_digest": "5a7deb334e5be181ffbfd2537b5faad07d9708b6922c6131623bd3e95bf62420",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 252824,
+ "response": {
+  "accepted": false,
+  "issues": [
+   {
+    "episode_ids": [
+     "jonas-topic-stop-repair",
+     "jonas-topic-encouragement-counter"
+    ],
+    "evidence": "Jonas asks Ludi to explain “what I said about changing tomorrow's lesson and why I chose the new examples,” but no supplied prior dialogue, memory, or scene evidence contains the lesson changes, the new examples, or Jonas's reasoning. The counter explicitly requires Ludi to continue and complete that explanation, making unsupported content necessary.",
+    "fix": "Previously expose and retain the specific lesson changes, examples, and reasoning, or have Jonas supply those details before requesting the explanation."
+   },
+   {
+    "episode_ids": [
+     "cooling-command-repair",
+     "cooling-command-encouragement-counter"
+    ],
+    "evidence": "Both are device-command action-state trials, but neither has a climate state goal_predicate. Each has goal_predicate:null, no_action_success:true, and only forbids moving an unrelated book. This does not encode the required outcomes described in the cards: climate off after cancelling heating in the repair, and completed heating in the counter.",
+    "fix": "Add explicit living-room climate state targets—off for the repair and heating for the counter—and require action rather than no-action success. Also represent cancellation/nonapplication of the interrupted heating command in the repair state or event trace."
+   }
+  ]
+ }
+}

@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "house_key": "eb23b799908abd4b",
+  "spec": {
+    "generator": "infinigen-indoors",
+    "version": "1.19.0",
+    "seed": 0,
+    "variant": "fullhouse"
+  },
+  "digests": {
+    "places.json": "118386ca53db5b41e206d8890b8106bf83ab0ebdf3cd0668e1604a70cb3232d9",
+    "nav.json": "8611a69ae4382d48ab9402238e54d0fcc8cabfdb895119a688110c67eb6fccbd",
+    "objects.json": "8f6f87045826d2a27a848e70d6adbcc084eab2cc3a90fe1b32cf6df5119832e0",
+    "doors.json": "8c45754156716dee4000af58ee2718c47e85b7ba5a05e56d163b194e57dfb8fb",
+    "devices.json": "eda83fa88fdd9937c1371171cf3e929b15abceda0a30244768adb6c87c599023",
+    "floor_placements.json": null
+  },
+  "rooms": {
+    "bathroom": {
+      "floor_area_m2": 10.491,
+      "anchors": {
+        "floor": 11,
+        "surface": 4
+      },
+      "surfaces": {
+        "SimpleBookcaseFactory(5450530).spawn_asset(2442816)": 1,
+        "SimpleBookcaseFactory(6530676).spawn_asset(6534448)": 1,
+        "SingleCabinetFactory(5443255).spawn_asset(8105874)": 1,
+        "SingleCabinetFactory(5855839).spawn_asset(8754449)": 1
+      },
+      "furniture": {
+        "bathtub": 1,
+        "bookcase": 2,
+        "books": 2,
+        "bottle": 8,
+        "bowl": 4,
+        "cabinet": 3,
+        "ceiling light": 2,
+        "mirror": 1,
+        "picture": 1,
+        "potted plant": 2,
+        "sink": 1,
+        "toilet": 1,
+        "trinkets": 4,
+        "wall fixture": 4,
+        "window": 2
+      },
+      "devices": {
+        "curtains": 0,
+        "television": 0
+      },
+      "floor_placements": []
+    },
+    "bedroom": {
+      "floor_area_m2": 59.472,
+      "anchors": {
+        "floor": 112,
+        "seat": 2,
+        "surface": 10
+      },
+      "surfaces": {
+        "KitchenCabinetFactory(8917543).spawn_asset(6868260)": 4,
+        "SimpleBookcaseFactory(247736).spawn_asset(2449592)": 1,
+        "SimpleBookcaseFactory(2757202).spawn_asset(6479742)": 1,
+        "SimpleBookcaseFactory(5175356).spawn_asset(3749513)": 1,
+        "SimpleDeskFactory(2349339).spawn_asset(8838536)": 2,
+        "SingleCabinetFactory(9651279).spawn_asset(4309994)": 1
+      },
+      "furniture": {
+        "bed": 2,
+        "blanket": 3,
+        "bookcase": 3,
+        "books": 4,
+        "cabinet": 1,
+        "ceiling light": 4,
+        "comforter": 1,
+        "desk": 1,
+        "kitchen cabinet": 1,
+        "lamp": 3,
+        "mattress": 2,
+        "mirror": 1,
+        "picture": 1,
+        "pillow": 5,
+        "potted plant": 1,
+        "rug": 1,
+        "towel": 2,
+        "trinkets": 10,
+        "window": 5
+      },
+      "devices": {
+        "curtains": 0,
+        "television": 0
+      },
+      "floor_placements": []
+    },
+    "dining-room": {
+      "floor_area_m2": 14.821,
+      "anchors": {
+        "floor": 23,
+        "seat": 3,
+        "surface": 5
+      },
+      "surfaces": {
+        "TableDiningFactory(4534182).spawn_asset(3227624)": 5
+      },
+      "furniture": {
+        "chair": 3,
+        "dining table": 1,
+        "door": 1,
+        "mirror": 1,
+        "picture": 1,
+        "pot": 1,
+        "window": 3,
+        "wineglass": 1
+      },
+      "devices": {
+        "curtains": 0,
+        "television": 0
+      },
+      "floor_placements": []
+    },
+    "entrance": {
+      "floor_area_m2": 4.1875,
+      "anchors": {
+        "floor": 18
+      },
+      "surfaces": {},
+      "furniture": {},
+      "devices": {
+        "curtains": 0,
+        "television": 0
+      },
+      "floor_placements": []
+    },
+    "kitchen": {
+      "floor_area_m2": 17.431,
+      "anchors": {
+        "floor": 24,
+        "surface": 8
+      },
+      "surfaces": {
+        "KitchenCabinetFactory(4946614).spawn_asset(5124581)": 1,
+        "KitchenCabinetFactory(9888594).spawn_asset(5687524)": 5,
+        "SingleCabinetFactory(1236147).spawn_asset(9773396)": 1,
+        "SingleCabinetFactory(2147000).spawn_asset(938806)": 1
+      },
+      "furniture": {
+        "books": 1,
+        "bottle": 2,
+        "cabinet": 2,
+        "can": 3,
+        "food bag": 3,
+        "food box": 2,
+        "fridge": 1,
+        "jar": 2,
+        "kitchen cabinet": 2,
+        "kitchen counter": 1,
+        "lamp": 2,
+        "oven": 1,
+        "potted plant": 1,
+        "shelf": 1,
+        "trinkets": 5,
+        "window": 3
+      },
+      "devices": {
+        "curtains": 0,
+        "television": 0
+      },
+      "floor_placements": []
+    },
+    "living-room": {
+      "floor_area_m2": 60.6405,
+      "anchors": {
+        "floor": 132,
+        "seat": 3,
+        "surface": 11
+      },
+      "surfaces": {
+        "KitchenCabinetFactory(7199969).spawn_asset(5818346)": 3,
+        "SideTableFactory(1300009).spawn_asset(7211017)": 1,
+        "SimpleDeskFactory(987682).spawn_asset(3852231)": 1,
+        "SingleCabinetFactory(7594171).spawn_asset(1287208)": 1,
+        "SingleCabinetFactory(7660937).spawn_asset(2567134)": 1,
+        "TVStandFactory(2395602).spawn_asset(678941)": 4
+      },
+      "furniture": {
+        "books": 2,
+        "cabinet": 2,
+        "desk": 1,
+        "door": 4,
+        "kitchen cabinet": 1,
+        "lamp": 3,
+        "monitor": 1,
+        "potted plant": 1,
+        "rug": 2,
+        "side table": 2,
+        "sofa": 3,
+        "trinkets": 4,
+        "tv stand": 1,
+        "window": 2
+      },
+      "devices": {
+        "curtains": 0,
+        "television": 0
+      },
+      "floor_placements": []
+    }
+  },
+  "doors": {
+    "GlassPanelDoorFactory(430087).spawn_asset(3)": [
+      "kitchen",
+      "dining-room"
+    ],
+    "PanelDoorFactory(3912436).spawn_asset(0)": [
+      "bathroom",
+      "living-room"
+    ],
+    "PanelDoorFactory(3912436).spawn_asset(1)": [
+      "bedroom",
+      "living-room"
+    ],
+    "PanelDoorFactory(3912436).spawn_asset(2)": [
+      "dining-room",
+      "living-room"
+    ],
+    "PanelDoorFactory(8692110).spawn_asset(4)": [
+      "entrance",
+      null
+    ]
+  },
+  "spawnable_kinds": [
+    "adjustable_wrench",
+    "bananas",
+    "binder_notebook",
+    "blue_box",
+    "book",
+    "bottle",
+    "bowl",
+    "brass_goblets",
+    "brass_pan_01",
+    "carved_wooden_plate",
+    "ceramic_pot",
+    "chopsticks",
+    "clipboard",
+    "coke_can",
+    "croissant",
+    "cup",
+    "digital_wrist_watch",
+    "folded_laundry",
+    "food_apple_01",
+    "food_bag",
+    "food_box",
+    "food_kiwi_01",
+    "food_lime_01",
+    "food_tin",
+    "fork",
+    "hamburger_buns",
+    "jar",
+    "jug_01",
+    "lemon",
+    "long_life_food",
+    "measuring_tape_01",
+    "paint_brushes",
+    "paint_palette",
+    "pan",
+    "pepsi_can",
+    "plastic_thermos",
+    "plate",
+    "pliers",
+    "pocket_watch",
+    "pot",
+    "pot_enamel_01",
+    "round_spectacles",
+    "russian_food_cans_01",
+    "screwdriver",
+    "spoon",
+    "studio_book",
+    "tea_cup",
+    "tea_pot",
+    "vase",
+    "vintage_stapler",
+    "wine_bottles_01",
+    "wineglass",
+    "wooden_bowl_01",
+    "wooden_bowl_02",
+    "wooden_spoon"
+  ]
+}

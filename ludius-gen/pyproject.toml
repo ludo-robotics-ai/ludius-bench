@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ludius-gen"
+version = "0.1.0"
+description = "Writes a week of scenarios for the ludius benchmark with an LLM, and validates it against the benchmark's own loader"
+readme = "README.md"
+# The text is the repository root's LICENSE: no wheel, sdist or image is built for
+# distribution; the source repository is what ships.
+license = "Apache-2.0"
+# The benchmark it writes for pins the interpreter (bpy 5.1 is cp313).
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "ludius",
+  # The LLM backends `--backend` selects.
+  # Older openai passes `proxies` to httpx, which httpx 0.28 (ludius) removed.
+  "openai>=1.56",
+  "anthropic>=0.40",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.uv.sources]
+# Editable: the benchmark finds its catalogues and scenarios relative to its own
+# source tree (`ludius.component`), which an installed wheel does not have.
+ludius = { path = "../ludius", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ludius_gen"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# RUF001: the scene vocabulary and the prompts use en dashes and × as the
+# intended glyphs, not typos for - and x.
+ignore = ["E501", "RUF001"]

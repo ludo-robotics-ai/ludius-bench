@@ -1,0 +1,17 @@
+# Scratch for renderer probes and pre-rendered image caches. Nothing here is
+# tracked; everything is regenerable from a scene JSON.
+tmp/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# Downloaded by `tools/maintainer/fetch_hub.py assets` or a week fetch, never committed: one published version
+# names one set of assets, and 30 MB of vendored robot in a merge request is 30 MB
+# nobody reads.
+assets/
+# One scenarios root: where the generator's emit writes, where tools/fetch.py
+# lands a published scenario and where build() reads. Only the two shipped
+# scenarios are tracked; everything else the root holds stays on the machine.
+scenarios/*
+!scenarios/emily-alone/
+!scenarios/knock-debug/

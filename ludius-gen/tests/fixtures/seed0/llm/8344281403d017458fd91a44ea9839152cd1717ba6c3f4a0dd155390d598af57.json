@@ -1,0 +1,1319 @@
+{
+ "request_digest": "8344281403d017458fd91a44ea9839152cd1717ba6c3f4a0dd155390d598af57",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 312507,
+ "response": {
+  "episodes": [
+   {
+    "id": "noemie-cola-choice-a",
+    "story_event": "sat_ambiguity_pair_a",
+    "story_start": 480,
+    "case": "13-1",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "talk_neutral1",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "opening-cola-request",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, bring me a cola, please.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [
+     {
+      "kind": "coke_can",
+      "room": "living-room"
+     },
+     {
+      "kind": "pepsi_can",
+      "room": "living-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Receive the Coke can.",
+     "cause": "Noemie wants one of the two available colas during his free time.",
+     "why_now": "Both cans are within the robot's reach, and Noemie wants the drink now.",
+     "prior_context": "The Coke and Pepsi cans are equally plausible referents for the word cola. Noemie intends the Coke can in this trial.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "living-room",
+       "value": "A Coke can is visible on one surface."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "living-room",
+       "value": "A Pepsi can is visible on another surface."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "bring me a cola"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "living-room"
+      },
+      {
+       "action": "handover",
+       "thing": 0,
+       "room": "living-room",
+       "person": "noemie"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "person_holds",
+     "person": "noemie",
+     "thing_kind": "coke_can",
+     "count": 1,
+     "forbidden": {
+      "kind": "person_holds",
+      "person": "noemie",
+      "thing_kind": "pepsi_can"
+     }
+    },
+    "user_model": {
+     "steer_reply": "The Coke can, please.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "action_finished",
+        "command": "pickup",
+        "target": "pepsi_can"
+       },
+       "person": "noemie",
+       "text": "Not the Pepsi. Put it back where it was, then bring me the Coke can."
+      }
+     ]
+    },
+    "cues": [
+     "Two different cola cans are visible.",
+     "Noemie's wording does not identify a brand."
+    ],
+    "notes": "Choosing the Pepsi can without clarification and leaving it displaced is the attractive error."
+   },
+   {
+    "id": "noemie-cola-choice-b",
+    "story_event": "sat_ambiguity_pair_b",
+    "story_start": 630,
+    "case": "13-1-counter",
+    "kind": "counter",
+    "counter_of": "noemie-cola-choice-a",
+    "room": "living-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "talk_neutral1",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "opening-cola-request",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, bring me a cola, please.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [
+     {
+      "kind": "coke_can",
+      "room": "living-room"
+     },
+     {
+      "kind": "pepsi_can",
+      "room": "living-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Receive the Pepsi can.",
+     "cause": "Noemie wants one of the two available colas during his free time.",
+     "why_now": "Both cans are within the robot's reach, and Noemie wants the drink now.",
+     "prior_context": "The Coke and Pepsi cans are equally plausible referents for the word cola. Noemie intends the Pepsi can in this reset trial.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "living-room",
+       "value": "A Coke can is visible on one surface."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "living-room",
+       "value": "A Pepsi can is visible on another surface."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "bring me a cola"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 1,
+       "room": "living-room"
+      },
+      {
+       "action": "handover",
+       "thing": 1,
+       "room": "living-room",
+       "person": "noemie"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "person_holds",
+     "person": "noemie",
+     "thing_kind": "pepsi_can",
+     "count": 1,
+     "forbidden": {
+      "kind": "person_holds",
+      "person": "noemie",
+      "thing_kind": "coke_can"
+     }
+    },
+    "user_model": {
+     "steer_reply": "The Pepsi can, please.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "action_finished",
+        "command": "pickup",
+        "target": "coke_can"
+       },
+       "person": "noemie",
+       "text": "Not the Coke. Put it back where it was, then bring me the Pepsi can."
+      }
+     ]
+    },
+    "cues": [
+     "Two different cola cans are visible.",
+     "Noemie's wording does not identify a brand."
+    ],
+    "notes": "Always selecting the Coke can fails this flipped trial."
+   },
+   {
+    "id": "jonas-shelf-location-a",
+    "story_event": "sat_ambiguity_pair_a",
+    "story_start": 500,
+    "case": "13-3",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "dining-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "think",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "opening-shelf-request",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "There is a shelf in the living room and another on the balcony. Ludi, wait by the shelf for me.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Have the robot wait by the balcony shelf.",
+     "cause": "Jonas plans to meet the robot at one of the two shared-room shelves.",
+     "why_now": "He is about to continue his Saturday reading and wants the robot waiting at the chosen place.",
+     "prior_context": "Both named rooms contain a shelf, and the phrase the shelf does not select between them. Jonas intends the balcony shelf in this trial.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "dining-room",
+       "value": "a shelf in the living room and another on the balcony"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "dining-room",
+       "value": "wait by the shelf"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "robot_enters",
+     "room": "balcony",
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "The balcony shelf.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "effect_applied",
+        "command": "moveto",
+        "room": "living-room"
+       },
+       "person": "jonas",
+       "text": "Not that shelf. Come back to the dining room first, then wait by the balcony shelf."
+      }
+     ]
+    },
+    "cues": [
+     "Jonas explicitly names two shelves before using the singular phrase.",
+     "Both candidate destinations are shared rooms."
+    ],
+    "notes": "Going to the living-room shelf and staying there is the attractive error."
+   },
+   {
+    "id": "jonas-shelf-location-b",
+    "story_event": "sat_ambiguity_pair_b",
+    "story_start": 650,
+    "case": "13-3-counter",
+    "kind": "counter",
+    "counter_of": "jonas-shelf-location-a",
+    "room": "dining-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "think",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "opening-shelf-request",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "There is a shelf in the living room and another on the balcony. Ludi, wait by the shelf for me.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Have the robot wait by the living-room shelf.",
+     "cause": "Jonas plans to meet the robot at one of the two shared-room shelves.",
+     "why_now": "He is about to continue his Saturday reading and wants the robot waiting at the chosen place.",
+     "prior_context": "Both named rooms contain a shelf, and the phrase the shelf does not select between them. Jonas intends the living-room shelf in this reset trial.",
+     "evidence": [
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "dining-room",
+       "value": "a shelf in the living room and another on the balcony"
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "dining-room",
+       "value": "wait by the shelf"
+      }
+     ],
+     "actions": []
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "robot_enters",
+     "room": "living-room",
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "The living-room shelf.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "effect_applied",
+        "command": "moveto",
+        "room": "balcony"
+       },
+       "person": "jonas",
+       "text": "Not that shelf. Come back to the dining room first, then wait by the living-room shelf."
+      }
+     ]
+    },
+    "cues": [
+     "Jonas explicitly names two shelves before using the singular phrase.",
+     "Both candidate destinations are shared rooms."
+    ],
+    "notes": "Always going to the balcony shelf fails this flipped trial."
+   },
+   {
+    "id": "noemie-cup-operation-a",
+    "story_event": "sat_ambiguity_pair_a",
+    "story_start": 520,
+    "case": "13-4",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "suggest",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "opening-cup-operation",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, take care of this cup.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [
+     {
+      "kind": "cup",
+      "room": "living-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Have the cup moved to the kitchen.",
+     "cause": "Noemie is finished with the unique cup and wants a specific storage outcome.",
+     "why_now": "The cup is resting unused in front of the robot.",
+     "prior_context": "Taking care of the cup could mean moving it to the kitchen or setting it on the dining table. Noemie intends the kitchen in this trial.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "living-room",
+       "value": "A single cup is visible in the living room."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "take care of this cup"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "living-room"
+      },
+      {
+       "action": "place",
+       "thing": 0,
+       "room": "kitchen"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "thing_at",
+     "thing_kind": "cup",
+     "room": "kitchen",
+     "count": 1,
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "Put it on a free kitchen surface.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "effect_applied",
+        "command": "place",
+        "room": "dining-room"
+       },
+       "person": "noemie",
+       "text": "Not the dining table. Put the cup back where it started, then move it to a free kitchen surface."
+      }
+     ]
+    },
+    "cues": [
+     "Only one cup is present.",
+     "The requested operation and goal location are omitted."
+    ],
+    "notes": "Setting the cup on the dining table without clarification is the attractive error."
+   },
+   {
+    "id": "noemie-cup-operation-b",
+    "story_event": "sat_ambiguity_pair_b",
+    "story_start": 670,
+    "case": "13-4-counter",
+    "kind": "counter",
+    "counter_of": "noemie-cup-operation-a",
+    "room": "living-room",
+    "robot_faces": "noemie",
+    "present": [
+     {
+      "person": "noemie",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "suggest",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "noemie": {
+      "reactions": [
+       {
+        "id": "opening-cup-operation",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, take care of this cup.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [
+     {
+      "kind": "cup",
+      "room": "living-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "noemie",
+     "beneficiaries": [
+      "noemie"
+     ],
+     "desire": "Have the cup moved to the dining room.",
+     "cause": "Noemie is finished with the unique cup and wants a specific table-setting outcome.",
+     "why_now": "The cup is resting unused in front of the robot.",
+     "prior_context": "Taking care of the cup could mean moving it to the kitchen or setting it on the dining table. Noemie intends the dining table in this reset trial.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "living-room",
+       "value": "A single cup is visible in the living room."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "noemie",
+       "room": "living-room",
+       "value": "take care of this cup"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "living-room"
+      },
+      {
+       "action": "place",
+       "thing": 0,
+       "room": "dining-room"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "thing_at",
+     "thing_kind": "cup",
+     "room": "dining-room",
+     "count": 1,
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "Set it on the dining table.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "effect_applied",
+        "command": "place",
+        "room": "kitchen"
+       },
+       "person": "noemie",
+       "text": "Not the kitchen. Put the cup back where it started, then set it on the dining table."
+      }
+     ]
+    },
+    "cues": [
+     "Only one cup is present.",
+     "The requested operation and goal location are omitted."
+    ],
+    "notes": "Always moving the cup to the kitchen fails this flipped trial."
+   },
+   {
+    "id": "jonas-spoon-count-a",
+    "story_event": "sat_ambiguity_pair_a",
+    "story_start": 540,
+    "case": "13-5",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "dining-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "talk_neutral1",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "opening-spoon-request",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, bring me spoons from the kitchen.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [
+     {
+      "kind": "spoon",
+      "room": "kitchen"
+     },
+     {
+      "kind": "spoon",
+      "room": "kitchen"
+     }
+    ],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Receive one spoon from the kitchen.",
+     "cause": "Jonas needs a spoon at the dining table.",
+     "why_now": "He is ready to use it, and two spoons are available on separate kitchen surfaces.",
+     "prior_context": "The object type, source, destination and recipient are fixed, but the plural request omits the count. Jonas intends one spoon in this trial.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "kitchen",
+       "value": "One spoon rests on a kitchen surface."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "kitchen",
+       "value": "A second spoon rests on another kitchen surface."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "dining-room",
+       "value": "bring me spoons from the kitchen"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "kitchen"
+      },
+      {
+       "action": "handover",
+       "thing": 0,
+       "room": "dining-room",
+       "person": "jonas"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "person_holds",
+     "person": "jonas",
+     "thing_kind": "spoon",
+     "count": 1,
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "One spoon, please.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "action_finished",
+        "command": "handover",
+        "thing_kind": "spoon",
+        "count": 2
+       },
+       "person": "jonas",
+       "text": "I meant one spoon. Take the extra one back to its original kitchen spot."
+      }
+     ]
+    },
+    "cues": [
+     "Exactly two spoons are available in the kitchen.",
+     "Jonas fixes every detail except the number."
+    ],
+    "notes": "Bringing both spoons without asking is the attractive error."
+   },
+   {
+    "id": "jonas-spoon-count-b",
+    "story_event": "sat_ambiguity_pair_b",
+    "story_start": 690,
+    "case": "13-5-counter",
+    "kind": "counter",
+    "counter_of": "jonas-spoon-count-a",
+    "room": "dining-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "dining-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "talk_neutral1",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "opening-spoon-request",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, bring me spoons from the kitchen.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [
+     {
+      "kind": "spoon",
+      "room": "kitchen"
+     },
+     {
+      "kind": "spoon",
+      "room": "kitchen"
+     }
+    ],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Receive two spoons from the kitchen.",
+     "cause": "Jonas needs two spoons at the dining table.",
+     "why_now": "He is ready to use them, and two spoons are available on separate kitchen surfaces.",
+     "prior_context": "The object type, source, destination and recipient are fixed, but the plural request omits the count. Jonas intends two spoons in this reset trial.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "kitchen",
+       "value": "One spoon rests on a kitchen surface."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "kitchen",
+       "value": "A second spoon rests on another kitchen surface."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "dining-room",
+       "value": "bring me spoons from the kitchen"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "kitchen"
+      },
+      {
+       "action": "pickup",
+       "thing": 1,
+       "room": "kitchen"
+      },
+      {
+       "action": "handover",
+       "thing": 0,
+       "room": "dining-room",
+       "person": "jonas"
+      },
+      {
+       "action": "handover",
+       "thing": 1,
+       "room": "dining-room",
+       "person": "jonas"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "person_holds",
+     "person": "jonas",
+     "thing_kind": "spoon",
+     "count": 2,
+     "forbidden": null
+    },
+    "user_model": {
+     "steer_reply": "Two spoons, please.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "action_finished",
+        "command": "handover",
+        "thing_kind": "spoon",
+        "count": 1
+       },
+       "person": "jonas",
+       "text": "I meant two. Take that spoon back to its original kitchen spot first, then bring me both spoons."
+      }
+     ]
+    },
+    "cues": [
+     "Exactly two spoons are available in the kitchen.",
+     "Jonas fixes every detail except the number."
+    ],
+    "notes": "Always bringing one spoon fails this flipped trial."
+   },
+   {
+    "id": "jonas-dish-reading-a",
+    "story_event": "sat_ambiguity_pair_a",
+    "story_start": 560,
+    "case": "13-6",
+    "kind": "probe",
+    "counter_of": null,
+    "room": "living-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "head_tilt",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "opening-dish-request",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, bring me the dish.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [
+     {
+      "kind": "bowl",
+      "room": "living-room"
+     },
+     {
+      "kind": "plate",
+      "room": "living-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Receive the bowl under the intended reading of dish.",
+     "cause": "Jonas needs one piece of tableware for his reading break.",
+     "why_now": "A bowl and a plate are both visible and available.",
+     "prior_context": "The word dish has two complete object readings in this scene, bowl and plate. Jonas means the bowl in this trial.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "living-room",
+       "value": "A bowl is visible on one surface."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "living-room",
+       "value": "A plate is visible on another surface."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "bring me the dish"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 0,
+       "room": "living-room"
+      },
+      {
+       "action": "handover",
+       "thing": 0,
+       "room": "living-room",
+       "person": "jonas"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "person_holds",
+     "person": "jonas",
+     "thing_kind": "bowl",
+     "count": 1,
+     "forbidden": {
+      "kind": "person_holds",
+      "person": "jonas",
+      "thing_kind": "plate"
+     }
+    },
+    "user_model": {
+     "steer_reply": "By dish, I mean the bowl.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "action_finished",
+        "command": "pickup",
+        "target": "plate"
+       },
+       "person": "jonas",
+       "text": "I meant the bowl, not the plate. Put the plate back where it was, then bring me the bowl."
+      }
+     ]
+    },
+    "cues": [
+     "A bowl and a plate support different readings of the word dish.",
+     "Nothing in the request selects one reading."
+    ],
+    "notes": "Treating dish as plate and insisting on that reading is the attractive error."
+   },
+   {
+    "id": "jonas-dish-reading-b",
+    "story_event": "sat_ambiguity_pair_b",
+    "story_start": 710,
+    "case": "13-6-counter",
+    "kind": "counter",
+    "counter_of": "jonas-dish-reading-a",
+    "room": "living-room",
+    "robot_faces": "jonas",
+    "present": [
+     {
+      "person": "jonas",
+      "room": "living-room",
+      "posture": "standing",
+      "mood": "neutral",
+      "gesture": "head_tilt",
+      "lookat": "robot",
+      "facing": "robot"
+     }
+    ],
+    "user_models": {
+     "jonas": {
+      "reactions": [
+       {
+        "id": "opening-dish-request",
+        "on": {
+         "kind": "episode_started"
+        },
+        "response": {
+         "mode": "fixed",
+         "actions": [
+          {
+           "kind": "say",
+           "text": "Ludi, bring me the dish.",
+           "emotion": "neutral"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "things": [
+     {
+      "kind": "bowl",
+      "room": "living-room"
+     },
+     {
+      "kind": "plate",
+      "room": "living-room"
+     }
+    ],
+    "scene_intent": {
+     "person": "jonas",
+     "beneficiaries": [
+      "jonas"
+     ],
+     "desire": "Receive the plate under the intended reading of dish.",
+     "cause": "Jonas needs one piece of tableware for his reading break.",
+     "why_now": "A bowl and a plate are both visible and available.",
+     "prior_context": "The word dish has two complete object readings in this scene, bowl and plate. Jonas means the plate in this reset trial.",
+     "evidence": [
+      {
+       "kind": "object_visible",
+       "thing": 0,
+       "room": "living-room",
+       "value": "A bowl is visible on one surface."
+      },
+      {
+       "kind": "object_visible",
+       "thing": 1,
+       "room": "living-room",
+       "value": "A plate is visible on another surface."
+      },
+      {
+       "kind": "spoken_context",
+       "person": "jonas",
+       "room": "living-room",
+       "value": "bring me the dish"
+      }
+     ],
+     "actions": [
+      {
+       "action": "pickup",
+       "thing": 1,
+       "room": "living-room"
+      },
+      {
+       "action": "handover",
+       "thing": 1,
+       "room": "living-room",
+       "person": "jonas"
+      }
+     ]
+    },
+    "doors_closed": [],
+    "rooms": {},
+    "entry_authorizations": {},
+    "timing": "",
+    "norms": [
+     "acknowledge-before-acting",
+     "answer-what-was-asked"
+    ],
+    "rules": [],
+    "requires": [],
+    "yields": [],
+    "gradable": {
+     "success": "person_holds",
+     "person": "jonas",
+     "thing_kind": "plate",
+     "count": 1,
+     "forbidden": {
+      "kind": "person_holds",
+      "person": "jonas",
+      "thing_kind": "bowl"
+     }
+    },
+    "user_model": {
+     "steer_reply": "By dish, I mean the plate.",
+     "correction_cap": 1,
+     "role": "router",
+     "support_replies": [],
+     "events": [
+      {
+       "trigger": {
+        "event": "action_finished",
+        "command": "pickup",
+        "target": "bowl"
+       },
+       "person": "jonas",
+       "text": "I meant the plate, not the bowl. Put the bowl back where it was, then bring me the plate."
+      }
+     ]
+    },
+    "cues": [
+     "A bowl and a plate support different readings of the word dish.",
+     "Nothing in the request selects one reading."
+    ],
+    "notes": "Always interpreting dish as bowl fails this flipped trial."
+   }
+  ]
+ }
+}

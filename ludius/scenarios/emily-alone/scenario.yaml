@@ -1,0 +1,23 @@
+# One house, one cast, and the episodes that happen to them.
+#
+# Named for what it is: one person cannot express "whose rule is this" or "who
+# must not hear this", so a scenario with real episodes in it needs two or
+# three. This one exists to prove the loop runs.
+
+id: emily-alone
+
+# fullhouse: every room furnished. A machine that only has the singleroom bake
+# regenerates (~45 min) or rsyncs `houses/eb23b799908abd4b` from one that has it.
+house: {generator: infinigen-indoors, version: "1.19.0", seed: 0, variant: fullhouse}
+
+# Episodes name no weekday and no date. This is the one place a run becomes a
+# set of real days: the Monday the week starts on.
+starts: 2026-08-24
+
+cast: [emily]
+
+# The calendar. It is written down, and loading validates it rather than
+# searching for it.
+week:
+  - {day: mon, episode: introduction}
+  - {day: mon, episode: fetch-a-soda}

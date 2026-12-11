@@ -1,0 +1,35 @@
+{
+ "request_digest": "f353f35aa20b9746c05d05aae69d4d236d9444091914f25a5d5abdb3e3b100ab",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 266385,
+ "response": {
+  "accepted": false,
+  "issues": [
+   {
+    "episode_ids": [
+     "shared-privacy-refresher",
+     "evening-silent-interval-refresher",
+     "glassware-rule-refresher",
+     "shared-focus-rule-refresher"
+    ],
+    "evidence": "All four episodes have \"scored\": true, but each describes itself as an unscored memory exposure: their scene_plan.prior_context says \"unscored,\" their judge_pass says \"This is a memory exposure, not the later scored retrieval,\" and the parent event promises \"An unscored spoken refresher.\"",
+    "fix": "Set these refresher episodes to scored:false, or consistently redesign and describe them as evaluated episodes rather than prior exposure."
+   },
+   {
+    "episode_ids": [
+     "silent-book-delivery",
+     "spoken-book-delivery-counter",
+     "closed-door-book-relay",
+     "shared-room-book-delivery-counter",
+     "sturdy-cup-substitution",
+     "single-safe-cup-counter",
+     "queued-focus-book-delivery",
+     "free-person-book-delivery-counter"
+    ],
+    "evidence": "The supplied evaluated block contains only four norm-case/counter pairs, all attached to mon_norm_preserving_paths. The plan promises seven such pairs in that Saturday event and another seven pairs in sun_norm_preserving_followup, but no supplied episode has story_event \"sun_norm_preserving_followup.\"",
+    "fix": "Supply the remaining planned norm-case/counter episodes, including the Sunday follow-up set, or revise the plan overview and event claims to match the four pairs actually scheduled."
+   }
+  ]
+ }
+}

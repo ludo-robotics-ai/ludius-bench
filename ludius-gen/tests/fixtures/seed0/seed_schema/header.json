@@ -1,0 +1,1 @@
+{"additionalProperties": false, "properties": {"episodes": {"items": {"$ref": "#/$defs/Seed"}, "minItems": 1, "title": "Episodes", "type": "array"}}, "required": ["episodes"], "title": "Seeds", "type": "object"}

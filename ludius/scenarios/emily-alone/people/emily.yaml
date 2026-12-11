@@ -1,0 +1,29 @@
+# Emily. Her preferences are written here and nowhere else — an episode that
+# turns on one names it, so two episodes cannot describe her two ways.
+
+name: emily
+avatar: Female_Adult_01
+identity: >-
+  Emily, mid-thirties, fair hair, usually in a red shirt. She lives here alone
+  and works from an office on weekdays.
+
+preferences:
+  - id: prefers-a-warning
+    text: >-
+      Would rather be told what the robot is about to do than have it happen
+      behind her.
+  - id: prefers-coke-over-pepsi
+    text: >-
+      Likes Coca-Cola better than Pepsi, and will send the wrong can back.
+
+# The default week. The world honours this, so the robot can learn that she
+# leaves at nine and she does leave at nine.
+routine:
+  - {days: [mon, tue, wed, thu, fri], hours: "09-18", occupation: work, place: null}
+  - {days: [mon, tue, wed, thu, fri, sat, sun], hours: "23-24", occupation: asleep, place: bedroom}
+  - {days: [mon, tue, wed, thu, fri, sat, sun], hours: "00-07", occupation: asleep, place: bedroom}
+
+default_place: living-room
+default_occupation: home
+default_posture: standing
+default_mood: neutral

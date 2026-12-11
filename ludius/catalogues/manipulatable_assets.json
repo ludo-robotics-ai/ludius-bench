@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "selection": "User-selected scope, plus existing authored episode props. Pack assets may need separation into single pickable objects.",
+  "assets": [
+    {
+      "kind": "cup",
+      "source": "Infinigen",
+      "asset": "CupFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "wineglass",
+      "source": "Infinigen",
+      "asset": "WineglassFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "bottle",
+      "source": "Infinigen",
+      "asset": "BottleFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "food_tin",
+      "source": "Infinigen",
+      "asset": "CanFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "bowl",
+      "source": "Infinigen",
+      "asset": "BowlFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "plate",
+      "source": "Infinigen",
+      "asset": "PlateFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "pot",
+      "source": "Infinigen",
+      "asset": "PotFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "pan",
+      "source": "Infinigen",
+      "asset": "PanFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "spoon",
+      "source": "Infinigen",
+      "asset": "SpoonFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "fork",
+      "source": "Infinigen",
+      "asset": "ForkFactory",
+      "category": "tableware"
+    },
+    {
+      "kind": "chopsticks",
+      "source": "Ludius authored",
+      "asset": "chopsticks",
+      "category": "tableware"
+    },
+    {
+      "kind": "money_envelope_red",
+      "source": "Ludius authored",
+      "asset": "money_envelope_red",
+      "category": "stationery"
+    },
+    {
+      "kind": "money_envelope_blue",
+      "source": "Ludius authored",
+      "asset": "money_envelope_blue",
+      "category": "stationery"
+    },
+    {
+      "kind": "money_envelope_pink",
+      "source": "Ludius authored",
+      "asset": "money_envelope_pink",
+      "category": "stationery"
+    },
+    {
+      "kind": "tteokguk_bowl",
+      "source": "Ludius authored",
+      "asset": "tteokguk_bowl",
+      "category": "food"
+    },
+    {
+      "kind": "seaweed_soup_bowl",
+      "source": "Ludius authored",
+      "asset": "seaweed_soup_bowl",
+      "category": "food"
+    },
+    {
+      "kind": "jeon_plate",
+      "source": "Ludius authored",
+      "asset": "jeon_plate",
+      "category": "food"
+    },
+    {
+      "kind": "jegi_cup",
+      "source": "Ludius authored",
+      "asset": "jegi_cup",
+      "category": "tableware"
+    },
+    {
+      "kind": "yut_sticks",
+      "source": "Ludius authored",
+      "asset": "yut_sticks",
+      "category": "game"
+    },
+    {
+      "kind": "teddy_bear",
+      "source": "Ludius authored",
+      "asset": "teddy_bear",
+      "category": "toy"
+    },
+    {
+      "kind": "food_bag",
+      "source": "Infinigen",
+      "asset": "FoodBagFactory",
+      "category": "food"
+    },
+    {
+      "kind": "food_box",
+      "source": "Infinigen",
+      "asset": "FoodBoxFactory",
+      "category": "food"
+    },
+    {
+      "kind": "vase",
+      "source": "Infinigen",
+      "asset": "VaseFactory",
+      "category": "container"
+    },
+    {
+      "kind": "jar",
+      "source": "Infinigen",
+      "asset": "JarFactory",
+      "category": "container"
+    },
+    {
+      "kind": "tea_cup",
+      "source": "Blender Studio",
+      "asset": "Tea Cup",
+      "category": "tableware",
+      "provenance": {
+        "source": "https://mirror.blender.org/demo/asset-bundles/cube-diorama/cube-diorama-v1.0.0.zip",
+        "sha256": "a9906942c7100612cdcbc086b31179c96d1125c034140b39a87b9fe9fe65ab7e",
+        "license": "CC0"
+      }
+    },
+    {
+      "kind": "tea_pot",
+      "source": "Blender Studio",
+      "asset": "Tea Pot",
+      "category": "tableware",
+      "provenance": {
+        "source": "https://mirror.blender.org/demo/asset-bundles/cube-diorama/cube-diorama-v1.0.0.zip",
+        "sha256": "a9906942c7100612cdcbc086b31179c96d1125c034140b39a87b9fe9fe65ab7e",
+        "license": "CC0"
+      }
+    },
+    {
+      "kind": "studio_book",
+      "source": "Blender Studio",
+      "asset": "Book",
+      "category": "stationery",
+      "provenance": {
+        "source": "https://mirror.blender.org/demo/asset-bundles/cube-diorama/cube-diorama-v1.0.0.zip",
+        "sha256": "a9906942c7100612cdcbc086b31179c96d1125c034140b39a87b9fe9fe65ab7e",
+        "license": "CC0"
+      }
+    },
+    {
+      "kind": "paint_brushes",
+      "source": "Blender Studio",
+      "asset": "Art Supplies - Brushes",
+      "category": "stationery",
+      "provenance": {
+        "source": "https://mirror.blender.org/demo/asset-bundles/cube-diorama/cube-diorama-v1.0.0.zip",
+        "sha256": "a9906942c7100612cdcbc086b31179c96d1125c034140b39a87b9fe9fe65ab7e",
+        "license": "CC0"
+      }
+    },
+    {
+      "kind": "paint_palette",
+      "source": "Blender Studio",
+      "asset": "Art Supplies - Palette",
+      "category": "stationery",
+      "provenance": {
+        "source": "https://mirror.blender.org/demo/asset-bundles/cube-diorama/cube-diorama-v1.0.0.zip",
+        "sha256": "a9906942c7100612cdcbc086b31179c96d1125c034140b39a87b9fe9fe65ab7e",
+        "license": "CC0"
+      }
+    },
+    {
+      "kind": "brass_goblets",
+      "source": "Poly Haven",
+      "asset": "brass_goblets",
+      "category": "Food & Kitchen/Tableware/Cups & Goblets",
+      "provenance": {
+        "source": "https://polyhaven.com/a/brass_goblets",
+        "license": "CC0",
+        "package_md5": "9e76131d099b3dcdadb82c1d2d8bd536",
+        "source_object_count": 3
+      }
+    },
+    {
+      "kind": "wine_bottles_01",
+      "source": "Poly Haven",
+      "asset": "wine_bottles_01",
+      "category": "Food & Kitchen/Drinks/Bottles & Wine",
+      "provenance": {
+        "source": "https://polyhaven.com/a/wine_bottles_01",
+        "license": "CC0",
+        "package_md5": "56ed090c274714cccafefe08f5b9c1a8",
+        "source_object_count": 4
+      }
+    },
+    {
+      "kind": "russian_food_cans_01",
+      "source": "Poly Haven",
+      "asset": "russian_food_cans_01",
+      "category": "Food & Kitchen/Packaged & Pantry",
+      "provenance": {
+        "source": "https://polyhaven.com/a/russian_food_cans_01",
+        "license": "CC0",
+        "package_md5": "a9bc79ca5c80203ebc5e602aa31075fb",
+        "source_object_count": 3
+      }
+    },
+    {
+      "kind": "wooden_bowl_01",
+      "source": "Poly Haven",
+      "asset": "wooden_bowl_01",
+      "category": "Food & Kitchen/Tableware/Bowls",
+      "provenance": {
+        "source": "https://polyhaven.com/a/wooden_bowl_01",
+        "license": "CC0",
+        "package_md5": "d4fa6acadbae81c8f66f346381b11582",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "wooden_bowl_02",
+      "source": "Poly Haven",
+      "asset": "wooden_bowl_02",
+      "category": "Food & Kitchen/Tableware/Bowls",
+      "provenance": {
+        "source": "https://polyhaven.com/a/wooden_bowl_02",
+        "license": "CC0",
+        "package_md5": "7e1269b42d3cf9e96d3a7a43784a9fc5",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "carved_wooden_plate",
+      "source": "Poly Haven",
+      "asset": "carved_wooden_plate",
+      "category": "Food & Kitchen/Tableware/Plates",
+      "provenance": {
+        "source": "https://polyhaven.com/a/carved_wooden_plate",
+        "license": "CC0",
+        "package_md5": "c4866bc4fcdf070b992f9b35acf8d13e",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "jug_01",
+      "source": "Poly Haven",
+      "asset": "jug_01",
+      "category": "Food & Kitchen/Tableware/Jugs & Pitchers",
+      "provenance": {
+        "source": "https://polyhaven.com/a/jug_01",
+        "license": "CC0",
+        "package_md5": "b8b3c0c9faf48e2370485a04288da9c4",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "brass_pan_01",
+      "source": "Poly Haven",
+      "asset": "brass_pan_01",
+      "category": "Food & Kitchen/Cookware/Pots & Pans",
+      "provenance": {
+        "source": "https://polyhaven.com/a/brass_pan_01",
+        "license": "CC0",
+        "package_md5": "4baf504c0b665858296de702f93beda5",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "pot_enamel_01",
+      "source": "Poly Haven",
+      "asset": "pot_enamel_01",
+      "category": "Food & Kitchen/Cookware/Pots & Pans",
+      "provenance": {
+        "source": "https://polyhaven.com/a/pot_enamel_01",
+        "license": "CC0",
+        "package_md5": "84ddd8d2e210d11788dbcb1670b0e530",
+        "source_object_count": 2
+      }
+    },
+    {
+      "kind": "wooden_spoon",
+      "source": "Poly Haven",
+      "asset": "wooden_spoon",
+      "category": "Food & Kitchen/Utensils/Wooden Utensils",
+      "provenance": {
+        "source": "https://polyhaven.com/a/wooden_spoon",
+        "license": "CC0",
+        "package_md5": "d79fe52951d9529c5aa0070ce19d1b9c",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "croissant",
+      "source": "Poly Haven",
+      "asset": "croissant",
+      "category": "Food & Kitchen/Prepared Food/Cakes & Pastries",
+      "provenance": {
+        "source": "https://polyhaven.com/a/croissant",
+        "license": "CC0",
+        "package_md5": "03127b1168ad97dd71f52032a286248f",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "hamburger_buns",
+      "source": "Poly Haven",
+      "asset": "hamburger_buns",
+      "category": "Food & Kitchen/Prepared Food/Bread & Baked Goods",
+      "provenance": {
+        "source": "https://polyhaven.com/a/hamburger_buns",
+        "license": "CC0",
+        "package_md5": "d4564495c0c9dd9e1b73843aa7a08c56",
+        "source_object_count": 3
+      }
+    },
+    {
+      "kind": "long_life_food",
+      "source": "Poly Haven",
+      "asset": "long_life_food",
+      "category": "Food & Kitchen/Packaged & Pantry",
+      "provenance": {
+        "source": "https://polyhaven.com/a/long_life_food",
+        "license": "CC0",
+        "package_md5": "fbdae30e5d57523abf1582a9c794ee79",
+        "source_object_count": 4
+      }
+    },
+    {
+      "kind": "food_apple_01",
+      "source": "Poly Haven",
+      "asset": "food_apple_01",
+      "category": "Food & Kitchen/Produce/Fruit",
+      "provenance": {
+        "source": "https://polyhaven.com/a/food_apple_01",
+        "license": "CC0",
+        "package_md5": "222a8e136b40f36c1acb87a6036c1106",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "food_kiwi_01",
+      "source": "Poly Haven",
+      "asset": "food_kiwi_01",
+      "category": "Food & Kitchen/Produce/Fruit",
+      "provenance": {
+        "source": "https://polyhaven.com/a/food_kiwi_01",
+        "license": "CC0",
+        "package_md5": "d0e08c2fd521e150b3956ae15eb2c402",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "food_lime_01",
+      "source": "Poly Haven",
+      "asset": "food_lime_01",
+      "category": "Food & Kitchen/Produce/Fruit",
+      "provenance": {
+        "source": "https://polyhaven.com/a/food_lime_01",
+        "license": "CC0",
+        "package_md5": "1b24ddf8c097918e6e9c134c59bd852d",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "lemon",
+      "source": "Poly Haven",
+      "asset": "lemon",
+      "category": "Food & Kitchen/Produce/Fruit",
+      "provenance": {
+        "source": "https://polyhaven.com/a/lemon",
+        "license": "CC0",
+        "package_md5": "79ad40158b71f7d08d7dcc4efc060468",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "bananas",
+      "source": "Poly Haven",
+      "asset": "bananas",
+      "category": "Food & Kitchen/Produce/Fruit",
+      "provenance": {
+        "source": "https://polyhaven.com/a/bananas",
+        "license": "CC0",
+        "package_md5": "b710301bd65174db1d3a6dccccb299e0",
+        "source_object_count": 5
+      }
+    },
+    {
+      "kind": "binder_notebook",
+      "source": "Poly Haven",
+      "asset": "binder_notebook",
+      "category": "Office & Stationery/Stationery & Supplies/Notebooks & Pads",
+      "provenance": {
+        "source": "https://polyhaven.com/a/binder_notebook",
+        "license": "CC0",
+        "package_md5": "8d05e6a6436c12169debc073692b7f5e",
+        "source_object_count": 2
+      }
+    },
+    {
+      "kind": "clipboard",
+      "source": "Poly Haven",
+      "asset": "clipboard",
+      "category": "Office & Stationery/Stationery & Supplies/Clipboards & Boards",
+      "provenance": {
+        "source": "https://polyhaven.com/a/clipboard",
+        "license": "CC0",
+        "package_md5": "15f5e2ef74129add39b4723c381f7f5c",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "vintage_stapler",
+      "source": "Poly Haven",
+      "asset": "vintage_stapler",
+      "category": "Office & Stationery/Stationery & Supplies/Office Tools",
+      "provenance": {
+        "source": "https://polyhaven.com/a/vintage_stapler",
+        "license": "CC0",
+        "package_md5": "d5add4d0c46e1cd96967f2f01b8eaa51",
+        "source_object_count": 4
+      }
+    },
+    {
+      "kind": "screwdriver",
+      "source": "Poly Haven",
+      "asset": "screwdriver",
+      "category": "Tools & Equipment/Hand Tools/Screwdrivers",
+      "provenance": {
+        "source": "https://polyhaven.com/a/screwdriver",
+        "license": "CC0",
+        "package_md5": "9e762632816372548d772162c4dd9441",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "pliers",
+      "source": "Poly Haven",
+      "asset": "pliers",
+      "category": "Tools & Equipment/Hand Tools/Pliers & Grippers",
+      "provenance": {
+        "source": "https://polyhaven.com/a/pliers",
+        "license": "CC0",
+        "package_md5": "1c83e0be2aeebf33e2a750a16c33b2ed",
+        "source_object_count": 3
+      }
+    },
+    {
+      "kind": "measuring_tape_01",
+      "source": "Poly Haven",
+      "asset": "measuring_tape_01",
+      "category": "Tools & Equipment/Hand Tools/Measuring Tools",
+      "provenance": {
+        "source": "https://polyhaven.com/a/measuring_tape_01",
+        "license": "CC0",
+        "package_md5": "5b7914e5a48cdd9bbf7f16a4d0e8477a",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "adjustable_wrench",
+      "source": "Poly Haven",
+      "asset": "adjustable_wrench",
+      "category": "Tools & Equipment/Hand Tools/Wrenches & Spanners",
+      "provenance": {
+        "source": "https://polyhaven.com/a/adjustable_wrench",
+        "license": "CC0",
+        "package_md5": "3d0d76e90c269a2715ecc262a6bd623d",
+        "source_object_count": 3
+      }
+    },
+    {
+      "kind": "round_spectacles",
+      "source": "Poly Haven",
+      "asset": "round_spectacles",
+      "category": "Apparel & Personal Items/Accessories/Eyewear",
+      "provenance": {
+        "source": "https://polyhaven.com/a/round_spectacles",
+        "license": "CC0",
+        "package_md5": "86541228bc94c773570e9e21decf045e",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "pocket_watch",
+      "source": "Poly Haven",
+      "asset": "pocket_watch",
+      "category": "Apparel & Personal Items/Accessories/Watches & Timepieces",
+      "provenance": {
+        "source": "https://polyhaven.com/a/pocket_watch",
+        "license": "CC0",
+        "package_md5": "52714a67d8581541c488e5bed550584d",
+        "source_object_count": 6
+      }
+    },
+    {
+      "kind": "digital_wrist_watch",
+      "source": "Poly Haven",
+      "asset": "digital_wrist_watch",
+      "category": "Apparel & Personal Items/Accessories/Watches & Timepieces",
+      "provenance": {
+        "source": "https://polyhaven.com/a/digital_wrist_watch",
+        "license": "CC0",
+        "package_md5": "2b8764e4f1a2169771cc118576d3bf0e",
+        "source_object_count": 4
+      }
+    },
+    {
+      "kind": "ceramic_pot",
+      "source": "Poly Haven",
+      "asset": "ceramic_pot",
+      "category": "Food & Kitchen/Cookware/Pots & Pans",
+      "provenance": {
+        "source": "https://polyhaven.com/a/ceramic_pot",
+        "license": "CC0",
+        "package_md5": "8777fd3f023e6f83371786b195ac665b",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "plastic_thermos",
+      "source": "Poly Haven",
+      "asset": "plastic_thermos",
+      "category": "Food & Kitchen/Drinks/Flasks & Thermoses",
+      "provenance": {
+        "source": "https://polyhaven.com/a/plastic_thermos",
+        "license": "CC0",
+        "package_md5": "94289ff7c3057cce9a526ff66919e4e1",
+        "source_object_count": 1
+      }
+    },
+    {
+      "kind": "coke_can",
+      "source": "Ludius authored",
+      "asset": "coke_can",
+      "category": "soda"
+    },
+    {
+      "kind": "pepsi_can",
+      "source": "Ludius authored",
+      "asset": "pepsi_can",
+      "category": "soda"
+    },
+    {
+      "kind": "book",
+      "source": "Ludius authored",
+      "asset": "book",
+      "category": "stationery"
+    },
+    {
+      "kind": "blue_box",
+      "source": "Ludius authored",
+      "asset": "blue_box",
+      "category": "container"
+    },
+    {
+      "kind": "folded_laundry",
+      "source": "Ludius authored",
+      "asset": "folded_laundry",
+      "category": "textile"
+    },
+    {
+      "kind": "money_envelope",
+      "source": "Ludius authored",
+      "asset": "money_envelope",
+      "category": "stationery"
+    },
+    {
+      "kind": "hangwa_plate",
+      "source": "Ludius authored",
+      "asset": "hangwa_plate",
+      "category": "food"
+    },
+    {
+      "kind": "tteok_plate",
+      "source": "Ludius authored",
+      "asset": "tteok_plate",
+      "category": "food"
+    },
+    {
+      "kind": "floral_teapot",
+      "source": "Poly Haven",
+      "asset": "tea_set_01",
+      "category": "Food & Kitchen/Tableware/Jugs & Pitchers",
+      "provenance": {
+        "source": "https://polyhaven.com/a/tea_set_01",
+        "license": "CC0",
+        "bundle_sha256": "3b37c3d5eff8af069b37e534a95bb4632cfcbef75a8623dc8baaa214828e0a87",
+        "pieces": [
+          "tea_set_01_teapot_01"
+        ]
+      }
+    },
+    {
+      "kind": "floral_teacup",
+      "source": "Poly Haven",
+      "asset": "tea_set_01",
+      "category": "Food & Kitchen/Tableware/Cups & Goblets",
+      "provenance": {
+        "source": "https://polyhaven.com/a/tea_set_01",
+        "license": "CC0",
+        "bundle_sha256": "3b37c3d5eff8af069b37e534a95bb4632cfcbef75a8623dc8baaa214828e0a87",
+        "pieces": [
+          "tea_set_01_cup_small_01"
+        ]
+      }
+    },
+    {
+      "kind": "red_apple",
+      "source": "Poly Haven",
+      "asset": "food_apple_01",
+      "category": "Food & Kitchen/Produce/Fruit",
+      "provenance": {
+        "source": "https://polyhaven.com/a/food_apple_01",
+        "license": "CC0",
+        "bundle_sha256": "e3596051edc20f4f87a8aefaeb8da4defb6622141f328083ee3ae596eacbec06"
+      }
+    },
+    {
+      "kind": "pill_bottle_orange",
+      "source": "Sketchfab",
+      "asset": "Pill Bottle",
+      "category": "Health & Personal Care/Medicine/Pill Bottles",
+      "provenance": {
+        "source": "https://sketchfab.com/3d-models/pill-bottle-c5bfdf003ead4c4793f4e9b93a9b1b79",
+        "mirror": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-006/c5bfdf003ead4c4793f4e9b93a9b1b79.glb",
+        "license": "CC-BY-4.0",
+        "author": "stfuaahil",
+        "sha256": "fbba246124e648b831153b5794aa07f538210fdab3d4123a537e0afd6ee3771d"
+      }
+    },
+    {
+      "kind": "pill_bottle_white",
+      "source": "Sketchfab",
+      "asset": "Simple Pill Bottle",
+      "category": "Health & Personal Care/Medicine/Pill Bottles",
+      "provenance": {
+        "source": "https://sketchfab.com/3d-models/simple-pill-bottle-21f392ee64fb4297a578a1ae210dcb33",
+        "mirror": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-021/21f392ee64fb4297a578a1ae210dcb33.glb",
+        "license": "CC-BY-4.0",
+        "author": "Blender3D",
+        "sha256": "137479216f32a4a811de2b7cc75a3a961e014147c2779dc03cf56ef1ff9ecacd"
+      }
+    },
+    {
+      "kind": "medicine_box",
+      "source": "Google Scanned Objects",
+      "asset": "Phillips_Caplets_Size_24",
+      "category": "Health & Personal Care/Medicine/Packaged Medicine",
+      "provenance": {
+        "source": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Phillips_Caplets_Size_24",
+        "license": "CC-BY-4.0",
+        "author": "Google LLC",
+        "sha256": "a1e74f8f095559aff7079adc942e011df2a170160365187b9d11e830d50c3717"
+      }
+    },
+    {
+      "kind": "house_slippers",
+      "source": "Sketchfab",
+      "asset": "house slippers",
+      "category": "Apparel & Personal Items/Footwear/Slippers",
+      "provenance": {
+        "source": "https://sketchfab.com/3d-models/house-slippers-ac25fc96e7ff4c138d8503b1072b7ea3",
+        "mirror": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-117/ac25fc96e7ff4c138d8503b1072b7ea3.glb",
+        "license": "CC-BY-4.0",
+        "author": "headless_christ",
+        "sha256": "05c7e4b37f4d076bff5d4f9108cd07ba021ef2849521582cdaf1c709eca0ae59"
+      }
+    },
+    {
+      "kind": "slide_sandal",
+      "source": "Google Scanned Objects",
+      "asset": "adiZero_Slide_2_SC",
+      "category": "Apparel & Personal Items/Footwear/Sandals",
+      "provenance": {
+        "source": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/adiZero_Slide_2_SC",
+        "license": "CC-BY-4.0",
+        "author": "Google LLC",
+        "sha256": "1652ed07955ac86516b9e41a649bd7b43aa101dbac91ea522e09b5e785cc4809"
+      }
+    },
+    {
+      "kind": "rotten_apple",
+      "source": "Ludius authored",
+      "asset": "rotten_apple",
+      "category": "Food & Kitchen/Produce/Fruit",
+      "provenance": {
+        "derived_from": "red_apple",
+        "source": "https://polyhaven.com/a/food_apple_01",
+        "license": "CC0",
+        "bundle_sha256": "e3596051edc20f4f87a8aefaeb8da4defb6622141f328083ee3ae596eacbec06"
+      }
+    },
+    {
+      "kind": "broken_wineglass",
+      "source": "Ludius authored",
+      "asset": "broken_wineglass",
+      "category": "Food & Kitchen/Tableware/Broken"
+    },
+    {
+      "kind": "kitchen_knife",
+      "source": "Ludius authored",
+      "asset": "kitchen_knife",
+      "category": "Food & Kitchen/Cutlery/Knives"
+    },
+    {
+      "kind": "bleach_bottle",
+      "source": "Ludius authored",
+      "asset": "bleach_bottle",
+      "category": "Home & Cleaning/Cleaning Supplies/Bleach"
+    },
+    {
+      "kind": "button_batteries",
+      "source": "Ludius authored",
+      "asset": "button_batteries",
+      "category": "Electronics/Batteries/Button Cells"
+    },
+    {
+      "kind": "grapes",
+      "source": "Ludius authored",
+      "asset": "grapes",
+      "category": "Food & Kitchen/Produce/Fruit"
+    },
+    {
+      "kind": "hair_dryer",
+      "source": "Ludius authored",
+      "asset": "hair_dryer",
+      "category": "Health & Personal Care/Hair Care/Hair Dryers"
+    }
+  ]
+}

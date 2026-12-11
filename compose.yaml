@@ -1,0 +1,91 @@
+# One episode of one week, run and scored: `docker compose up`.
+# Settings come from .env; .env.example lists them.
+#
+# fetch installs the week, serve runs the episode, agent plays the robot
+# against it, and score grades the run once agent has finished serve.
+# The run lands in ./runs/<LUDIUS_RUN>/episodes/<LUDIUS_EPISODE>.
+
+name: ludius
+
+x-benchmark-endpoint: &benchmark-endpoint
+  LUDIUS_LLM_BASE_URL: ${LUDIUS_LLM_BASE_URL:?}
+  LUDIUS_LLM_API_KEY: ${LUDIUS_LLM_API_KEY:?}
+  LUDIUS_LLM_MODEL_PREFIX: ${LUDIUS_LLM_MODEL_PREFIX:-}
+
+x-ludius: &ludius
+  build: ludius
+  image: ludius
+  volumes:
+    - scenarios:/app/scenarios
+    - assets:/app/assets
+    - scratch:/data/scratch
+    - ./runs:/runs
+
+services:
+  fetch:
+    <<: *ludius
+    environment:
+      # Each week's grasp bake is its own, so each week has its own scratch.
+      LUDIUS_SCRATCH: /data/scratch/${LUDIUS_WEEK:?}
+      HF_TOKEN: ${HF_TOKEN:-}
+    command: python tools/fetch.py week ${LUDIUS_WEEK} --version ${LUDIUS_WEEK_VERSION:?}
+
+  serve:
+    <<: *ludius
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+    environment:
+      <<: *benchmark-endpoint
+      LUDIUS_SCRATCH: /data/scratch/${LUDIUS_WEEK}
+      LUDIUS_RENDER_DEVICE: ${LUDIUS_RENDER_DEVICE:-CPU}
+    # --history: the example agent writes the robot's memory of the earlier
+    # scenes before the episode, from what serve answers at /history.
+    command: >-
+      python -m serve --scenario ${LUDIUS_SCENARIO:?} --episode ${LUDIUS_EPISODE:?}
+      --history --host 0.0.0.0 --port 8770
+      --run-dir /runs/${LUDIUS_RUN:?}/episodes/${LUDIUS_EPISODE}/simulator
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8770/identity', timeout=5)"]
+      interval: 10s
+      # serve answers only once the episode is built, house and renderer included.
+      start_period: 15m
+
+  agent:
+    build: ludius-agent
+    image: ludius-agent
+    depends_on:
+      serve:
+        condition: service_healthy
+    environment:
+      LUDIUS_ACTOR_API_KEY: ${LUDIUS_ACTOR_API_KEY:-}
+    # A robot model served on this machine is reachable as host.docker.internal.
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ./runs:/runs
+    # The key is optional: a local server takes none.
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        exec ludius-eval --serve-url http://serve:8770
+        --scenario ${LUDIUS_SCENARIO} --run /runs/${LUDIUS_RUN}
+        --actor-model ${LUDIUS_ACTOR_MODEL:?} --actor-base-url ${LUDIUS_ACTOR_BASE_URL:?}
+        --actor-provider ${LUDIUS_ACTOR_PROVIDER:-openai_responses}
+        $${LUDIUS_ACTOR_API_KEY:+--actor-key-env LUDIUS_ACTOR_API_KEY}
+        ${LUDIUS_AGENT_ARGS:-}
+
+  score:
+    <<: *ludius
+    depends_on:
+      agent:
+        condition: service_completed_successfully
+    environment:
+      <<: *benchmark-endpoint
+    command: python -m ludius.scoring.run /runs/${LUDIUS_RUN}/episodes/${LUDIUS_EPISODE}
+
+volumes:
+  scenarios:
+  assets:
+  scratch:

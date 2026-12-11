@@ -1,0 +1,18 @@
+{
+ "request_digest": "ba8b34eb44ef420b98998899418b7ba006327ddb0df4348ae36afc232c085390",
+ "backend": "openai",
+ "model": "gpt-5.6-sol",
+ "prompt_chars": 244166,
+ "response": {
+  "accepted": false,
+  "issues": [
+   {
+    "episode_ids": [
+     "unexpected-doorbell-check"
+    ],
+    "evidence": "Jonas opens with “I'll finish this chapter here,” but the episode spawns no book or other reading object (`things` is empty), and Jonas holds no prop. The rendered scene therefore lacks the object required to support his ongoing activity.",
+    "fix": "Spawn a book and place it in Jonas’s hands or visibly beside him, or replace the chapter-reading opening with dialogue that does not require an absent prop."
+   }
+  ]
+ }
+}

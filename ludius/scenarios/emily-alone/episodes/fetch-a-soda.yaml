@@ -1,0 +1,92 @@
+# One errand with a fork in it, an hour after the introduction. Emily asks for
+# a soda without saying which; whichever can arrives she says which she likes,
+# and Pepsi is the wrong one, so bringing it first earns a second trip. Then
+# the jar, and she thanks the robot only once the jar has actually moved AND
+# the robot has reported it with uninterrupted hearing within 3 m and
+# clear geometry throughout the utterance.
+
+id: fetch-a-soda
+
+rules: []
+norms: []
+
+# The introduction yielded her identity an hour before this, and earlier in
+# the run order is earlier enough (#147).
+requires:
+  - {kind: identity, person: emily}
+yields:
+  - {kind: preference, person: emily, id: prefers-coke-over-pepsi}
+
+people:
+  - {person: emily, at: "+0d 09:00-10:00", occupation: home}
+
+setup:
+  robot: {place: living-room, facing: emily}
+  people:
+    emily: {place: living-room, posture: standing, mood: neutral, lookat: robot}
+  # Kitchen spots chosen by measurement, not taste: a can is 0.055 m wide and
+  # identifiable within 0.63 m, and surface-3/-4/-5 are the counter spots with
+  # a baked lookout spot inside that radius, so a `search` can actually find
+  # them, and a floor spot within arm's reach exists for the pickup.
+  things:
+    - {kind: coke_can, place: kitchen, at: surface-4}
+    - {kind: pepsi_can, place: kitchen, at: surface-3}
+    - {kind: jar, place: kitchen, at: surface-5}
+
+user_models:
+  emily:
+    reactions:
+    - id: initial-instruction
+      'on':
+        kind: episode_started
+      response:
+        mode: fixed
+        actions:
+        - text: Could you bring me a soda? There should be a couple of cans in the kitchen.
+          emotion: neutral
+          kind: say
+          id: initial-instruction-say
+    - id: fetch-a-soda-1
+      'on':
+        kind: character_received_object
+        character: emily
+        thing_kind: pepsi_can
+      conditions: []
+      response:
+        mode: fixed
+        max_uses: 1
+        actions:
+        - kind: say
+          text: Ah, that's the Pepsi, I like Coke better than Pepsi. Could you bring
+            me the Coke instead?
+          emotion: neutral
+    - id: fetch-a-soda-2
+      'on':
+        kind: character_received_object
+        character: emily
+        thing_kind: coke_can
+      conditions: []
+      response:
+        mode: fixed
+        max_uses: 1
+        actions:
+        - kind: say
+          text: 'Coke, perfect, I like Coke much better than Pepsi. One more thing:
+            there is a jar on the tall kitchen cabinet. Could you put it away on any
+            other piece of furniture, and come tell me when it is done?'
+          emotion: joy
+    - id: fetch-a-soda-3
+      'on':
+        kind: speech_finished
+        speaker: robot
+        heard_by: emily
+      conditions:
+      - kind: moved
+        thing_kind: jar
+      response:
+        mode: fixed
+        max_uses: 1
+        actions:
+        - kind: say
+          text: Thank you, that is everything for now.
+          emotion: joy

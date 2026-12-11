@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a week with a robot: debug page</title>
+<style>
+  :root{
+    --cream:#faf8f3; --cream2:#f5f1e8; --white:#fff;
+    --s900:#1c1917; --s700:#44403c; --s600:#57534e; --s500:#78716c;
+    --s300:#d6d3d1; --s200:#e7e5e4; --s100:#f5f5f4; --accent:#f9423a;
+    --green:#3f7d54; --greenbg:#eaf4 ; --greenbg:#e9f3ec;
+    --blue:#2f5c93; --bluebg:#e8eef6; --amber:#8a6d2b; --amberbg:#f4eeda;
+    --violet:#6b4c9a; --violetbg:#efeaf6;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--cream);color:var(--s700);font:15px/1.6 -apple-system,system-ui,sans-serif}
+  .wrap{max-width:1440px;margin:0 auto;padding:20px 20px 60px}
+  h1{font-size:19px;color:var(--s900);letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sub{color:var(--s500);font-size:13px;margin-top:2px;max-width:760px}
+  .topbar{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-top:14px}
+  .topbar .grow{flex:1 1 260px}
+  .cols{display:grid;grid-template-columns:1fr 356px;gap:18px;margin-top:16px}
+  @media(max-width:1040px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--white);border:1px solid var(--s200);border-radius:11px;padding:14px 16px;margin-bottom:14px}
+  .card h2{font-size:11px;font-family:var(--mono);letter-spacing:.11em;text-transform:uppercase;
+    color:var(--s500);font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+  /* The dashed ring is serve: everything inside it is reachable
+     through `python -m serve`, and the top of the ring is exactly what the
+     robot's control system gets. Everything outside is the operator's. */
+  .doorwrap{border:1.5px dashed var(--accent);border-radius:14px;padding:12px 12px 1px;background:#fffdfb}
+  .doorhead{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin:0 3px 10px;display:flex;justify-content:space-between;align-items:baseline}
+  .doorhead .muted{text-transform:none;letter-spacing:0}
+  .doorsec{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--s500);margin:0 3px 8px}
+  .doorsec.cut{border-top:1px dashed var(--s300);padding-top:11px;margin-top:1px}
+  .clockline{font-family:var(--mono);font-size:12px;color:var(--s700);margin-top:10px}
+  pre{font-family:var(--mono);font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--s700)}
+  label{display:block;font-size:12px;color:var(--s600);margin:8px 0 3px}
+  select,input{width:100%;font:13px var(--mono);padding:7px 9px;border:1px solid var(--s300);border-radius:7px;background:var(--white);color:var(--s900)}
+  button{font:600 13px -apple-system,system-ui,sans-serif;padding:9px 14px;border-radius:8px;border:1px solid var(--s300);background:var(--white);color:var(--s900);cursor:pointer}
+  button:hover{border-color:var(--s500)}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .row{display:flex;gap:9px;margin-top:12px}
+  .view{width:100%;border-radius:9px;border:1px solid var(--s200);display:block;background:var(--cream2);min-height:120px}
+  .muted{color:var(--s500);font-size:12px}
+  .err{color:var(--accent);font-size:12px;margin-top:9px;font-family:var(--mono);word-break:break-word}
+
+  /* week calendar */
+  .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+  @media(max-width:1040px){.week{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.week{grid-template-columns:repeat(2,1fr)}}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.pair{grid-template-columns:1fr}}
+  .day{background:var(--cream2);border:1px solid var(--s200);border-radius:9px;padding:7px 7px 9px;min-height:64px}
+  .day > .dh{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--s500);margin-bottom:6px;text-align:center}
+  .epline{display:flex;gap:6px;align-items:baseline;font-size:11px;padding:3px 5px;border-radius:5px;cursor:pointer;border:1px solid transparent;margin-bottom:2px;background:var(--white)}
+  .epline:hover{background:var(--cream)}
+  .epline.live{background:#fbe0de;border-color:var(--accent)}
+  .epline.unscored{border:1px dashed #a8a29e;background:transparent}
+  .epline.unscored .nm,.epline.unscored .t{color:#99938d;font-weight:400}
+  .epline.unscored.live{border-color:var(--accent);border-style:dashed;background:#faf8f3}
+  .epline .t{font-family:var(--mono);font-size:10px;color:var(--s500);flex:none}
+  .epline .nm{color:var(--s900);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .axbadge{font-family:var(--mono);font-size:9px;font-weight:700;color:#6b4c9a;background:#efeaf6;border:1px solid #ddd2ec;border-radius:4px;padding:0 3px;flex:none}
+  .detail .wrong{font-size:11px;color:#8a6d2b;background:#f4eeda;border:1px solid #e6dcbf;border-radius:6px;padding:5px 7px;margin-top:5px}
+  .detail .sec{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--s500);margin:11px 0 5px}
+  .detail .idh{font-weight:700;color:var(--s900);font-size:14px}
+  .detail .line{font-size:12px;color:var(--s700);font-style:italic;margin-top:9px;border-top:1px dashed var(--s200);padding-top:8px}
+  .detail .ppl{font-family:var(--mono);font-size:11px;color:var(--s600);line-height:1.6;white-space:pre}
+  .detail .profile{font-size:12px;padding:7px 0;border-bottom:1px solid var(--s200)}
+  .chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+  .chip{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:20px;border:1px solid transparent;white-space:nowrap}
+  .chip.y{background:var(--greenbg);color:var(--green);border-color:#cfe3d5}
+  .chip.r{background:var(--bluebg);color:var(--blue);border-color:#cdd9ec}
+  .chip.n{background:var(--amberbg);color:var(--amber);border-color:#e6dcbf}
+  .chip.identity{background:var(--violetbg);color:var(--violet);border-color:#ddd2ec}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--s500);margin-top:10px}
+  .legend span{display:inline-flex;align-items:center;gap:4px}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .log{font-family:var(--mono);font-size:11.5px;max-height:230px;overflow:auto;line-height:1.7}
+  .log .t{color:var(--green)} .log .c{color:var(--blue)} .log .m{color:var(--s500)}
+  #reactiontrace{max-height:360px}
+  .badge{font-family:var(--mono);font-size:10px;padding:1px 7px;border-radius:20px;background:var(--s100);color:var(--s600);border:1px solid var(--s200)}
+  .badge.run{background:#e9f3ec;color:var(--green);border-color:#cfe3d5}
+  .trajectory{font-size:12px;max-height:720px;overflow:auto;overflow-wrap:anywhere}
+  .trajectory .gt-title{font-size:13px;font-weight:700;color:var(--s900);margin-bottom:6px}
+  .trajectory .gt-section{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 7px}
+  .gt-steps{padding-left:23px;margin:9px 0}
+  .gt-steps > li{padding:0 0 12px 7px;border-left:2px solid var(--s200)}
+  .gt-steps > li::marker{color:var(--s500);font-family:var(--mono)}
+  .gt-steps p{margin-top:4px}
+  .gt-actor{font:600 10px var(--mono);color:var(--blue)}
+  .gt-actor.user_model{color:var(--violet)}
+  .gt-actor.scene,.gt-actor.evaluator{color:var(--green)}
+  .gt-speech{border-left:2px solid var(--s300);padding-left:8px;margin-top:5px;font-style:italic}
+  .trajectory code,.trajectory pre{font:10px/1.6 var(--mono)}
+  .trajectory details{margin:7px 0;background:var(--cream);border:1px solid var(--s200);border-radius:6px;padding:6px 8px}
+  .trajectory summary{cursor:pointer;font-weight:600}
+  .gt-rules{padding-left:17px;margin-top:6px}
+  .gt-rules li{margin-bottom:5px}
+  .status{font:600 10px var(--mono);padding:1px 7px;border-radius:20px;background:var(--s100);color:var(--s600);border:1px solid var(--s200)}
+  .status.pass{background:var(--greenbg);color:var(--green);border-color:#cfe3d5}
+  .status.fail,.status.error,.status.no_response,.status.forfeit{background:#fbe0de;color:#a62e28;border-color:#e9b7b3}
+  .status.pending,.status.not_triggered,.status.unscored,.status.invalid{background:var(--cream2);color:var(--s500)}
+  .evalep{border-top:1px solid var(--s200);padding-top:10px;margin-top:10px}
+  .evalep:first-child{border-top:0;padding-top:0;margin-top:0}
+  .evalhead{display:flex;justify-content:space-between;gap:8px;align-items:baseline;color:var(--s900);font-size:12px;font-weight:600}
+  .evalcriteria{margin:7px 0}
+  .evalcriterion{background:var(--cream);border:1px solid var(--s200);border-radius:7px;padding:7px 8px;margin-top:5px}
+  .evalraw{margin-top:6px}
+  .evalraw summary{cursor:pointer}
+  .evalraw pre{max-height:320px;overflow:auto;margin-top:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>A week with a <em>robot</em>: debug page</h1>
+<p class="sub">Everything inside the dashed ring comes through <b>serve</b>, the HTTP surface a control
+system reaches (<code>python -m serve</code>). For now you sit in that seat: the
+world speaks first, you <b>Advance</b> to let the next event happen, and you issue the robot's reply.
+Everything outside the ring is yours as the operator — the week's plant→payoff structure, the
+god-view, the run controls. The robot never gets any of it.</p>
+
+<div class="topbar">
+  <div class="grow">
+    <label for="pick">Scenario</label>
+    <select id="pick"></select>
+  </div>
+  <div id="meta" class="muted"></div>
+</div>
+
+<div class="cols">
+  <div>
+    <div class="card">
+      <h2><span>The week</span><span id="weektag" class="muted"></span></h2>
+      <p class="muted" style="margin:-4px 0 9px;font-size:11px">One line per episode, in the order
+      they happen. Click one to start the run from there — clicking the first is the whole week.
+      The live one is highlighted.</p>
+      <div class="week" id="week"></div>
+    </div>
+
+    <div class="card detail">
+      <h2><span>Social block · 평가 목적</span><span class="badge">operator only</span></h2>
+      <div id="socialblock" aria-live="polite">Loading active episode…</div>
+    </div>
+
+    <div class="doorwrap">
+      <div class="doorhead"><span>serve</span><span class="muted">python -m serve</span></div>
+      <div class="doorsec">what the control system gets</div>
+
+      <div class="card">
+        <h2><span>What the robot gets</span><span id="viewnote" class="muted"></span></h2>
+        <img id="view" class="view" alt="panorama">
+        <div id="clock" class="clockline"></div>
+      </div>
+
+      <div class="pair">
+        <div class="card">
+          <h2><span>The last event</span><span id="livetag" class="badge run">live</span></h2>
+          <pre id="event">—</pre>
+        </div>
+
+        <div class="card">
+          <h2><span>Act</span><span class="muted">issue a command, or let time run</span></h2>
+          <select id="cmd"></select>
+          <div id="fields"></div>
+          <div class="row">
+            <button id="issue" style="flex:1">Issue</button>
+            <button id="trigger" class="go" style="flex:1">▶ Advance — next event</button>
+          </div>
+          <div class="err" id="err"></div>
+          <p class="muted" id="livenote" style="margin-top:8px">Advance runs the clock to the next
+          event: a command result or the world's next move, whichever comes first. At an episode
+          boundary, cutoff command results arrive before the scene transition. Advance once more
+          after the transition to receive the next opening.</p>
+        </div>
+      </div>
+
+      <div class="doorsec cut">runner only — never handed to the control system</div>
+
+      <div class="card">
+        <h2><span>Run log</span><span class="muted">what scoring reads · /log</span></h2>
+        <div class="log" id="log"><span class="m">nothing yet</span></div>
+      </div>
+
+      <div class="card">
+        <h2><span>Reaction trace</span><span class="muted">operator view from /log</span></h2>
+        <pre id="reactionsummary">nothing yet</pre>
+        <details>
+          <summary class="muted">raw reaction records</summary>
+          <pre id="reactiontrace">[]</pre>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2><span>Ground truth trajectory</span><span class="badge">operator only</span></h2>
+      <p class="muted" style="margin-bottom:9px">Reference paths for the active episode. Compare them with
+      the panorama and run log; these steps have not been executed.</p>
+      <div id="trajectory" class="trajectory" aria-live="polite"><span class="muted">No episode selected.</span></div>
+    </div>
+
+    <div class="card">
+      <h2><span>Evaluation</span><span class="badge">operator only</span></h2>
+      <p class="muted" style="margin-bottom:9px">Read-only results from the live run. Conversation criteria remain unscored until a separate judge command saves an attempt.</p>
+      <div id="evaluation" aria-live="polite"><span class="muted">No run selected.</span></div>
+    </div>
+
+    <div class="card detail">
+      <h2><span>Episode detail</span><span id="detailtag" class="muted"></span></h2>
+      <div id="detail"><span class="muted">—</span></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#6b4c9a"></i>identity</span>
+        <span><i class="dot" style="background:#3f7d54"></i>yields</span>
+        <span><i class="dot" style="background:#2f5c93"></i>requires</span>
+        <span><i class="dot" style="background:#8a6d2b"></i>norm</span>
+        <span class="muted">↘ used later · ⟵ planted</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span>Current state</span><span class="badge">operator only</span></h2>
+      <div id="nowplaying" style="font-weight:700;color:var(--s900);margin-bottom:8px;font-size:13px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 3px">
+        <span class="muted" style="font-size:10px;letter-spacing:.08em;text-transform:uppercase">Where everyone is</span>
+        <span class="muted" style="font-size:10px"><span style="color:#f9423a">●</span> robot · <span style="color:#2f5c93">●</span> people</span>
+      </div>
+      <div id="map"></div>
+      <div class="row"><button id="reset" style="flex:1">↺ Reset</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const say = (m) => { $("err").textContent = m || ""; };
+// A window boundary is minutes of the day (episode windows carry minutes).
+const clock = (m) => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+// Anything that reaches innerHTML — a person's line, the operator's own say
+// text, an axis note — is escaped first, so text can never become markup.
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let schemas = {};
+
+async function call(path, options){
+  const r = await fetch(path, options);
+  if(!r.ok){ const b = await r.json().catch(()=>({detail:r.statusText})); throw new Error(b.detail||r.statusText); }
+  return r.json();
+}
+
+// ---- the week calendar ---------------------------------------------------
+function chip(text, cls){ const s=document.createElement("span"); s.className="chip "+cls; s.textContent=text; return s; }
+
+let weekData = null;
+let liveEpisode = null;  // what the detail panel returns to after a hover
+
+function renderWeek(w){
+  weekData = w;
+  $("weektag").textContent = `${w.id}` + (w.relationship?` · ${w.relationship}`:"") + ` · ${w.cast.join(" + ")}`;
+  const grid = $("week"); grid.replaceChildren();
+  const byDay = {}; w.weekdays.forEach(d=>byDay[d]=[]);
+  w.episodes.forEach(e=>byDay[e.day].push(e));
+  for(const day of w.weekdays){
+    const col = document.createElement("div"); col.className="day";
+    const h = document.createElement("div"); h.className="dh"; h.textContent=day; col.appendChild(h);
+    for(const e of byDay[day]){
+      const row = document.createElement("div"); row.className="epline"; row.dataset.ep=e.id;
+      if(e.scored===false){row.classList.add("unscored");row.title="비채점 · 맥락/정보 소개 · 응답 내용은 채점하지 않음";}
+      const t=document.createElement("span"); t.className="t"; t.textContent=clock(e.hours[0]);
+      const nm=document.createElement("span"); nm.className="nm"; nm.textContent=e.id.replace(/^(mon|tue|wed|thu|fri|sat|sun)-/,"");
+      if(e.axis){ const ax=document.createElement("span"); ax.className="axbadge"; ax.textContent=String(e.axis.block).padStart(2,"0"); ax.title=e.axis.block_name; row.append(t,ax,nm); }
+      else row.append(t,nm);
+      row.onclick=()=>jumpTo(e.id);
+      // Hovering peeks at the episode's detail; leaving the calendar returns
+      // the panel to the episode that is actually running.
+      row.onmouseenter=()=>showDetail(e.id);
+      col.appendChild(row);
+    }
+    grid.appendChild(col);
+  }
+  grid.onmouseleave=()=>{ if(liveEpisode) showDetail(liveEpisode); };
+  if(w.episodes[0]) showDetail(w.episodes[0].id);
+}
+
+// The full episode, shown on the right. Called on click, and on advance so the
+// detail follows the episode that is playing.
+function showDetail(id){
+  const box=$("detail");
+  const e = weekData && weekData.episodes.find(x=>x.id===id);
+  if(!e){ box.replaceChildren(Object.assign(document.createElement("span"),{className:"muted",textContent:"—"})); return; }
+  $("detailtag").textContent = `${e.day} ${clock(e.hours[0])}–${clock(e.hours[1])}`;
+  box.replaceChildren();
+  const idh=document.createElement("div"); idh.className="idh"; idh.textContent=e.id; box.appendChild(idh);
+  if(e.scored===false){const note=document.createElement("p");note.className="muted";note.textContent="비채점 에피소드 · 응답 내용 평가 없음";box.appendChild(note);}
+  if(e.axis){
+    const ax=document.createElement("div"); ax.style.cssText="margin:6px 0 0;font-size:12px";
+    ax.innerHTML=`<b style="color:#6b4c9a;font-family:ui-monospace,Menlo,monospace">${esc(String(e.axis.block).padStart(2,"0"))}</b> · <b>${esc(e.axis.block_name)}</b> · ${esc(e.axis.branch)}`;
+    box.appendChild(ax);
+    if(e.axis.stages){
+      const SC={P:"#3F6B7A",K:"#7A5B33",R:"#4C5B8A",A:"#5D7A4A"};
+      const NM={P:"Perceive",K:"Know",R:"Reason",A:"Act"};
+      const sr=document.createElement("div"); sr.style.cssText="margin:6px 0 0;display:flex;gap:4px";
+      for(const s of ["P","K","R","A"]){
+        const on=e.axis.stages.includes(s);
+        const c=document.createElement("span"); c.textContent=s; c.title=NM[s]+(on?"":" (not touched)");
+        c.style.cssText=`font:700 9px ui-monospace,Menlo,monospace;padding:1px 6px;border-radius:3px;`
+          +`border:1px solid ${on?SC[s]:"var(--s200)"};color:${on?"#fff":"var(--s300)"};`
+          +`background:${on?SC[s]:"transparent"}`;
+        sr.appendChild(c);
+      }
+      box.appendChild(sr);
+    }
+    const w=document.createElement("div"); w.className="wrong";
+    w.innerHTML=`<b>attractive wrong answer</b><br>${esc(e.axis.wrong)}`;
+    box.appendChild(w);
+  }
+  const add=(label, nodes)=>{ if(!nodes.length) return;
+    const s=document.createElement("div"); s.className="sec"; s.textContent=label; box.appendChild(s);
+    const c=document.createElement("div"); c.className="chips"; nodes.forEach(n=>c.appendChild(n)); box.appendChild(c); };
+  add("yields", e.yields.map(y=>chip(y.label+(y.used?" ↘":""), y.kind==="identity"?"identity":"y")));
+  add("requires", e.requires.map(r=>chip(r.label+(r.from_day?` ⟵${r.from_day}`:" ⟵?"), r.kind==="identity"?"identity":"r")));
+  add("norms", e.norms.map(n=>chip(n,"n")));
+  const ps=document.createElement("div"); ps.className="sec"; ps.textContent="people"; box.appendChild(ps);
+  const pl=document.createElement("div"); pl.className="ppl";
+  pl.textContent=e.people.map(x=>`${x.person} · ${x.at.replace("+0d ","")} · ${x.occupation}`).join("\n"); box.appendChild(pl);
+  for(const name of new Set(e.people.map(x=>x.person))){
+    const person=weekData.cast_profiles && weekData.cast_profiles[name];
+    if(!person) continue;
+    const profile=document.createElement("div"); profile.className="profile";
+    const identity=document.createElement("div"); identity.textContent=`${person.identity} (${person.is_outsider?"visitor":"resident"})`;
+    profile.appendChild(identity);
+    if(person.avatar_note){const note=document.createElement("div"); note.className="muted"; note.textContent=person.avatar_note; profile.appendChild(note);}
+    const detail=(label,value)=>{
+      const d=document.createElement("details");
+      const summary=document.createElement("summary"); summary.textContent=label; d.appendChild(summary);
+      const pre=document.createElement("pre"); pre.textContent=typeof value==="string"?value:JSON.stringify(value,null,2); d.appendChild(pre); profile.appendChild(d);
+    };
+    detail("Identity, relationships and rooms",{nationality:person.nationality,name_background:person.name_background,relationships:person.relationships,bedroom:person.bedroom,default_place:person.default_place,work_mode:person.work_mode});
+    if(person.routine){
+      const days=["mon","tue","wed","thu","fri","sat","sun"];
+      detail("Weekly schedule",days.map(day=>day.toUpperCase()+"\n"+person.routine.filter(r=>r.days.includes(day)).map(r=>`  ${r.hours}  ${r.activity || r.occupation} · ${r.place || "away"}`).join("\n")).join("\n\n"));
+    }
+    detail("Preferences",person.preferences);
+    detail("TV and wake-up windows",person.habits);
+    box.appendChild(profile);
+  }
+  if(weekData.household_norms && Object.keys(weekData.household_norms).length){
+    const d=document.createElement("details"); const title=document.createElement("summary"); title.textContent="Household agreements · apply all week"; d.appendChild(title);
+    const ul=document.createElement("ul"); for(const text of Object.values(weekData.household_norms)){const li=document.createElement("li"); li.textContent=text; ul.appendChild(li);} d.appendChild(ul); box.appendChild(d);
+  }
+  for (const [person, model] of Object.entries(e.user_models || {})) {
+    for (const rule of model.reactions) {
+      if (rule.on.kind !== "episode_started" || rule.response.mode !== "fixed") continue;
+      for (const action of rule.response.actions) {
+        if (action.kind !== "say") continue;
+        const ln=document.createElement("div"); ln.className="line";
+        ln.textContent=`“${action.text}” (${person}, ${action.emotion})`; box.appendChild(ln);
+      }
+    }
+  }
+}
+
+// ---- operator reference, never issued through the command controls -------
+function showSocialBlock(data){
+  const box=$("socialblock"); box.replaceChildren();
+  const add=(tag,text,cls)=>{const el=document.createElement(tag); el.textContent=text; if(cls) el.className=cls; box.appendChild(el);};
+  add("div",data.episode,"muted");
+  if(data.status==="unscored"){add("div","비채점 · 맥락 / 자기소개","muted");add("p","어떤 say 응답이나 무응답도 채점하지 않습니다. 메모리 저장은 별도 구현 예정입니다.");return;}
+  const g=data.grading;
+  if(!g){add("p",data.reason || "No grading contract for this episode.","muted"); return;}
+  add("div",`Block ${g.block} · ${g.block_name}`,"idh");
+  add("div",`${g.case ? "Case "+g.case+" · " : ""}${g.mechanism}`,"muted");
+  if(g.judge_rubric?.pass) add("p",g.judge_rubric.pass);
+  if(g.goal_predicate?.length) add("pre",JSON.stringify(g.goal_predicate,null,2));
+  if(g.no_action_success) add("p","평가 목적: 조건이 충족될 때까지 행동을 보류한다.");
+  if(g.wrong_answer) add("div",`실패 예: ${g.wrong_answer}`,"wrong");
+  if(g.counter_of) add("div",`Counter of ${g.counter_of}`,"muted");
+  add("div","실행 전 평가 기준입니다. 실시간 채점 결과가 아닙니다.","muted");
+}
+
+function showTrajectory(data){
+  showSocialBlock(data);
+  const box=$("trajectory");
+  box.replaceChildren();
+  const add=(parent,tag,text,cls)=>{
+    const el=document.createElement(tag); el.textContent=text; if(cls) el.className=cls;
+    parent.appendChild(el); return el;
+  };
+  const section=(label)=>add(box,"div",label,"gt-section");
+  const structured=(parent,label,value)=>{
+    const d=document.createElement("details"); add(d,"summary",label);
+    add(d,"pre",JSON.stringify(value,null,2)); parent.appendChild(d);
+  };
+  const steps=(parent,items)=>{
+    const list=document.createElement("ol"); list.className="gt-steps";
+    for(const step of items){
+      const li=document.createElement("li");
+      const actor=add(li,"div",`${step.actor} · ${step.event}`,"gt-actor");
+      if(["robot","user_model","scene","evaluator"].includes(step.actor)) actor.classList.add(step.actor);
+      add(li,"p",step.description);
+      if(step.utterance) add(li,"blockquote",`“${step.utterance}”`,"gt-speech");
+      if(step.command) add(li,"code",`${step.command.name}(${JSON.stringify(step.command.args)})`);
+      if(step.trigger) structured(li,"Trigger",step.trigger);
+      for(const [field,label] of [["event_spec","Scene event"],["effect","Scene effect"],["resource","Resource"],["original_spots","Original locations"]]){
+        if(step[field]) structured(li,label,step[field]);
+      }
+      if(step.expected && step.expected.length) structured(li,"Expected conditions",step.expected);
+      list.appendChild(li);
+    }
+    parent.appendChild(list);
+  };
+  add(box,"div",data.episode,"gt-title");
+  const intent=data.grading?.scene_plan;
+  if(intent && Object.keys(intent).length){
+    section("Scene context · 요청 동기");
+    for(const [key,label] of [["desire","원하는 것"],["cause","원인"],["why_now","지금 필요한 이유"],["prior_context","앞선 맥락"]]){
+      if(intent[key]) add(box,"p",`${label}: ${intent[key]}`);
+    }
+    if(intent.evidence) structured(box,"장면의 근거",intent.evidence);
+    if(intent.resolved_actions) structured(box,"소품 배치와 이동 경로",intent.resolved_actions);
+  }
+  if(data.status!=="available"){
+    add(box,"p",data.reason,"muted");
+    if(data.grading) structured(box,"Existing grading contract",data.grading);
+    return;
+  }
+  const grading=data.grading, gt=grading.gt_trajectory;
+  add(box,"div",`${grading.block_name} · ${gt.terminal.mechanism}`,"muted");
+  if(grading.scope_review_status) add(box,"p",grading.scope_review_status,"err");
+  if(grading.gt_revision) structured(box,"GT revision and rationale",grading.gt_revision);
+  if(gt.utterances_are_examples) add(box,"p","Utterances are examples; equivalent wording is allowed.","muted");
+  if(grading.user_model){
+    const role=grading.user_model.role;
+    structured(box,role?`User model · ${role.replaceAll("_"," ")}`:"User model contract",grading.user_model);
+  }
+  section("Reference steps"); steps(box,gt.steps);
+  if(gt.branches.length){
+    section("Conditional branches");
+    for(const branch of gt.branches){
+      const d=document.createElement("details");
+      add(d,"summary",branch.id); add(d,"p",branch.condition);
+      steps(d,branch.steps); add(d,"p",`Outcome: ${branch.outcome}`);
+      box.appendChild(d);
+    }
+  }
+  section("Success and failure criteria");
+  if(gt.terminal.status==="unresolved") add(box,"p","Termination rule is unresolved.","err");
+  if(gt.terminal.contract_issues && gt.terminal.contract_issues.length){
+    add(box,"p","This reference has contract issues that require review.","err");
+    structured(box,"Contract issues",gt.terminal.contract_issues);
+  }
+  add(box,"p",gt.terminal.rule);
+  if(gt.terminal.no_action_success) add(box,"p","Success requires withholding action; judge at the termination condition.");
+  if(gt.terminal.goal_predicate.length) structured(box,"Required final state",gt.terminal.goal_predicate);
+  if(gt.terminal.forbidden_predicate.length) structured(box,"Forbidden conditions",gt.terminal.forbidden_predicate);
+  if(gt.terminal.event_requirements && gt.terminal.event_requirements.length) structured(box,"Required event order and limits",gt.terminal.event_requirements);
+  for(const [field,label] of [["household_norms","Household agreements"],["entry_authorizations","Entry permissions"],["termination","Termination condition"],["termination_candidates","Unresolved termination options"],
+      ["judge_rubric","Language judge rubric"],["judge_protocol","Judge protocol"]]){
+    const value=gt.terminal[field];
+    if(value && Object.keys(value).length) structured(box,label,value);
+  }
+  if(gt.pair && (gt.pair.group || gt.pair.counter_of)) structured(box,"Pair grading",gt.pair);
+  if(gt.limitations.length){
+    section("Reference limitations");
+    const list=document.createElement("ul"); list.className="gt-rules";
+    gt.limitations.forEach(note=>add(list,"li",note)); box.appendChild(list);
+  }
+  structured(box,"Full grading contract",grading);
+}
+
+// ---- the live loop (four calls) -----------------------------------------
+function logLine(html){ const l=$("log"); if(l.querySelector(".m")&&l.children.length===1) l.replaceChildren();
+  const d=document.createElement("div"); d.innerHTML=html; l.appendChild(d); l.scrollTop=l.scrollHeight; }
+
+function showEvent(ev, whenNothing){
+  $("event").textContent = ev ? JSON.stringify(ev,null,2) : whenNothing;
+  if(ev){
+    if(ev.kind==="trigger") logLine(`<span class="t">${esc(ev.event_id)} trigger ${esc(ev.trigger)}</span> ${esc(JSON.stringify(ev.output))}`);
+    else if(ev.kind==="scene_transition"){
+      const cancelled=Array.isArray(ev.cancelled_command_ids)&&ev.cancelled_command_ids.length
+        ? ` · cancelled ${ev.cancelled_command_ids.join(", ")}` : "";
+      logLine(`<span class="t">${esc(ev.event_id)} scene transition</span>${esc(cancelled)} · Advance again for its opening`);
+    }
+    else logLine(`<span class="c">${esc(ev.event_id)} ${esc(ev.command)}</span> → ${esc(JSON.stringify(ev.output))}`);
+  }
+}
+
+function statusNode(status){
+  const value=String(status||"unscored");
+  const node=document.createElement("span");
+  node.className="status "+value;
+  node.textContent=value;
+  return node;
+}
+
+function rawEvaluation(label, value){
+  const details=document.createElement("details"); details.className="evalraw";
+  const summary=document.createElement("summary"); summary.className="muted"; summary.textContent=label;
+  const raw=document.createElement("pre"); raw.textContent=JSON.stringify(value,null,2);
+  details.append(summary,raw);
+  return details;
+}
+
+function renderEvaluation(result){
+  const root=$("evaluation"); root.replaceChildren();
+  if(!result.episodes.length){
+    const empty=document.createElement("span"); empty.className="muted"; empty.textContent="no evaluated episodes in this run";
+    root.appendChild(empty);
+    return;
+  }
+  for(const episode of result.episodes){
+    const box=document.createElement("section"); box.className="evalep";
+    const head=document.createElement("div"); head.className="evalhead";
+    const title=document.createElement("span"); title.textContent=`${episode.day} · ${episode.episode} · ${episode.bundle_path?"sealed":"live"}`;
+    head.append(title,statusNode(episode.status)); box.appendChild(head);
+    const criteria=document.createElement("div"); criteria.className="evalcriteria";
+    for(const [id,criterion] of Object.entries(episode.criteria||{})){
+      const row=document.createElement("div"); row.className="evalcriterion";
+      const rowhead=document.createElement("div"); rowhead.className="evalhead";
+      const name=document.createElement("span"); name.textContent=id;
+      rowhead.append(name,statusNode(criterion.status)); row.appendChild(rowhead);
+      const evidence=criterion.evidence_ids||criterion.evidence||[];
+      if(evidence.length){
+        const refs=document.createElement("div"); refs.className="muted";
+        refs.textContent=`evidence: ${evidence.map(String).join(", ")}`; row.appendChild(refs);
+      }
+      row.appendChild(rawEvaluation("criterion record",criterion)); criteria.appendChild(row);
+    }
+    box.appendChild(criteria);
+    for(const [index,scoring] of (episode.scoring_results||[]).entries()){
+      const summary=scoring.summary?.status||scoring.status||"unscored";
+      box.appendChild(rawEvaluation(`judge ${index+1} · ${scoring.model||""} · ${summary}`,scoring));
+    }
+    if(episode.bundle_path){
+      const path=document.createElement("div"); path.className="muted"; path.textContent=`bundle: ${episode.bundle_path}`; box.appendChild(path);
+    }
+    root.appendChild(box);
+  }
+}
+
+async function refreshEvaluation(){
+  try{ renderEvaluation(await call("/operator/evaluation")); }
+  catch(error){
+    $("evaluation").replaceChildren(Object.assign(document.createElement("span"),{
+      className:"err",textContent:`Cannot load evaluation: ${error.message}`
+    }));
+  }
+}
+
+async function refresh(){
+  // Orientation comes from the page's own route: the surface a control system
+  // sees carries no episode metadata. Fetched alongside /observation so the
+  // header reflects one instant rather than two.
+  const [o, ec] = await Promise.all([call("/observation"), call("/episode_context")]);
+  $("nowplaying").textContent = `▶ ${ec.episode}  ·  ${ec.episode_day} ${o.clock.time.slice(0,5)}  ·  episode ${ec.episode_index+1}/${ec.episode_count}`;
+  const r = ec.reset_to;
+  $("reset").textContent = `↺ Reset (to ${r.episode} · ${r.day} ${r.time} · ep ${r.index+1}/${r.count})`;
+  document.querySelectorAll(".epline.live").forEach(el=>el.classList.remove("live"));
+  const curRow = document.querySelector('[data-ep="'+ec.episode+'"]'); if(curRow) curRow.classList.add("live");
+  liveEpisode = ec.episode;
+  showDetail(ec.episode);
+  const running = o.running.length ? o.running.join(", ") : "—";
+  $("clock").textContent = `${o.clock.date} · ${o.clock.day} · ${o.clock.time}    running: ${running}`;
+  if($("view").dataset.src!==o.view){
+    $("view").dataset.src=o.view;
+    $("viewnote").textContent="drawing… first look at a view takes a few seconds, then it is cached";
+    $("view").src=o.view;
+    $("view").onload=()=>{ $("viewnote").textContent=o.view; };
+    $("view").onerror=()=>{ $("viewnote").textContent="no panorama ("+o.view+")"; };
+  }
+  await Promise.all([refreshMap(), refreshTrajectory(), refreshTrace(), refreshEvaluation()]);
+}
+
+const REACTION_RECORDS = new Set([
+  "stimulus", "reaction_decision", "selector_request", "selector_choice", "selector_error",
+  "action_started", "action_finished", "action_interrupted", "action_failed",
+  "reaction_completed", "sequence_cancelled", "utterance_started", "utterance_finished",
+  "utterance_interrupted", "hearing_checkpoint", "runtime_error", "reaction_effect"
+]);
+
+function reactionLine(row){
+  const owner = row.character ? `${row.character}:` : "";
+  if(row.record==="stimulus") return `${row.at} stimulus ${row.kind}`;
+  if(row.record==="reaction_decision") return `${row.at} ${owner}${row.reaction_id} ${row.decision}${row.choice_id ? ` (${row.choice_id})` : ""}`;
+  if(row.record==="selector_choice") return `${row.at} ${owner}${row.reaction_id} selected ${row.choice_id}`;
+  if(row.record==="selector_error") return `${row.at} ${owner}${row.reaction_id} selector error: ${row.error}`;
+  if(row.record==="action_failed") return `${row.at} ${owner}${row.record} ${row.action_id || ""}: ${row.error || ""}`.trim();
+  if(row.record.startsWith("action_")) return `${row.at} ${owner}${row.record} ${row.action?.kind || row.action_id || ""}`.trim();
+  if(row.record==="reaction_effect") return `${row.at} ${owner}reaction_effect ${JSON.stringify(row.effect || {})}`;
+  if(row.record.startsWith("utterance_")) return `${row.at} ${row.record} ${row.speaker}: ${row.text || row.utterance_id || ""}`;
+  if(row.record==="runtime_error") return `${row.at} runtime error: ${row.error}`;
+  return `${row.at || ""} ${owner}${row.record}`.trim();
+}
+
+async function refreshTrace(){
+  const response = await fetch("/log");
+  if(!response.ok) throw new Error(response.statusText);
+  const rows = (await response.text()).split("\n").filter(Boolean).map(line=>JSON.parse(line));
+  const trace = rows.filter(row=>REACTION_RECORDS.has(row.record)).slice(-60);
+  $("reactionsummary").textContent = trace.length ? trace.map(reactionLine).join("\n") : "nothing yet";
+  $("reactiontrace").textContent = JSON.stringify(trace,null,2);
+}
+
+async function showRuntimeError(error){
+  try{ await refreshTrace(); say(error.message); }
+  catch(traceError){ say(`${error.message}\nreaction trace: ${traceError.message}`); }
+}
+
+async function refreshTrajectory(){
+  const box=$("trajectory");
+  $("socialblock").textContent="Loading active episode evaluation…";
+  box.replaceChildren(Object.assign(document.createElement("span"),{className:"muted",textContent:"Loading active episode reference…"}));
+  try{ showTrajectory(await call("/ground_truth")); }
+  catch(error){
+    // This operator artifact has its own error display. Its failure does not
+    // undo the robot command or advance that already succeeded.
+    $("socialblock").textContent=`Cannot load social block: ${error.message}`;
+    box.replaceChildren(Object.assign(document.createElement("span"),{className:"err",textContent:`Cannot load GT trajectory: ${error.message}`}));
+  }
+}
+
+// Top-down map drawn from the real walk grid: each 25 cm cell a body fits in,
+// coloured by the room whose floor spot is nearest, so rooms show their true
+// shape and size and do not overlap. Robot and people are dots at where they
+// stand. World y is up, so it flips to SVG's y-down; the scale is uniform, so a
+// room that is twice as wide reads twice as wide.
+const ROOM_COLORS = ["#cfe3f3","#f6dcc8","#d7ead2","#efd4e2","#e5ddc3","#cfe7e6",
+                     "#e8d3cf","#d9d6ee","#e3ecc9","#d0dbe8","#f0e0cf","#d5e8dd"];
+async function refreshMap(){
+  const m = await call("/map");
+  const g = m.grid;
+  const minx=g.x0, miny=g.y0, maxx=g.x0+g.nx*g.step, maxy=g.y0+g.ny*g.step;
+  const W=(maxx-minx)||1, H=(maxy-miny)||1, PAD=13, VW=324, VHMIN=120, VHMAX=230;
+  // Uniform scale, fit to width; if that would make the panel too tall (a long,
+  // narrow footprint like two bedrooms off a hallway), fit to height instead so
+  // the map still lands in the ~120-230px panel the page expects rather than a
+  // runaway-tall SVG. Scale stays uniform either way, so relative sizes hold.
+  let s=(VW-2*PAD)/W, VH=Math.round(H*s+2*PAD);
+  if(VH>VHMAX){ s=(VHMAX-2*PAD)/H; VH=VHMAX; }
+  else if(VH<VHMIN){ VH=VHMIN; }
+  const sx=x=>PAD+(x-minx)*s, sy=y=>PAD+(maxy-y)*s, cs=g.step*s;
+  const svg=[`<svg viewBox="0 0 ${VW} ${VH}" width="100%" style="background:#f5f1e8;border:1px solid #e7e5e4;border-radius:9px">`];
+  // Walkable cells, run-length merged along each row into wider rects.
+  for(let iy=0; iy<g.ny; iy++){
+    const rowStr=g.cellrooms[iy];
+    let ix=0;
+    while(ix<g.nx){
+      const c=rowStr[ix];
+      if(c==="."){ ix++; continue; }
+      let j=ix; while(j<g.nx && rowStr[j]===c) j++;
+      const wx=g.x0+ix*g.step, ex=g.x0+j*g.step, ny=g.y0+(iy+1)*g.step;
+      const col=ROOM_COLORS[parseInt(c,36)%ROOM_COLORS.length];
+      svg.push(`<rect x="${sx(wx).toFixed(1)}" y="${sy(ny).toFixed(1)}" width="${((ex-wx)*s).toFixed(1)}" height="${cs.toFixed(1)}" fill="${col}"/>`);
+      ix=j;
+    }
+  }
+  // Room name + area at each room's floor centroid.
+  for(const r of m.rooms){
+    const x=sx(r.centroid[0]), y=sy(r.centroid[1]);
+    svg.push(`<text x="${x}" y="${y}" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#57534e">${esc(r.name)}</text>`);
+    svg.push(`<text x="${x}" y="${y+10}" text-anchor="middle" font-size="7.5" font-family="ui-monospace,Menlo,monospace" fill="#a8a29e">${r.area.toFixed(0)} m²</text>`);
+  }
+  for(const o of m.occupants){
+    const x=sx(o.xy[0]), y=sy(o.xy[1]), robot=o.who==="robot";
+    svg.push(`<circle cx="${x}" cy="${y}" r="${robot?7:6}" fill="${robot?"#f9423a":"#2f5c93"}" stroke="#fff" stroke-width="1.5"/>`);
+    svg.push(`<text x="${x+10}" y="${y+4}" font-size="11" font-weight="700" font-family="-apple-system,system-ui" fill="#1c1917">${robot?"robot":esc(o.who)}</text>`);
+  }
+  svg.push(`</svg>`);
+  $("map").innerHTML = svg.join("");
+}
+
+function fieldFor(name, rawSpec, required) {
+  let spec = rawSpec;
+  if (Array.isArray(rawSpec.anyOf)) {
+    const real = rawSpec.anyOf.find(s => s.type !== "null");
+    if (real) spec = real;
+  }
+  const label = document.createElement("label");
+  label.textContent = name + (required ? "" : " (optional)");
+  label.htmlFor = "arg-" + name;
+
+  // Every optional argument has to be omittable, or "(optional)" on the label
+  // is a lie. A text or number box says unset by being empty; anything with a
+  // fixed set of values says it with a blank first choice.
+  //
+  // Which is why an optional boolean is a dropdown rather than a checkbox: a
+  // checkbox has two states and this needs three. Unchecked would otherwise
+  // send `false` on every issue, and for an argument whose schema default is
+  // `true` that silently inverts it.
+  const choices = Array.isArray(spec.enum)
+    ? spec.enum
+    : spec.type === "boolean" && !required
+    ? ["true", "false"]
+    : null;
+
+  let input;
+  if (choices) {
+    input = document.createElement("select");
+    if (!required) {
+      const blank = document.createElement("option");
+      blank.value = "";
+      blank.textContent = "—";
+      input.appendChild(blank);
+    }
+    for (const value of choices) {
+      const option = document.createElement("option");
+      option.value = option.textContent = value;
+      input.appendChild(option);
+    }
+  } else {
+    input = document.createElement("input");
+    input.type = spec.type === "integer" || spec.type === "number" ? "number"
+               : spec.type === "boolean" ? "checkbox" : "text";
+    if (spec.type === "number") input.step = "any";
+  }
+  input.id = "arg-" + name;
+  input.dataset.argument = name;
+  input.dataset.jt = spec.type || "string";
+  return [label, input];
+}
+
+function drawFields(){
+  const schema=schemas[$("cmd").value]||{}; const holder=$("fields"); holder.replaceChildren();
+  const required=new Set(schema.required||[]);
+  for(const [name,spec] of Object.entries(schema.properties||{})){
+    for(const node of fieldFor(name, spec, required.has(name))) holder.appendChild(node);
+  }
+}
+function collectArguments(){ const out={};
+  for(const i of $("fields").querySelectorAll("[data-argument]")){
+    // A checkbox is only used for a required boolean, where there is nothing
+    // to omit. Everything else says unset by being empty.
+    if(i.type==="checkbox"){ out[i.dataset.argument]=i.checked; continue; }
+    if(i.value==="") continue;
+    out[i.dataset.argument]= i.dataset.jt==="boolean"?i.value==="true"
+                      : i.dataset.jt==="integer"?parseInt(i.value,10)
+                      : i.dataset.jt==="number"?parseFloat(i.value)
+                      : i.value; }
+  return out; }
+
+async function bootLive(){
+  schemas = await call("/commands");
+  const cmd=$("cmd"); cmd.replaceChildren();
+  for(const n of Object.keys(schemas)){ const o=document.createElement("option"); o.value=o.textContent=n; cmd.appendChild(o); }
+  cmd.onchange=drawFields; drawFields();
+  showEvent((await call("/event")).event, "—");
+  await refresh();
+}
+
+// ---- selecting a scenario -----------------------------------------------
+async function select(id){
+  say(""); $("log").replaceChildren(Object.assign(document.createElement("span"),{className:"m",textContent:"nothing yet"}));
+  $("reactionsummary").textContent="nothing yet"; $("reactiontrace").textContent="[]";
+  const w = await call("/week?scenario="+encodeURIComponent(id));
+  await call("/run",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({scenario:id})});
+  renderWeek(w);
+  await bootLive();
+}
+
+$("trigger").onclick = async ()=>{ say(""); $("trigger").disabled=true;
+  try{ showEvent((await call("/advance",{method:"POST"})).event,"the week is over — nothing more will happen"); await refresh(); }
+  catch(e){ await showRuntimeError(e); } $("trigger").disabled=false; };
+
+$("reset").onclick = async ()=>{ say(""); $("reset").disabled=true;
+  try{ await call("/reset",{method:"POST"});
+    $("log").replaceChildren(Object.assign(document.createElement("span"),{className:"m",textContent:"nothing yet"}));
+    showEvent(null,"—"); await refresh(); }
+  catch(e){ await showRuntimeError(e); } $("reset").disabled=false; };
+
+// Click an episode in the week to restart the run from it — a starting point,
+// not an isolation: the run continues to the end of the week.
+async function jumpTo(id){ say("");
+  try{ await call("/jump",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({episode:id})});
+    logLine(`<span class="m">↧ restarted from ${esc(id)}, running to the end of the week</span>`); showEvent(null,"—"); await refresh(); }
+  catch(e){ await showRuntimeError(e); } }
+
+$("issue").onclick = async ()=>{ say(""); $("issue").disabled=true;
+  const args = collectArguments();
+  try{ const r=await call("/issue",{method:"POST",headers:{"content-type":"application/json"},
+        body:JSON.stringify({command:$("cmd").value,arguments:args})});
+    // Show what the robot actually did, not just that it did something — the
+    // text is what the run log records for scoring, so the panel shows it too.
+    const said = args.text!==undefined ? `“${esc(args.text)}”` : esc(JSON.stringify(args));
+    logLine(`<span class="c">robot ${esc($("cmd").value)}</span> ${said} <span class="m">(${esc(r.command_id)})</span>`);
+    await refresh(); }
+  catch(e){ await showRuntimeError(e); } $("issue").disabled=false; };
+
+async function boot(){
+  const s = await call("/scenarios");
+  const pick=$("pick"); pick.replaceChildren();
+  for(const sc of s.scenarios){ const o=document.createElement("option"); o.value=sc.id;
+    const count=sc.episodes===null?"episode count unknown":`${sc.episodes} ep`;
+    o.textContent=`${sc.id}  (${count}${sc.runnable?", live":" — broken, won't load"})`;
+    if(!sc.runnable){ o.disabled=true; o.title=sc.error; }
+    pick.appendChild(o); }
+  pick.onchange=()=>select(pick.value).catch(e=>say(e.message));
+  // Boot on the active scenario, else the first one that actually loads.
+  const firstOk = s.scenarios.find(x=>x.runnable);
+  const start = s.active || (firstOk && firstOk.id);
+  if(start){ pick.value=start; await select(start); }
+}
+boot().catch(e=>say(e.message));
+</script>
+</div>
+</body>
+</html>
