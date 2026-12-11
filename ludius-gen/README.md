@@ -1,5 +1,11 @@
 # ludius-gen: the week generator
 
+> [!NOTE]
+> The scenario generator is provided for research transparency. Generating new
+> weeks currently requires additional assets and internal preparation tools
+> that are not included in this release. This does not affect evaluation on
+> the six published benchmark editions.
+
 Writes one week of LUDIUS scenarios with an LLM and checks it against the
 benchmark's own loader. The package is `ludius_gen`.
 
