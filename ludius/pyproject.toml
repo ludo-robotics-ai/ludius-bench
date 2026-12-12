@@ -21,7 +21,7 @@ dependencies = [
   "bpy==5.1.2",
   # bpy sets the numpy range (>=2.2,<3).
   "numpy",
-  "pillow>=10.4",
+  "pillow>=13.0.0",
   "pydantic>=2.12,<3",
   # 6.0.2 is the first pyyaml with Python 3.13 wheels; older ones fail to build.
   "pyyaml>=6.0.2",

@@ -18,20 +18,20 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
   "httpx>=0.28",
   # Draws the benchmark's named face boxes on the frame (environment/faces.py).
-  "pillow>=10.4",
+  "pillow>=13.0.0",
   # The model providers (harness/providers/): the Responses transport, and
   # the Anthropic and OpenAI-compatible chat transports.
   "openai>=2.53",
   "requests",
   # The robot's memory of the earlier scenes (memory/): mem0 writes it into a
   # local Qdrant store, and fastembed embeds it on the CPU with no API, for
-  # writing and searching. mem0 and Qdrant are pinned and fastembed is held to
-  # 0.8 because mem0's prompts, the store and the embedder decide what the
+  # writing and searching. Pin all three versions because
+  # mem0's prompts, the store and the embedder decide what the
   # robot remembers; another version changes the memories a run starts each
   # episode with.
   "mem0ai==1.0.1",
   "qdrant-client==1.19.0",
-  "fastembed>=0.8,<0.9",
+  "fastembed==0.9.1",
   # fastembed and qdrant-client set the numpy range.
   "numpy",
 ]
