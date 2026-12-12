@@ -135,6 +135,16 @@ def test_a_later_episode_writes_on_from_the_longest_past_it_shares(tmp_path, sto
     assert again == {**later, "resumed_at": 3} and not store.adds
 
 
+def test_local_store_reopens_with_telemetry_disabled(tmp_path, monkeypatch):
+    monkeypatch.setattr("mem0.memory.main.EmbedderFactory.create", lambda *args: object())
+    for _ in range(2):
+        local, close = w._open(tmp_path, w.Writer(model()))
+        try:
+            assert w._held(local) == []
+        finally:
+            close()
+
+
 def test_a_write_removes_its_own_mem0_folder_and_leaves_the_users_alone(tmp_path, store):
     assert w.MEM0_DIR.startswith(__import__("tempfile").gettempdir())
     assert __import__("os").environ["MEM0_DIR"] == w.MEM0_DIR

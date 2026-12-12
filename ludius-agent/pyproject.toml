@@ -29,7 +29,7 @@ dependencies = [
   # mem0's prompts, the store and the embedder decide what the
   # robot remembers; another version changes the memories a run starts each
   # episode with.
-  "mem0ai==1.0.1",
+  "mem0ai==1.0.8",
   "qdrant-client==1.19.0",
   "fastembed==0.9.1",
   # fastembed and qdrant-client set the numpy range.

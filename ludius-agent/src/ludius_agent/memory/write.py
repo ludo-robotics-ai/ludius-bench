@@ -29,10 +29,7 @@ import errno
 import os
 import tempfile
 
-# mem0 opens a store of its own under MEM0_DIR (~/.mem0 by default) and locks it while
-# it is open, so a second mem0 process on the host fails to open it (another run
-# holding it once stopped six episodes' writes). Read at mem0's import; this
-# worker's own, removed when its write ends.
+# Isolate each worker from the default mem0 directory before importing mem0.
 os.environ["MEM0_DIR"] = tempfile.mkdtemp(prefix="ludius-eval-mem0-")
 os.environ["MEM0_TELEMETRY"] = "False"
 
@@ -50,7 +47,7 @@ from ludius_agent.memory import EMBEDDER, conversation
 from ludius_agent.memory.prompts import FACTS, UPDATE
 
 MEM0_DIR = os.environ["MEM0_DIR"]
-ENGINE = "mem0ai==1.0.1"
+ENGINE = "mem0ai==1.0.8"
 USER = "robot"
 # mem0 builds its own chat client from config; this provider builds one without
 # a key, and the seat is replaced by `Writer` before anything is asked.
@@ -208,11 +205,10 @@ def _open(path: Path, writer: Writer):
             "custom_update_memory_prompt": UPDATE,
         }
     )
-    vectors, db, own = store.vector_store, store.db, store._telemetry_vector_store
+    vectors, db = store.vector_store, store.db
 
     def close() -> None:
         vectors.client.close()
-        own.client.close()
         db.close()
 
     found = vectors.search
