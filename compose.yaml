@@ -46,7 +46,10 @@ services:
       --history --host 0.0.0.0 --port 8770
       --run-dir /runs/${LUDIUS_RUN:?}/episodes/${LUDIUS_EPISODE}/simulator
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8770/identity', timeout=5)"]
+      # A synchronous panorama render can block /identity for several minutes.
+      # Keep one probe pending during the render and bound it below Docker's timeout.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8770/identity', timeout=330)"]
+      timeout: 6m
       interval: 10s
       # serve answers only once the episode is built, house and renderer included.
       start_period: 15m
@@ -83,6 +86,7 @@ services:
         condition: service_completed_successfully
     environment:
       <<: *benchmark-endpoint
+      LUDIUS_REPORT_UID: ${LUDIUS_REPORT_UID:?Set LUDIUS_REPORT_UID to your numeric host UID}
     command: python -m ludius.scoring.run /runs/${LUDIUS_RUN}/episodes/${LUDIUS_EPISODE}
 
 volumes:

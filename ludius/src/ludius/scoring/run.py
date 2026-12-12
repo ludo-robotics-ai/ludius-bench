@@ -120,11 +120,15 @@ def score_bundles(run_dir, identity, bundles, *, model, post):
 
 
 def _publish_report(path, report):
-    # Run evidence stays owner-readable; external publication owns sharing permissions.
+    # Compose writes as root. Transfer only the private report before linking it.
     with NamedTemporaryFile(mode="w", dir=path.parent) as stream:
         json.dump(report, stream, indent=2, sort_keys=True)
         stream.write("\n")
         stream.flush()
+        if (uid := os.getenv("LUDIUS_REPORT_UID")) is not None:
+            if not uid.isdecimal():
+                raise ValueError("LUDIUS_REPORT_UID must be a numeric user ID")
+            os.fchown(stream.fileno(), int(uid), -1)
         os.fsync(stream.fileno())
         try:
             os.link(stream.name, path)

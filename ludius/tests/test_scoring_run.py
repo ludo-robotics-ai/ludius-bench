@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -100,6 +101,29 @@ def test_a_bundle_whose_verdict_is_not_a_bool_is_refused(tmp_path):
     path.write_text(json.dumps(bundle))
     with pytest.raises(ValueError, match="passed"):
         load_run(tmp_path)
+
+
+def test_compose_report_is_private_and_owned_before_publication(tmp_path, monkeypatch):
+    path = tmp_path / "report.json"
+    owners = []
+
+    def record_owner(fd, uid, gid):
+        assert not path.exists()
+        assert os.fstat(fd).st_mode & 0o777 == 0o600
+        owners.append((uid, gid))
+
+    monkeypatch.setattr(os, "fchown", record_owner)
+    monkeypatch.setenv("LUDIUS_REPORT_UID", "1234")
+    _publish_report(path, {"status": "complete"})
+    assert owners == [(1234, -1)]
+    assert path.stat().st_mode & 0o777 == 0o600
+
+
+def test_invalid_report_owner_leaves_no_report(tmp_path, monkeypatch):
+    monkeypatch.setenv("LUDIUS_REPORT_UID", "-1")
+    with pytest.raises(ValueError, match="LUDIUS_REPORT_UID"):
+        _publish_report(tmp_path / "report.json", {})
+    assert not list(tmp_path.iterdir())
 
 
 def test_concurrent_report_publication_is_complete_and_idempotent(tmp_path):

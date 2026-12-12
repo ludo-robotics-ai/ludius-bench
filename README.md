@@ -133,11 +133,35 @@ image installs the Linux `bpy` wheel, which exists for x86-64 only.
   the matcher, the judge);
 - a model for the robot: any OpenAI-compatible server, an API or a local one.
 
-Copy `.env.example` to `.env` and fill it in. Every setting is described there.
+Create `.env` once from the repository root. Keep it out of version control.
 
 ```bash
 cp .env.example .env
+echo "LUDIUS_REPORT_UID=$(id -u)" >> .env
 ```
+
+The score JSON stays private to the specified user. For an existing `.env`,
+set `LUDIUS_REPORT_UID` to the output of `id -u`. With rootless Docker, set
+it to `0` so the container user maps to the host user.
+
+**Example using OpenRouter for both endpoints.** Set the following entries
+in `.env`, keeping the week, episode and run settings above them. Paste your
+[OpenRouter API key](https://openrouter.ai/keys) into `LUDIUS_LLM_API_KEY`.
+Compose expands the reference below so you only need to enter the key once.
+Both the benchmark and the robot make billable requests.
+
+```dotenv
+LUDIUS_LLM_BASE_URL=https://openrouter.ai/api/v1
+LUDIUS_LLM_API_KEY=
+LUDIUS_LLM_MODEL_PREFIX=
+LUDIUS_ACTOR_MODEL=openai/gpt-4o
+LUDIUS_ACTOR_BASE_URL=https://openrouter.ai/api/v1
+LUDIUS_ACTOR_PROVIDER=chat_completions
+LUDIUS_ACTOR_API_KEY=${LUDIUS_LLM_API_KEY}
+```
+
+For a different provider, see [Models](#-models). Check the configuration
+with `docker compose config --quiet` to avoid printing resolved credentials.
 
 **2. Run.**
 

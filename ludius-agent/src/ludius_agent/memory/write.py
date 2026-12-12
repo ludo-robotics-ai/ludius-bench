@@ -29,7 +29,10 @@ import errno
 import os
 import tempfile
 
-# Isolate each worker from the default mem0 directory before importing mem0.
+# mem0 reads MEM0_DIR at import. Sharing its default directory once blocked
+# six episode writes on a store lock. With telemetry off, 1.0.8 skips that
+# store but still writes config here. Each worker removes its directory in
+# write() after closing the local store.
 os.environ["MEM0_DIR"] = tempfile.mkdtemp(prefix="ludius-eval-mem0-")
 os.environ["MEM0_TELEMETRY"] = "False"
 
